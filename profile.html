@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Performance Profile — Free 2-Minute Quiz | Marco Muthi Performance</title>
+    <meta name="description" content="Which of the four markers — sprint, agility, power, engine — is costing you minutes? Take the free 2-minute Performance Profile and get your testing-day starting point.">
+    <link rel="canonical" href="https://m2ftperformance.com/profile">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Marco Muthi Performance">
+    <meta property="og:title" content="The Performance Profile — free 2-minute quiz">
+    <meta property="og:description" content="Which marker is costing you minutes? Find your profile, then measure it for real on a testing day.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --ink: #090B10;
+        --panel: #10131A;
+        --panel2: #151923;
+        --text: #F2F5F8;
+        --mist: #98A2B3;
+        --accent: #7FD4FF;
+        --line: rgba(255,255,255,0.08);
+        --font-display: 'Archivo', 'Helvetica Neue', sans-serif;
+        --font-body: 'Space Grotesk', 'Segoe UI', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--ink); color: var(--text); font-family: var(--font-body); font-weight: 300; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .quiz-shell { max-width: 860px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0 0; }
+    .quiz-mark { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.14em; font-size: 0.85rem; text-decoration: none; }
+    .quiz-mark em { color: var(--accent); font-style: normal; }
+    .quiz-home { color: var(--mist); font-size: 0.8rem; text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase; }
+    .quiz-home:hover { color: var(--accent); }
+    .progress { height: 3px; background: var(--line); border-radius: 2px; margin: 1.4rem 0 2.4rem; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.35s ease; }
+    .step { display: none; }
+    .step.on { display: block; animation: fade 0.35s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .eyebrow { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5.6vw, 3.4rem); line-height: 1.04; letter-spacing: 0.01em; text-transform: uppercase; }
+    h1 .thin { color: var(--mist); }
+    .lede { color: var(--mist); font-size: 1.02rem; line-height: 1.6; max-width: 46ch; margin: 1.2rem 0 2rem; }
+    .qhead { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.35rem, 3.4vw, 2rem); text-transform: uppercase; line-height: 1.12; margin-bottom: 0.5rem; }
+    .qsub { color: var(--mist); font-size: 0.92rem; margin-bottom: 1.6rem; }
+    .opts { display: grid; gap: 0.7rem; }
+    .opts.two { grid-template-columns: 1fr 1fr; }
+    .opts.three { grid-template-columns: 1fr 1fr 1fr; }
+    @media (max-width: 640px) { .opts.two, .opts.three { grid-template-columns: 1fr; } }
+    .opt { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font-family: var(--font-body); font-weight: 400; font-size: 1rem; padding: 1.05rem 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease; }
+    .opt:hover { border-color: var(--accent); background: var(--panel2); }
+    .opt:active { transform: scale(0.99); }
+    .opt b { font-weight: 700; }
+    .opt small { display: block; color: var(--mist); font-size: 0.8rem; margin-top: 0.2rem; font-weight: 300; }
+    .opt .tick { color: var(--accent); font-family: var(--font-display); font-weight: 700; opacity: 0; transition: opacity 0.15s ease; }
+    .opt:hover .tick { opacity: 1; }
+    .back { background: none; border: none; color: var(--mist); font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; margin-top: 1.8rem; padding: 0.4rem 0; }
+    .back:hover { color: var(--accent); }
+    .note { color: var(--mist); font-size: 0.78rem; margin-top: 2rem; line-height: 1.5; }
+    /* result */
+    .result-badge { display: inline-block; font-family: var(--font-display); font-weight: 800; letter-spacing: 0.18em; font-size: 0.75rem; color: var(--ink); background: var(--accent); padding: 0.45rem 0.9rem; border-radius: 6px; text-transform: uppercase; margin-bottom: 1.2rem; }
+    .result-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.02; text-transform: uppercase; color: var(--accent); }
+    .result-band { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist); font-size: 0.9rem; margin: 0.7rem 0 1.6rem; }
+    .result-what { border-left: 2px solid var(--accent); padding: 0.2rem 0 0.2rem 1.1rem; margin: 0 0 1.6rem; color: var(--text); font-size: 1rem; line-height: 1.65; max-width: 52ch; }
+    .result-test { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; margin-bottom: 1.6rem; max-width: 52ch; }
+    .result-test span { display: block; font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mist); margin-bottom: 0.35rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+    .btn { display: inline-block; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.9rem; text-decoration: none; border-radius: 8px; padding: 0.95rem 1.6rem; transition: transform 0.12s ease, filter 0.12s ease; }
+    .btn:active { transform: scale(0.98); }
+    .btn-accent { background: var(--accent); color: var(--ink); border: 1px solid var(--accent); }
+    .btn-accent:hover { filter: brightness(1.1); }
+    .btn-ghost { color: var(--text); border: 1px solid var(--line); background: transparent; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .msg-preview { margin-top: 1.4rem; color: var(--mist); font-size: 0.82rem; line-height: 1.55; max-width: 52ch; }
+    .msg-preview b { color: var(--text); font-weight: 500; }
+    .retake { background: none; border: none; color: var(--mist); cursor: pointer; font-family: var(--font-body); font-size: 0.85rem; margin-top: 1.6rem; text-decoration: underline; text-underline-offset: 3px; }
+    .retake:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="quiz-shell">
+        <div class="quiz-top">
+            <a class="quiz-mark" href="/">M2<em>FT</em> PERFORMANCE.</a>
+            <a class="quiz-home" href="/">m2ftperformance.com</a>
+        </div>
+        <div class="progress"><div class="progress-fill" id="bar"></div></div>
+
+        <!-- 0 · intro -->
+        <section class="step on" data-step="0">
+            <div class="eyebrow">Free &middot; 2-minute quiz</div>
+            <h1>WHICH OF THE 4 MARKERS<br><span class="thin">IS COSTING YOU MINUTES?</span></h1>
+            <p class="lede">Seven taps. No email. At the end you get your athlete profile &mdash; the marker holding your game back, and the exact test we'd run to measure it on a testing day.</p>
+            <div class="opts">
+                <button class="opt" data-next="1"><span><b>Start the Performance Profile</b><small>About 2 minutes &middot; nothing to sign up for</small></span><span class="tick">&rarr;</span></button>
+            </div>
+            <p class="note">Your answers are not stored or sent anywhere &mdash; the result is built on your own device, and nothing happens unless you choose to message Marco on WhatsApp.</p>
+        </section>
+
+        <!-- 1 · age -->
+        <section class="step" data-step="1">
+            <div class="qhead">How old is the player?</div>
+            <p class="qsub">This sets the band &mdash; a nine-year-old and a semi-pro never chase the same numbers.</p>
+            <div class="opts two">
+                <button class="opt" data-k="age" data-v="8&ndash;11" data-next="2"><span><b>8&ndash;11</b><small>Foundation</small></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="age" data-v="12&ndash;14" data-next="2"><span><b>12&ndash;14</b><small>Growth spurt</small></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="age" data-v="15&ndash;16" data-next="2"><span><b>15&ndash;16</b><small>Development</small></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="age" data-v="17&ndash;18" data-next="2"><span><b>17&ndash;18</b><small>Performance</small></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="age" data-v="19&ndash;23" data-next="2"><span><b>19&ndash;23</b><small>Senior &amp; semi-pro</small></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="age" data-v="Adult" data-next="2"><span><b>Adult</b><small>Amateur &amp; returning</small></span><span class="tick">&rarr;</span></button>
+            </div>
+            <button class="back" data-back="0">&larr; Back</button>
+        </section>
+
+        <!-- 2 · position -->
+        <section class="step" data-step="2">
+            <div class="qhead">What's the position?</div>
+            <p class="qsub">Roughly is fine &mdash; it shapes which numbers matter most.</p>
+            <div class="opts three">
+                <button class="opt" data-k="pos" data-v="goalkeeper" data-next="3"><span><b>Goalkeeper</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="pos" data-v="defender" data-next="3"><span><b>Defender</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="pos" data-v="midfielder" data-next="3"><span><b>Midfielder</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="pos" data-v="winger" data-next="3"><span><b>Winger</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="pos" data-v="forward" data-next="3"><span><b>Forward</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="pos" data-v="anywhere" data-next="3"><span><b>Anywhere</b><small>Still finding my spot</small></span><span class="tick">&rarr;</span></button>
+            </div>
+            <button class="back" data-back="1">&larr; Back</button>
+        </section>
+
+        <!-- 3 · level -->
+        <section class="step" data-step="3">
+            <div class="qhead">What level are they playing at?</div>
+            <p class="qsub">Be honest &mdash; the benchmarks change with it.</p>
+            <div class="opts">
+                <button class="opt" data-k="lvl" data-v="Sunday league / school" data-next="4"><span><b>Sunday league / school</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="lvl" data-v="academy" data-next="4"><span><b>Academy</b><small>Pro or category academy set-up</small></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="lvl" data-v="semi-pro" data-next="4"><span><b>Semi-pro</b><small>Step 1&ndash;4 non-league</small></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="lvl" data-v="pro" data-next="4"><span><b>Professional</b></span><span class="tick">&rarr;</span></button>
+            </div>
+            <button class="back" data-back="2">&larr; Back</button>
+        </section>
+
+        <!-- 4 · engine -->
+        <section class="step" data-step="4">
+            <div class="qhead">The 85th minute &mdash; what happens?</div>
+            <p class="qsub">Late in the game, when everyone's tired.</p>
+            <div class="opts">
+                <button class="opt" data-k="eng" data-v="0" data-next="5"><span><b>Nothing &mdash; I'm still going</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="eng" data-v="1" data-next="5"><span><b>I slow down</b><small>Legs are there, legs are heavy</small></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="eng" data-v="2" data-next="5"><span><b>I'm gone</b><small>Running on fumes</small></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="eng" data-v="3" data-next="5"><span><b>Cramping / heavy legs</b></span><span class="tick">&rarr;</span></button>
+            </div>
+            <button class="back" data-back="3">&larr; Back</button>
+        </section>
+
+        <!-- 5 · acceleration -->
+        <section class="step" data-step="5">
+            <div class="qhead">First five metres &mdash; you vs your marker?</div>
+            <p class="qsub">The ball breaks loose. Who's to it first?</p>
+            <div class="opts">
+                <button class="opt" data-k="acc" data-v="0" data-next="6"><span><b>Me &mdash; every time</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="acc" data-v="1" data-next="6"><span><b>Fifty-fifty</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="acc" data-v="2" data-next="6"><span><b>Them &mdash; I'm second every time</b></span><span class="tick">&rarr;</span></button>
+            </div>
+            <button class="back" data-back="4">&larr; Back</button>
+        </section>
+
+        <!-- 6 · agility -->
+        <section class="step" data-step="6">
+            <div class="qhead">One-v-one &mdash; can you beat your man?</div>
+            <p class="qsub">Change of direction, body feints, the drop of the shoulder.</p>
+            <div class="opts">
+                <button class="opt" data-k="agi" data-v="0" data-next="7"><span><b>Easily</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="agi" data-v="1" data-next="7"><span><b>Sometimes</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="agi" data-v="2" data-next="7"><span><b>Rarely &mdash; they read me</b></span><span class="tick">&rarr;</span></button>
+            </div>
+            <button class="back" data-back="5">&larr; Back</button>
+        </section>
+
+        <!-- 7 · power -->
+        <section class="step" data-step="7">
+            <div class="qhead">The physical duel &mdash; who wins it?</div>
+            <p class="qsub">Shoulder to shoulder, the jump for the header, holding off the defender.</p>
+            <div class="opts">
+                <button class="opt" data-k="pow" data-v="0" data-next="8"><span><b>Usually me</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="pow" data-v="1" data-next="8"><span><b>Fifty-fifty</b></span><span class="tick">&rarr;</span></button>
+                <button class="opt" data-k="pow" data-v="2" data-next="8"><span><b>Usually them</b><small>I get shrugged off the ball</small></span><span class="tick">&rarr;</span></button>
+            </div>
+            <button class="back" data-back="6">&larr; Back</button>
+        </section>
+
+        <!-- 8 · result -->
+        <section class="step" data-step="8">
+            <div class="result-badge">Your performance profile</div>
+            <div class="result-title" id="rTitle">ENGINE-LIMITED</div>
+            <div class="result-band" id="rBand"></div>
+            <p class="result-what" id="rWhat"></p>
+            <div class="result-test"><span>How we'd measure it</span><div id="rTest"></div></div>
+            <div class="cta-row">
+                <a class="btn btn-accent" id="waBtn" href="https://wa.me/447852710207" target="_blank" rel="noopener">Book a Testing Day</a>
+                <a class="btn btn-ghost" href="/">See the full battery</a>
+            </div>
+            <p class="msg-preview">Tapping the button opens WhatsApp with your profile pre-filled &mdash; <b id="rMsg"></b> &mdash; so Marco already knows who you are before you've typed a word.</p>
+            <p class="note">Self-reported profiles are a starting point, not a diagnosis &mdash; the testing day is where the real number comes from.</p>
+            <button class="retake" id="retake">Retake the profile &larr;</button>
+        </section>
+    </div>
+
+<script>
+(function () {
+    var ans = {};
+    var LIM = {
+        eng: { name: 'ENGINE-LIMITED', what: 'Your own answer says the game runs out on you before the final whistle. That\u2019s an engine problem \u2014 repeated-sprint fitness, not jogging ability \u2014 and it\u2019s the most trainable of the four once someone actually measures it.' },
+        acc: { name: 'ACCELERATION-LIMITED', what: 'Losing the first five metres loses the second ball, the through ball, the tap-in. Acceleration off the mark is a technique-and-power problem, and it shows up in the 10m split before it shows up anywhere else.' },
+        agi: { name: 'AGILITY-LIMITED', what: 'Being readable in a one-v-one is a deceleration problem as much as a direction problem \u2014 the players who beat men re-accelerate faster out of the plant. That\u2019s measurable, and that\u2019s trainable.' },
+        pow: { name: 'POWER-LIMITED', what: 'Getting shrugged off the ball and losing headers comes down to lower-body power output. A jump height number makes it real \u2014 and gives you the benchmark to move.' }
+    };
+    var TESTS = {
+        '8\u201311': 'A 600\u2013800m run for the engine \u2014 no maximal aerobic test at this age. Sprint (10m & 20m), standing long jump and simple coached agility, all scored on technique as much as time.',
+        '12\u201314': 'The full four markers benchmarked to your age band \u2014 with the Yo-Yo IR1 as the engine test. Never chased against adult tables, especially mid growth spurt.',
+        '15\u201316': 'The full battery with the 30-15 intermittent fitness test for the engine, plus repeat-sprint response and video sprint technique.',
+        '17\u201318': 'The full battery against position benchmarks, a sprint profile against your positional demands, and the 30-15 for the engine.',
+        '19\u201323': 'The full battery against the benchmark you\u2019re actually judged on \u2014 your position, your level \u2014 with the 30-15 for the engine.',
+        'Adult': 'The full battery with load and injury history taken into account \u2014 engine and tendon resilience first, then output.'
+    };
+    function show(n) {
+        document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('on', s.dataset.step == n); });
+        var pct = n >= 8 ? 100 : Math.round(n / 8 * 100);
+        document.getElementById('bar').style.width = pct + '%';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function ageKey() {
+        var a = ans.age || '';
+        for (var k in TESTS) { if (a.indexOf(k.split('\u2013')[0]) === 0 || a === k) return k; }
+        return 'Adult';
+    }
+    document.querySelectorAll('.opt[data-k]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            ans[b.dataset.k] = b.dataset.v;
+            if (b.dataset.next == '8') finish(); else show(b.dataset.next);
+        });
+    });
+    document.querySelectorAll('[data-next="1"]').forEach(function (b) {
+        b.addEventListener('click', function () { ans = {}; show(1); });
+    });
+    document.querySelectorAll('.back').forEach(function (b) {
+        b.addEventListener('click', function () { show(b.dataset.back); });
+    });
+    function finish() {
+        var worst = ['eng', 'acc', 'agi', 'pow'].reduce(function (w, k) { return (ans[k] == '2' || ans[k] == '3') && ans[k] > (ans[w] == '3' ? '3' : ans[w] || '0') ? k : w; }, 'eng');
+        var worstScore = Math.max(ans.eng, ans.acc, ans.agi, ans.pow);
+        var key = worstScore == '0' ? null : worst;
+        var lim = key ? LIM[key] : { name: 'ALL-ROUND BASE', what: 'Nothing flagged as a weakness yet \u2014 which usually means either a genuinely balanced athlete or someone who hasn\u2019t been measured properly. The battery decides which.' };
+        var a = ans.age || 'Adult';
+        document.getElementById('rTitle').textContent = lim.name;
+        document.getElementById('rBand').textContent = (a === 'Adult' ? 'Adult' : 'Age ' + a) + (ans.pos && ans.pos !== 'anywhere' ? ' \u00b7 ' + ans.pos : '') + (ans.lvl ? ' \u00b7 ' + ans.lvl : '');
+        document.getElementById('rWhat').textContent = lim.what;
+        document.getElementById('rTest').innerHTML = TESTS[ageKey()] || TESTS['Adult'];
+        var msg = 'Hi Marco \u2014 I did the Performance Profile: ' + a + ' ' + (ans.pos || 'player') + ', ' + (ans.lvl || '') + ', ' + lim.name.toLowerCase() + ' profile. I\u2019d like to book a testing day.';
+        document.getElementById('waBtn').href = 'https://wa.me/447852710207?text=' + encodeURIComponent(msg);
+        document.getElementById('rMsg').textContent = '\u201C' + msg + '\u201D';
+        show(8);
+    }
+    document.getElementById('retake').addEventListener('click', function () { ans = {}; show(0); });
+})();
+</script>
+</body>
+</html>

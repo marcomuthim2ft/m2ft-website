@@ -29,6 +29,8 @@
 /assessment  /#testing  301!
 /quiz.html  /#testing  301!
 
+/profile  /profile.html  200!
+
 # Contact
 /contact.html  /#contact  301!
 /contact  /#contact  301!
