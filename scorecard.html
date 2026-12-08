@@ -328,17 +328,17 @@
             <input type="hidden" name="form-name" value="scorecard">
             <input type="hidden" name="diagnosis" id="fDiag">
             <input type="hidden" name="profile" id="fProfile">
-            <label for="em">Where do we send the full written profile?</label>
+            <label for="ph">Your WhatsApp number &mdash; so Marco can reply</label>
             <input type="text" name="first_name" id="fn" placeholder="First name" required>
-            <input type="email" name="email" id="em" placeholder="Email address" required>
-            <button class="cta" type="submit" id="sendBtn">Send my profile &rarr;</button>
+            <input type="tel" name="phone" id="ph" placeholder="WhatsApp number, e.g. 07700 900123" required><input type="email" name="email" id="em" placeholder="Email (optional)" style="margin-top:-.5rem"><p class="foot" style="margin:-.2rem 0 .9rem">We build your report on your phone and open WhatsApp with it ready to send. No waiting on email.</p>
+            <button class="cta" type="submit" id="sendBtn">Build my profile &rarr;</button>
             <a class="cta ghost" id="waBtn" href="#">Book a testing day</a>
             <p class="foot">The full profile is a four-page report: your diagnosis explained, the four markers in your age band, a drill for each, and what happens on a testing day. We send it by hand &mdash; usually within a day. No newsletter, no list.</p>
         </form>
 
         <form name="existing-numbers" data-netlify="true" hidden>
             <input type="hidden" name="form-name" value="existing-numbers">
-            <input name="player"><input name="email"><input name="age_band"><input name="sprint"><input name="cmj">
+            <input name="player"><input name="email"><input name="phone"><input name="age_band"><input name="sprint"><input name="cmj">
             <input name="slj"><input name="cod"><input name="engine"><input name="rsa"><input name="source"><input name="notes">
         </form>
 
@@ -540,7 +540,8 @@
             var payload = new URLSearchParams();
             payload.append('form-name', 'scorecard');
             payload.append('first_name', $('fn').value);
-            payload.append('email', $('em').value);
+            payload.append('email', $('em') ? $('em').value : '');
+            payload.append('phone', $('ph') ? $('ph').value : '');
             payload.append('diagnosis', $('fDiag').value);
             payload.append('profile', $('fProfile').value);
 
@@ -567,7 +568,7 @@
             } else {
                 (function () {
                     form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Send Marco your details on WhatsApp and he\u2019ll send the profile by hand.</div>'
-                        + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nEmail: ' + $('em').value + '\nAge band: ' + (window.__m2ftProfile || {}).band, 'Send my details to Marco')
+                        + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nPhone: ' + (($('ph')||{}).value||'') + '\nAge band: ' + (window.__m2ftProfile || {}).band, 'Send my details to Marco')
                         + numbersHTML();
                     bindNumbers();
                 })();
@@ -608,8 +609,8 @@
         var n = window.M2FTNORMS, band = window.__m2ftBand || '12–14';
         var F = n && n.FIELDS[band]; if (!F) return;
         var h = '<h3>You said you have been timed — add the numbers (optional)</h3>'
-            + '<p>A <b>' + band + '</b> testing day measures these. Fill in whatever you have and you\'ll see where it puts you \u2014 leave the rest blank and you\'ll still see the band averages.</p>'
-            + '<p style="font-size:.78rem;opacity:.85"><b>What we can benchmark:</b> sprint has published academy bands for boys and girls. Engine has a published mean from 15 upward. ' + (n.NO_STANDARD || '') + '</p><div class="numgrid">';
+            + '<p><b>' + band + '</b> testing day. Fill in what you have \u2014 blank is fine, you\'ll still see the band averages.</p>'
+            + '<p style="font-size:.74rem;opacity:.8;line-height:1.45"><b>Benchmarked:</b> sprint (published academy bands) and engine from 15 up. The jumps and the turn have no youth standard we\'d stand behind \u2014 your test day sets yours.</p><div class="numgrid">';
         h += '<div><label for="qsex">Boy or girl</label><select id="qsex"><option value="M">Boy</option><option value="F">Girl</option></select></div>';
         ['sprint','cmj','slj','cod','eng','rsa'].forEach(function (k) {
             var f = F[k]; if (!f) return;
@@ -625,8 +626,13 @@
             var v = b.dataset.v, wrap = document.getElementById('numStep');
             var has = (v === 'yes' || v === 'roughly');
             wrap.hidden = !has;
-            if (has && !wrap.innerHTML.trim()) renderNumStep();
-            if (!has) wrap.innerHTML = '';
+            if (has) {
+                if (!wrap.innerHTML.trim()) renderNumStep();
+                setTimeout(function () {
+                    var fld = document.getElementById('q_sprint') || wrap;
+                    fld.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 60);
+            } else { wrap.innerHTML = ''; }
         });
     });
 
@@ -708,6 +714,7 @@
             p.append('form-name', 'existing-numbers');
             p.append('player', $('fn') ? $('fn').value : '');
             p.append('email', $('em') ? $('em').value : '');
+            p.append('phone', $('ph') ? $('ph').value : '');
             p.append('age_band', (window.__m2ftProfile || {}).band || '');
             Object.keys(vals).forEach(function (k) { p.append(k, vals[k]); });
             fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() })
