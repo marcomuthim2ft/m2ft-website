@@ -78,6 +78,22 @@
     .nm-grid input,.nm-grid select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);font-family:var(--fb);font-size:.95rem;padding:.7rem .8rem;margin-bottom:.9rem}
     .nm-grid input:focus,.nm-grid select:focus{outline:none;border-color:var(--accent)}
     .nm-note{font-size:.8rem;color:var(--mist);line-height:1.5;margin:.2rem 0 1rem}
+    .numstep{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.3rem}
+    .numstep h3{font-family:var(--fd);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 .4rem}
+    .numstep p{font-size:.88rem;color:var(--mist);line-height:1.5;margin:0 0 1rem}
+    .numgrid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    .numgrid label{display:block;font-size:.76rem;color:var(--mist);margin-bottom:.28rem}
+    .numgrid input,.numgrid select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);font-family:var(--fb);font-size:.95rem;padding:.65rem .8rem}
+    .numgrid input:focus,.numgrid select:focus{outline:none;border-color:var(--accent)}
+    @media(max-width:560px){.numgrid{grid-template-columns:1fr}}
+    .cmp{margin:1.6rem 0}
+    .cmp table{width:100%;border-collapse:collapse;font-size:.9rem}
+    .cmp th{text-align:left;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);padding:.5rem 0;border-bottom:1px solid var(--line);font-weight:700}
+    .cmp td{padding:.62rem 0;border-bottom:1px solid var(--line);color:var(--text)}
+    .cmp td:last-child,.cmp th:last-child{text-align:right;color:var(--mist)}
+    .cmp .you{color:var(--accent);font-weight:700}
+    .cmp .note{font-size:.78rem;color:var(--mist);line-height:1.5;margin-top:.8rem}
+    .nm-you{font-family:var(--fb);font-size:2.5px;font-weight:700;fill:#090B10}
     .nm-done{font-size:.95rem;color:var(--text);line-height:1.6}
     .nm-chart{width:100%;height:auto;display:block;margin:.2rem 0 .1rem;overflow:visible}
     .nm-lbl{font-family:var(--fb);font-size:2.6px;fill:var(--mist);letter-spacing:.1em;text-transform:uppercase}
@@ -183,6 +199,7 @@
             <button class="opt" data-k="timed" data-v="no-want" data-next="6">No, but I'd like to know<span class="tick">&rarr;</span></button>
             <button class="opt" data-k="timed" data-v="no-care" data-next="6">No, and it's never mattered to me<span class="tick">&rarr;</span></button>
         </div>
+        <div id="numStep" class="numstep" hidden></div>
         <button class="back" data-back="4">&larr; Back</button>
     </section>
 
@@ -299,7 +316,7 @@
 
         <div class="block">
             <h2>Your week, colour-coded</h2>
-            <div id="weekPreview" class="wklist"></div>
+            <div id="cmpWrap"></div><div id="weekPreview" class="wklist"></div>
         </div>
 
         <div class="block">
@@ -498,11 +515,12 @@
             }).join('') + (plan.dropped.length ? '<p class="note">Didn\u2019t fit: ' + plan.dropped.map(function(k){return L.C[k].name;}).join(', ') + '. Two honest sessions beat four crammed ones.</p>' : '');
         }
 
-        window.__m2ftProfile = {
+        window.__m2ftBand = (ans.band || '12–14');
+            window.__m2ftProfile = {
             first: '', band: band, bandName: BANDNAME[band], head: head, body: BODY[wk] || BODY.UNKNOWN,
             cost: "Right now, this marker is costing you " + (COST[wk] || COST.UNKNOWN),
             cant: CANT[wk] || CANT.UNKNOWN, battery: BAND[band], posName: posName, pos: pos,
-            weak: wk, level: lvl || '', week: plan.week, plan: plan.plan, dropped: plan.dropped, matchLabel: matchLabel, kickOff: ans.kickOff || '', trainLabel: trainLabel, timed: (ans.timed === 'yes' ? 'Yes, timed before' : ans.timed === 'roughly' ? 'Roughly' : ans.timed === 'no-want' ? "No, but I'd like to know" : ans.timed === 'no-care' ? "No, and it's never mattered" : ''),
+            weak: wk, level: lvl || '', nums: collectNums(), sex: (document.getElementById('qsex') || {}).value || 'M', week: plan.week, plan: plan.plan, dropped: plan.dropped, matchLabel: matchLabel, kickOff: ans.kickOff || '', trainLabel: trainLabel, timed: (ans.timed === 'yes' ? 'Yes, timed before' : ans.timed === 'roughly' ? 'Roughly' : ans.timed === 'no-want' ? "No, but I'd like to know" : ans.timed === 'no-care' ? "No, and it's never mattered" : ''),
             days: (ans.days || '').replace('-', '\u2013') + ' per week',
             goal: { know: "I'd know if I'm actually good enough", picked: "I'd get picked, or make the squad", waste: "I'd stop wasting time on the wrong training", scout: "I'd have something to show a scout or academy", confidence: "I'd feel more confident going into games" }[ans.goal] || '',
             dont: "Heavy loading, max-speed chasing, long conditioning blocks"
@@ -558,6 +576,69 @@
     }
 
 
+
+
+    function comparisonHTML() {
+        var n = window.M2FTNORMS, p = window.__m2ftProfile || {};
+        if (!n) return '';
+        var F = n.FIELDS[p.band || '12–14']; if (!F) return '';
+        var sex = p.sex || 'M';
+        var nums = p.nums || [];
+        var got = {}; nums.forEach(function (x) { got[x.k] = x.value; });
+        var sprintVal = got.sprint || '';
+        var j = sprintVal ? n.judge(F.test, sex, p.band, sprintVal) : null;
+        var rows = '';
+        ['sprint','cmj','slj','cod','eng','rsa'].forEach(function (k) {
+            var f = F[k]; if (!f) return;
+            var ref = (k === 'sprint') ? (n.averageTime(F.test, sex, p.band) + 's typical') : '&mdash;';
+            var mine = got[k] ? (got[k] + (f.unit ? ' ' + f.unit : '')) : '&mdash;';
+            rows += '<tr><td>' + f.l + '</td><td class="you">' + mine + '</td><td>' + ref + '</td></tr>';
+        });
+        return '<div class="cmp"><h3 style="font-family:var(--fd);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-bottom:.9rem">How you compare &mdash; ' + (p.band || '') + ' ' + (sex === 'F' ? 'girls' : 'boys') + '</h3>'
+            + n.chart({ test: F.test, band: p.band, value: sprintVal, sex: sex })
+            + '<table><thead><tr><th>Test</th><th style="text-align:right">You</th><th>Typical</th></tr></thead><tbody>' + rows + '</tbody></table>'
+            + '<p class="note">' + (j ? '<b>Your ' + (F.test === 'm20' ? '20m' : '30m') + ' puts you at ' + j.band.toLowerCase() + '.</b> ' + j.blurb + ' ' : '')
+            + 'Sprint bands come from published academy standards for boys and girls. The other tests are shown blank on the right because we don\'t publish a typical number we haven\'t measured ourselves &mdash; your testing day fills those in.</p></div>';
+    }
+
+    /* ── optional test numbers, asked inside the quiz, band-gated ── */
+    function renderNumStep() {
+        var n = window.M2FTNORMS, band = window.__m2ftBand || '12–14';
+        var F = n && n.FIELDS[band]; if (!F) return;
+        var h = '<h3>You said you have been timed — add the numbers (optional)</h3>'
+            + '<p>A <b>' + band + '</b> testing day measures these. Fill in whatever you have and you\'ll see where it puts you; leave the rest blank and you\'ll still see the band averages.</p><div class="numgrid">';
+        h += '<div><label for="qsex">Boy or girl</label><select id="qsex"><option value="M">Boy</option><option value="F">Girl</option></select></div>';
+        ['sprint','cmj','slj','cod','eng','rsa'].forEach(function (k) {
+            var f = F[k]; if (!f) return;
+            var lab = f.l + (f.u ? ' (' + f.u + ')' : '');
+            h += '<div><label for="q_' + k + '">' + lab + '</label><input id="q_' + k + '" data-k="' + k + '" type="text" inputmode="decimal" placeholder="e.g. ' + f.ph + '"></div>';
+        });
+        h += '</div>';
+        document.getElementById('numStep').innerHTML = h;
+    }
+
+    document.querySelectorAll('.opt[data-k="timed"]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var v = b.dataset.v, wrap = document.getElementById('numStep');
+            var has = (v === 'yes' || v === 'roughly');
+            wrap.hidden = !has;
+            if (has && !wrap.innerHTML.trim()) renderNumStep();
+            if (!has) wrap.innerHTML = '';
+        });
+    });
+
+    function collectNums() {
+        var out = [], F = window.M2FTNORMS && window.M2FTNORMS.FIELDS[window.__m2ftBand || '12–14'];
+        if (!F) return out;
+        ['sprint','cmj','slj','cod','eng','rsa'].forEach(function (k) {
+            var el = document.getElementById('q_' + k);
+            if (!el || !el.value.trim()) return;
+            var f = F[k]; if (!f) return;
+            out.push({ k: k, label: f.l, unit: f.u, value: el.value.trim() });
+        });
+        return out;
+    }
+
     /* WhatsApp relay — the lead reaches Marco even if email never fires */
     function relayBtn(text, label) {
         return '<a class="cta" style="margin-top:1rem;display:block;text-align:center" target="_blank" rel="noopener" href="https://wa.me/447852710207?text='
@@ -595,6 +676,12 @@
         if (b.rsa) f += '<div><label for="nrsa">6&times;30m drop-off (%)</label><input id="nrsa" name="rsa" type="text" inputmode="decimal" placeholder="e.g. 4.2"></div>';
         f += '<div><label for="nsrc">How was the sprint timed?</label><select id="nsrc" name="source"><option value="">Choose one</option><option>Electronic gates</option><option>Stopwatch</option><option>Not sure</option></select></div>';
 
+        if ((p0.nums || []).length) {
+            return '<div class="nm"><h3>Where you sit</h3>'
+                + '<p class="nm-intro">Your numbers against the band. Nothing to re-enter.</p>'
+                + n.chart({ test: b.test, band: band, value: (p0.nums.filter(function (x) { return x.k === 'sprint'; })[0] || {}).value, sex: p0.sex })
+                + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span><span><i style="background:#7FE0A8"></i>Elite</span></div></div>';
+        }
         return head
             + '<p class="nm-intro">These are exactly what a ' + band + ' testing day measures, so your numbers go straight onto the same scale as ours. Only fill in what you have \u2014 a gap is more useful than a guess.</p>'
             + '<div id="nmForm"><div class="nm-grid">' + f + '</div>'

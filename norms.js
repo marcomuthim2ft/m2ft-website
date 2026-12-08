@@ -121,8 +121,40 @@ window.M2FTNORMS = (function () {
     svg += '<text x="' + am.toFixed(2) + '" y="' + (y - 6.5) + '" text-anchor="middle" class="nm-lbl nm-lbl-m">BOYS</text>';
     svg += '<line x1="' + af.toFixed(2) + '" y1="' + (y - 5) + '" x2="' + af.toFixed(2) + '" y2="' + (y + bh + 1) + '" stroke="#FF8FD0" stroke-width="0.7" stroke-dasharray="1.2 1"/>';
     svg += '<text x="' + af.toFixed(2) + '" y="' + (y + bh + 11) + '" text-anchor="middle" class="nm-lbl nm-lbl-f">GIRLS</text>';
+    if (opts.value) {
+      var vv = parseFloat(String(opts.value).replace(",", "."));
+      if (isFinite(vv)) {
+        var vx = Math.max(1, Math.min(99, xOf(vv)));
+        svg += '<rect x="' + (vx - 0.55).toFixed(2) + '" y="' + (y - 1.6) + '" width="1.1" height="' + (bh + 3.2) + '" fill="#F2F5F8"/>';
+        svg += '<rect x="' + (vx - 2.6).toFixed(2) + '" y="' + (y - 9) + '" width="5.2" height="6" rx="1.2" fill="#F2F5F8"/>';
+        svg += '<text x="' + vx.toFixed(2) + '" y="' + (y - 4.8) + '" text-anchor="middle" class="nm-you">YOU</text>';
+      }
+    }
     return svg + '</svg>';
   }
 
-  return { judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS };
+
+  /* what each band's testing day actually measures — shared by quiz and PDF */
+  var FIELDS = {
+    "8–11":  { test:"m20", sprint:{k:"sprint",l:"20m sprint",u:"s",ph:"3.42"}, cmj:{l:"Countermovement jump",u:"cm",ph:"28"},
+               slj:{l:"Standing long jump",u:"cm",ph:"145"}, cod:{l:"Modified 5-0-5",u:"s",ph:"2.85"},
+               eng:{l:"600m run",u:"",ph:"2:35"} },
+    "12–14": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.62"}, cmj:{l:"Countermovement jump",u:"cm",ph:"34"},
+               slj:{l:"Standing long jump",u:"cm",ph:"185"}, cod:{l:"5-0-5 (best side)",u:"s",ph:"2.62"},
+               eng:{l:"Yo-Yo IR1 level",u:"",ph:"16.3"} },
+    "15–16": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.36"}, cmj:{l:"Countermovement jump",u:"cm",ph:"42"},
+               cod:{l:"5-0-5 (best side)",u:"s",ph:"2.48"}, eng:{l:"30-15 IFT level",u:"",ph:"19.1"},
+               rsa:{l:"6\u00d730m drop-off",u:"%",ph:"4.2"} },
+    "17–18": { test:"m30", sprint:{k:"sprint",l:"30m split of your 40m",u:"s",ph:"4.28"}, cmj:{l:"Countermovement jump",u:"cm",ph:"47"},
+               cod:{l:"Reactive change of direction",u:"s",ph:"2.40"}, eng:{l:"30-15 IFT level",u:"",ph:"20.2"},
+               rsa:{l:"6\u00d730m drop-off",u:"%",ph:"3.6"} },
+    "19–23": { test:"m30", sprint:{k:"sprint",l:"30m split of your 40m",u:"s",ph:"4.24"}, cmj:{l:"Countermovement jump",u:"cm",ph:"50"},
+               cod:{l:"Reactive change of direction",u:"s",ph:"2.36"}, eng:{l:"30-15 IFT level",u:"",ph:"20.8"},
+               rsa:{l:"6\u00d730m drop-off",u:"%",ph:"3.4"} },
+    "Adult": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.42"}, cmj:{l:"Countermovement jump",u:"cm",ph:"40"},
+               slj:{l:"Standing long jump",u:"cm",ph:"190"}, cod:{l:"5-0-5 (best side)",u:"s",ph:"2.70"},
+               eng:{l:"30-15 IFT level",u:"",ph:"18.4"} }
+  };
+
+  return { FIELDS: FIELDS, judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS };
 })();
