@@ -236,7 +236,7 @@
             <label for="em">Where do we send the full written profile?</label>
             <input type="text" name="first_name" id="fn" placeholder="First name" required>
             <input type="email" name="email" id="em" placeholder="Email address" required>
-            <button class="cta" type="submit">Send my profile &rarr;</button>
+            <button class="cta" type="submit" id="sendBtn">Send my profile &rarr;</button>
             <a class="cta ghost" id="waBtn" href="#">Book a testing day</a>
             <p class="foot">The full profile is a four-page report: your diagnosis explained, the four markers in your age band, a drill for each, and what happens on a testing day. We send it by hand &mdash; usually within a day. No newsletter, no list.</p>
         </form>
@@ -246,6 +246,8 @@
     </section>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="/scorecard-pdf.js" defer></script>
 <script>
 (function () {
     var ans = {};
@@ -350,7 +352,63 @@
 
         var msg = "Hi Marco \u2014 I did the Scorecard: " + band + " " + posName + ", " + (lvl || "player") + ". It flagged " + wk.toLowerCase() + ". I'd like to book a testing day.";
         $('waBtn').href = "https://wa.me/447852710207?text=" + encodeURIComponent(msg);
-        $('msg').textContent = "Your WhatsApp message will read: \u201C" + msg + "\u201D";
+                $('msg').textContent = "Your WhatsApp message reads: \u201C" + msg + "\u201D";
+        window.__m2ftProfile = {
+            first: '', band: band, bandName: BANDNAME[band], head: head, body: BODY[wk] || BODY.UNKNOWN,
+            cost: "Right now, this marker is costing you " + (COST[wk] || COST.UNKNOWN),
+            cant: CANT[wk] || CANT.UNKNOWN, battery: BAND[band], posName: posName, pos: pos,
+            weak: wk, level: lvl || '', timed: (ans.timed === 'yes' ? 'Yes, timed before' : ans.timed === 'roughly' ? 'Roughly' : ans.timed === 'no-want' ? "No, but I'd like to know" : ans.timed === 'no-care' ? "No, and it's never mattered" : ''),
+            days: (ans.days || '').replace('-', '\u2013') + ' per week',
+            goal: { know: "I'd know if I'm actually good enough", picked: "I'd get picked, or make the squad", waste: "I'd stop wasting time on the wrong training", scout: "I'd have something to show a scout or academy", confidence: "I'd feel more confident going into games" }[ans.goal] || '',
+            dont: "Heavy loading, max-speed chasing, long conditioning blocks"
+        };
+    }
+
+    var form = document.querySelector('form[name="scorecard"]');
+    if (form) {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = $('sendBtn');
+            btn.textContent = 'Building your profile\u2026';
+            btn.disabled = true;
+
+            var fd = new FormData(form);
+            var fn = ($('fn').value || 'player').trim().split(/\s+/)[0];
+            var payload = new URLSearchParams();
+            payload.append('form-name', 'scorecard');
+            payload.append('first_name', $('fn').value);
+            payload.append('email', $('em').value);
+            payload.append('diagnosis', $('fDiag').value);
+            payload.append('profile', $('fProfile').value);
+
+            var send = fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: payload.toString()
+            }).catch(function () { return null; });
+
+            function makePdf() {
+                try {
+                    var p = window.__m2ftProfile;
+                    p.first = fn;
+                    var doc = window.M2FTPDF.build(p);
+                    var safe = fn.replace(/[^a-z0-9]/gi, '');
+                    doc.save('M2FT-Profile-' + (safe || 'player') + '.pdf');
+                    form.innerHTML = '<div class="callout"><b>Your profile is downloading now.</b> Four pages \u2014 the diagnosis, the four markers in your age band, a drill for each, and what happens on a testing day. If it doesn\u2019t appear, check your downloads folder or your phone\u2019s Files app.</div>'
+                        + '<a class="cta" style="margin-top:1.2rem" href="' + $('waBtn').href + '">Book a testing day</a>';
+                } catch (err) {
+                    form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Your details were still saved \u2014 Marco will send the profile by hand.</div>';
+                }
+            }
+
+            if (window.M2FTPDF && window.jspdf) {
+                send.then(makePdf);
+            } else {
+                send.then(function () {
+                    form.innerHTML = '<div class="callout"><b>Your profile has been requested.</b> Marco will send the four-page report by hand, usually within a day.</div>';
+                });
+            }
+        });
     }
 })();
 </script>
