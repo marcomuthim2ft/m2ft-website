@@ -540,7 +540,8 @@
                     var safe = fn.replace(/[^a-z0-9]/gi, '');
                     doc.save('M2FT-Profile-' + (safe || 'player') + '.pdf');
                     form.innerHTML = '<div class="callout"><b>Your profile is downloading now.</b> Four pages \u2014 the diagnosis, the four markers in your age band, a drill for each, and what happens on a testing day. If it doesn\u2019t appear, check your downloads folder or your phone\u2019s Files app.</div>'
-                        + '<a class="cta" style="margin-top:1.2rem" href="' + $('waBtn').href + '">Book a testing day</a>'
+                        + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nAge band: ' + p.band + ' (' + p.bandName + ')\nPosition: ' + p.posName + '\nFlagged: ' + p.wk + '\nDiagnosis: ' + p.head + '\nSignal: ' + $('fDiag').value, 'Send my profile to Marco on WhatsApp')
+                        + '<p class="foot" style="margin-top:.6rem">Your details are saved either way. This button just gets them to Marco immediately rather than waiting on email.</p>'
                         + numbersHTML();
                     bindNumbers();
                 } catch (err) {
@@ -558,6 +559,13 @@
                 });
             }
         });
+    }
+
+
+    /* WhatsApp relay — the lead reaches Marco even if email never fires */
+    function relayBtn(text, label) {
+        return '<a class="cta" style="margin-top:1rem;display:block;text-align:center" target="_blank" rel="noopener" href="https://wa.me/447852710207?text='
+            + encodeURIComponent(text) + '">' + (label || 'Send this to Marco on WhatsApp') + ' \u2192</a>';
     }
 
     /* ── post-download: bring your own numbers ─────────────────── */
@@ -629,7 +637,10 @@
                         + n2.chart({ test: b2.test, band: band })
                         + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span><span><i style="background:#7FE0A8"></i>Elite</span></div>';
                 }
-                f.innerHTML = verdict + '<p class="nm-done"><b>Got them.</b> Marco will check the protocol and put them next to your band average \u2014 usually within a day.</p>';
+                var lines = [];
+                    Object.keys(vals).forEach(function (k) { if (vals[k]) lines.push(k + ': ' + vals[k]); });
+                    var msg = 'Hi Marco \u2014 my M2FT test numbers.\n\nAge band: ' + (window.__m2ftProfile || {}).band + '\n' + lines.join('\n') + (j ? ('\n\nSprint band: ' + j.band) : '');
+                    f.innerHTML = verdict + '<p class="nm-done"><b>Got them.</b> Saved on our side \u2014 and if you tap below, they reach me straight away.</p>' + relayBtn(msg, 'Send my numbers to Marco');
             }
         });
     }
