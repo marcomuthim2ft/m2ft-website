@@ -15,7 +15,7 @@
     "8–11": { name: "Foundation", dontexact: "Heavy loading, max-speed chasing, long conditioning blocks.",
       battery: "600–800m run (no maximal aerobic test), 20m sprint with a 10m split, standing long jump and countermovement jump, modified 5-0-5. Scored on technique as much as time." },
     "12–14": { name: "Growth spurt", dontexact: "Personal bests during a growth spurt — coordination dips first, then returns.",
-      battery: "30m sprint with 5/10/20m splits, CMJ, standing long jump and 2kg ball throw, 5-0-5 both directions plus single-leg jumps to screen left against right, and the Yo-Yo IR1 for the engine." },
+      battery: "30m sprint with 5/10/20m splits, countermovement and standing long jump, 5-0-5 both directions plus single-leg jumps to screen left against right, and the Yo-Yo IR1 for the engine." },
     "15–16": { name: "Development", dontexact: "Specialising into one physical quality at the cost of the others.",
       battery: "30m sprint plus a flying 20m, CMJ and squat jump, 5-0-5 both directions, the 30-15 intermittent fitness test, 6×30m repeat sprints, and five fast rebounds for reactive strength." },
     "17–18": { name: "Performance", dontexact: "Extra volume in-season. Maintenance beats accumulation once fixtures pile up.",

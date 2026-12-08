@@ -70,6 +70,16 @@
     .chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--mist);font-family:var(--fb);font-size:.85rem;padding:.6rem .95rem;cursor:pointer;transition:.15s}
     .chip:hover{border-color:var(--accent);color:var(--text)}
     .chip.on{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}
+    .nm{margin-top:1.4rem;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.4rem}
+    .nm h3{font-family:var(--fd);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin:0 0 .7rem;font-weight:700}
+    .nm p.nm-intro{font-size:.95rem;color:var(--mist);margin:0 0 1.2rem;line-height:1.55}
+    .nm-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    .nm-grid label{display:block;font-size:.78rem;color:var(--mist);margin-bottom:.3rem}
+    .nm-grid input,.nm-grid select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);font-family:var(--fb);font-size:.95rem;padding:.7rem .8rem;margin-bottom:.9rem}
+    .nm-grid input:focus,.nm-grid select:focus{outline:none;border-color:var(--accent)}
+    .nm-note{font-size:.8rem;color:var(--mist);line-height:1.5;margin:.2rem 0 1rem}
+    .nm-done{font-size:.95rem;color:var(--text);line-height:1.6}
+    @media(max-width:560px){.nm-grid{grid-template-columns:1fr}}
     .gate input[type=time]{max-width:180px}
     .wklist{display:grid;gap:.3rem;margin-top:.2rem}
     .wkrow{display:grid;grid-template-columns:3.2rem 4px 1fr;align-items:center;gap:.7rem;font-size:.88rem;padding:.35rem 0}
@@ -302,6 +312,12 @@
             <p class="foot">The full profile is a four-page report: your diagnosis explained, the four markers in your age band, a drill for each, and what happens on a testing day. We send it by hand &mdash; usually within a day. No newsletter, no list.</p>
         </form>
 
+        <form name="existing-numbers" data-netlify="true" hidden>
+            <input type="hidden" name="form-name" value="existing-numbers">
+            <input name="player"><input name="email"><input name="sprint20"><input name="sprint30">
+            <input name="cmj"><input name="beep"><input name="yoyo"><input name="source"><input name="notes">
+        </form>
+
         <div class="msg" id="msg"></div>
         <button class="back" id="retake">&larr; Start again</button>
     </section>
@@ -363,7 +379,7 @@
     };
     var BAND = {
         "8–11": "600\u2013800m run (no maximal aerobic test), 20m sprint with a 10m split, standing long jump and countermovement jump, modified 5-0-5. Scored on technique as much as time.",
-        "12–14": "30m sprint with 5/10/20m splits, CMJ, standing long jump and 2kg ball throw, 5-0-5 both directions plus single-leg jumps to screen left against right, and the Yo-Yo IR1 for the engine.",
+        "12–14": "30m sprint with 5/10/20m splits, countermovement and standing long jump, 5-0-5 both directions plus single-leg jumps to screen left against right, and the Yo-Yo IR1 for the engine.",
         "15–16": "30m sprint plus a flying 20m, CMJ and squat jump, 5-0-5 both directions, the 30-15 intermittent fitness test, 6\u00d730m repeat sprints, and five fast rebounds for reactive strength.",
         "17–18": "40m sprint with splits plus a flying 20m, drop jumps and reactive strength, reactive change of direction, the 30-15 IFT and 6\u00d730m repeat sprints reported as fatigue drop-off.",
         "19–23": "40m sprint plus a flying 30m, a full power set including peak power and reactive strength index, reactive change of direction, the 30-15 IFT or Yo-Yo IR2, and 6\u00d730m repeat sprints.",
@@ -516,9 +532,12 @@
                     var safe = fn.replace(/[^a-z0-9]/gi, '');
                     doc.save('M2FT-Profile-' + (safe || 'player') + '.pdf');
                     form.innerHTML = '<div class="callout"><b>Your profile is downloading now.</b> Four pages \u2014 the diagnosis, the four markers in your age band, a drill for each, and what happens on a testing day. If it doesn\u2019t appear, check your downloads folder or your phone\u2019s Files app.</div>'
-                        + '<a class="cta" style="margin-top:1.2rem" href="' + $('waBtn').href + '">Book a testing day</a>';
+                        + '<a class="cta" style="margin-top:1.2rem" href="' + $('waBtn').href + '">Book a testing day</a>'
+                        + numbersHTML();
+                    bindNumbers();
                 } catch (err) {
-                    form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Your details were still saved \u2014 Marco will send the profile by hand.</div>';
+                    form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Your details were still saved \u2014 Marco will send the profile by hand.</div>' + numbersHTML();
+                    bindNumbers();
                 }
             }
 
@@ -526,11 +545,53 @@
                 send.then(makePdf);
             } else {
                 send.then(function () {
-                    form.innerHTML = '<div class="callout"><b>Your profile has been requested.</b> Marco will send the four-page report by hand, usually within a day.</div>';
+                    form.innerHTML = '<div class="callout"><b>Your profile has been requested.</b> Marco will send the four-page report by hand, usually within a day.</div>' + numbersHTML();
+                    bindNumbers();
                 });
             }
         });
     }
+
+    /* ── post-download: bring your own numbers ─────────────────── */
+    function numbersHTML() {
+        return '<div class="nm"><h3>Got numbers already?</h3>'
+            + '<p class="nm-intro">If you have been tested before \\u2014 at a club, a school, a county trial or a college fitness test \\u2014 send what you have and Marco will put it next to the band average, and tell you whether it is actually comparable.</p>'
+            + '<form id="nmForm"><div class="nm-grid">'
+            + '<div><label for="n20">20m sprint (seconds)</label><input id="n20" name="sprint20" type="text" inputmode="decimal" placeholder="e.g. 3.12"></div>'
+            + '<div><label for="n30">30m sprint (seconds)</label><input id="n30" name="sprint30" type="text" inputmode="decimal" placeholder="e.g. 4.45"></div>'
+            + '<div><label for="ncmj">Vertical jump (cm)</label><input id="ncmj" name="cmj" type="text" inputmode="decimal" placeholder="e.g. 38"></div>'
+            + '<div><label for="nbeep">Beep test (level reached)</label><input id="nbeep" name="beep" type="text" inputmode="decimal" placeholder="e.g. 9.4"></div>'
+            + '<div><label for="nyoyo">Yo-Yo test (level)</label><input id="nyoyo" name="yoyo" type="text" inputmode="decimal" placeholder="e.g. 16.3"></div>'
+            + '<div><label for="nsrc">How was it timed?</label><select id="nsrc" name="source"><option value="">Choose one</option><option>Electronic gates</option><option>Stopwatch</option><option>Not sure</option></select></div>'
+            + '</div>'
+            + '<p class="nm-note">Only fill in what you actually have. Leave the rest blank \\u2014 a gap is more useful to us than a guess.</p>'
+            + '<button class="cta" type="submit" id="nmBtn">Send my numbers</button></form></div>';
+    }
+
+    function bindNumbers() {
+        var f = document.getElementById('nmForm');
+        if (!f) return;
+        f.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var g = function (id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
+            var vals = { sprint20: g('n20'), sprint30: g('n30'), cmj: g('ncmj'), beep: g('nbeep'), yoyo: g('nyoyo'), source: g('nsrc') };
+            var has = ['sprint20', 'sprint30', 'cmj', 'beep', 'yoyo'].some(function (k) { return vals[k]; });
+            var btn = document.getElementById('nmBtn');
+            if (!has) { btn.textContent = 'Add at least one number first'; return; }
+            btn.disabled = true; btn.textContent = 'Sending\\u2026';
+            var p = new URLSearchParams();
+            p.append('form-name', 'existing-numbers');
+            p.append('player', $('fn') ? $('fn').value : '');
+            p.append('email', $('em') ? $('em').value : '');
+            Object.keys(vals).forEach(function (k) { p.append(k, vals[k]); });
+            fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() })
+                .then(done).catch(done);
+            function done() {
+                f.innerHTML = '<p class="nm-done"><b>Got them.</b> Marco will check the protocol and put them next to your band average \\u2014 usually within a day. One thing worth knowing now: if that sprint time came off a stopwatch, treat any difference under about a tenth of a second as noise, because hand-timing is less precise than the change we are trying to spot.</p>';
+            }
+        });
+    }
+
 })();
 </script>
 </body>
