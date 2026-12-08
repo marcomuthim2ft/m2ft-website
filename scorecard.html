@@ -64,6 +64,18 @@
     .cta{display:inline-flex;align-items:center;gap:.7rem;background:var(--accent);color:var(--ink);font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;border:none;border-radius:10px;padding:1.05rem 1.7rem;cursor:pointer;text-decoration:none}
     .cta.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:.6rem}
     .cta.ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .wk{display:grid;gap:.5rem;margin-bottom:1.6rem}
+    .wl{display:block;font-family:var(--fd);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-top:.9rem}
+    .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+    .chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--mist);font-family:var(--fb);font-size:.85rem;padding:.6rem .95rem;cursor:pointer;transition:.15s}
+    .chip:hover{border-color:var(--accent);color:var(--text)}
+    .chip.on{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}
+    .gate input[type=time]{max-width:180px}
+    .wklist{display:grid;gap:.3rem;margin-top:.2rem}
+    .wkrow{display:grid;grid-template-columns:3.2rem 4px 1fr;align-items:center;gap:.7rem;font-size:.88rem;padding:.35rem 0}
+    .wkd{font-family:var(--fd);font-weight:700;font-size:.7rem;letter-spacing:.1em;color:var(--mist)}
+    .wkrow i{display:block;height:18px;border-radius:2px}
+    .wkt{color:var(--text)}
     .foot{color:var(--mist);font-size:.78rem;line-height:1.6;margin-top:1.6rem}
     .msg{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;font-size:.82rem;color:var(--mist);margin-top:1.4rem;line-height:1.55}
     @media(max-width:640px){.cta{width:100%;justify-content:center}.cta.ghost{margin:.7rem 0 0;width:100%}}
@@ -200,7 +212,51 @@
         <button class="back" data-back="7">&larr; Back</button>
     </section>
 
+
     <section class="step" data-step="9">
+        <div class="eyebrow">09 &middot; Your week</div>
+        <h2 class="qhead">Where does training fit?</h2>
+        <p class="qsub">Your plan is built around this. Be accurate &mdash; a plan that fights your week gets abandoned.</p>
+
+        <div class="wk">
+            <label class="wl">Match day</label>
+            <div class="chips" id="matchChips">
+                <button type="button" class="chip" data-md="0">Mon</button>
+                <button type="button" class="chip" data-md="1">Tue</button>
+                <button type="button" class="chip" data-md="2">Wed</button>
+                <button type="button" class="chip" data-md="3">Thu</button>
+                <button type="button" class="chip" data-md="4">Fri</button>
+                <button type="button" class="chip on" data-md="5">Sat</button>
+                <button type="button" class="chip" data-md="6">Sun</button>
+            </div>
+
+            <label class="wl" for="ko">Kick-off time</label>
+            <input type="time" id="ko" value="10:30">
+
+            <label class="wl">Days you already train with your club</label>
+            <div class="chips" id="trainChips">
+                <button type="button" class="chip" data-td="0">Mon</button>
+                <button type="button" class="chip" data-td="1">Tue</button>
+                <button type="button" class="chip" data-td="2">Wed</button>
+                <button type="button" class="chip" data-td="3">Thu</button>
+                <button type="button" class="chip" data-td="4">Fri</button>
+                <button type="button" class="chip" data-td="5">Sat</button>
+                <button type="button" class="chip" data-td="6">Sun</button>
+            </div>
+
+            <label class="wl">Where would you do the extra work?</label>
+            <div class="chips" id="venueChips">
+                <button type="button" class="chip on" data-vn="pitch">On a pitch</button>
+                <button type="button" class="chip" data-vn="home">At home</button>
+                <button type="button" class="chip" data-vn="gym">In a gym</button>
+            </div>
+        </div>
+
+        <button class="start" id="weekGo">Build my week &rarr;</button>
+        <p class="note" id="weekWarn"></p>
+        <button class="back" data-back="8">&larr; Back</button>
+    </section>
+    <section class="step" data-step="10">
         <div class="badge">Your diagnosis</div>
         <h2 class="rtitle" id="rTitle"></h2>
         <p class="rband" id="rBand"></p>
@@ -222,6 +278,11 @@
 
         <div class="callout">
             <b>Every word above is a prediction, not a measurement.</b> It's built from what you told us &mdash; your age band, your position, your answers. The only way to know where you actually sit is to time you.
+        </div>
+
+        <div class="block">
+            <h2>Your week, colour-coded</h2>
+            <div id="weekPreview" class="wklist"></div>
         </div>
 
         <div class="block">
@@ -247,6 +308,7 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="/scorecard-logic.js" defer></script>
 <script src="/scorecard-pdf.js" defer></script>
 <script>
 (function () {
@@ -311,10 +373,10 @@
 
     function show(n) {
         document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('on', s.dataset.step == n); });
-        var pct = n >= 9 ? 100 : Math.round(n / 8 * 100);
+        var pct = n >= 10 ? 100 : Math.round(n / 9 * 100);
         $('bar').style.width = pct + '%';
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (n === 9) render();
+        if (n === 10) render();
     }
 
     document.querySelectorAll('.opt').forEach(function (b) {
@@ -329,11 +391,54 @@
     $('go').addEventListener('click', function () { show(1); });
     $('retake').addEventListener('click', function () { ans = {}; show(0); });
 
+    ans.matchDay = 5; ans.trainingDays = []; ans.freeDays = []; ans.venue = 'pitch';
+    function syncFree() {
+        var free = [];
+        for (var d = 0; d < 7; d++) {
+            if (d === ans.matchDay) continue;
+            if (ans.trainingDays.indexOf(d) !== -1) continue;
+            free.push(d);
+        }
+        ans.freeDays = free;
+        var w = $('weekWarn');
+        if (free.length === 0) w.textContent = "You have no free days \u2014 set at least one, or the plan has nowhere to sit.";
+        else if (free.length === 1) w.textContent = "One free day. You'll get one session \u2014 the right one, for your weakest marker.";
+        else w.textContent = free.length + " free days. We'll use the best of them.";
+    }
+    document.querySelectorAll('#matchChips .chip').forEach(function (b) {
+        b.addEventListener('click', function () {
+            document.querySelectorAll('#matchChips .chip').forEach(function (x) { x.classList.remove('on'); });
+            b.classList.add('on'); ans.matchDay = +b.dataset.md; syncFree();
+        });
+    });
+    document.querySelectorAll('#trainChips .chip').forEach(function (b) {
+        b.addEventListener('click', function () {
+            b.classList.toggle('on');
+            var d = +b.dataset.td, i = ans.trainingDays.indexOf(d);
+            if (i === -1) ans.trainingDays.push(d); else ans.trainingDays.splice(i, 1);
+            syncFree();
+        });
+    });
+    document.querySelectorAll('#venueChips .chip').forEach(function (b) {
+        b.addEventListener('click', function () {
+            document.querySelectorAll('#venueChips .chip').forEach(function (x) { x.classList.remove('on'); });
+            b.classList.add('on'); ans.venue = b.dataset.vn;
+        });
+    });
+    syncFree();
+    $('weekGo').addEventListener('click', function () {
+        if (!ans.freeDays.length) { $('weekWarn').textContent = "At least one free training day is needed."; return; }
+        ans.kickOff = $('ko').value || "";
+        show(10);
+    });
+
     function render() {
-        var wk = ans.weak || "UNKNOWN";
+        var L = window.M2FTLogic;
+        var diag = L.diagnose(ans);
+        var wk = diag.wk;
         var pos = ans.pos || "UNFIXED";
         var band = ans.band || "Adult";
-        var head = wk === "UNKNOWN" ? UNK : (HEAD[wk + "|" + pos] || HEAD[wk + "|UNFIXED"]);
+        var head = diag.head;
 
         var posName = { GK: "Goalkeeper", WIDE: "Wide defender / midfielder", CENTRAL: "Central midfielder", DEFSTRIKER: "Defender / striker", UNFIXED: "Position not fixed" }[pos];
         var lvl = ans.level || "";
@@ -341,10 +446,10 @@
 
         $('rTitle').textContent = head;
         $('rBand').textContent = bandLabel + " \u00b7 " + posName + (lvl ? " \u00b7 " + lvl : "");
-        $('rBody').innerHTML = BODY[wk] || BODY.UNKNOWN;
-        $('rCost').textContent = "Right now, this marker is costing you " + (COST[wk] || COST.UNKNOWN);
-        $('rCant').textContent = CANT[wk] || CANT.UNKNOWN;
-        $('rTest').textContent = BAND[band];
+        $('rBody').textContent = diag.body;
+        $('rCost').textContent = diag.cost;
+        $('rCant').textContent = diag.cant;
+        $('rTest').textContent = diag.battery;
 
         var diag = head + " [" + band + " / " + pos + " / " + wk + "]";
         $('fDiag').value = diag;
@@ -353,11 +458,27 @@
         var msg = "Hi Marco \u2014 I did the Scorecard: " + band + " " + posName + ", " + (lvl || "player") + ". It flagged " + wk.toLowerCase() + ". I'd like to book a testing day.";
         $('waBtn').href = "https://wa.me/447852710207?text=" + encodeURIComponent(msg);
                 $('msg').textContent = "Your WhatsApp message reads: \u201C" + msg + "\u201D";
+        var DAYN = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+        var plan = L.planWeek(ans);
+        var matchLabel = DAYN[ans.matchDay] + (ans.kickOff ? ', ' + ans.kickOff : '');
+        var trainLabel = (ans.trainingDays || []).length ? ans.trainingDays.slice().sort().map(function(d){return DAYN[d].slice(0,3);}).join(', ') : 'none';
+        var wkBox = $('weekPreview');
+        if (wkBox) {
+            wkBox.innerHTML = plan.week.map(function (d) {
+                var tag, col;
+                if (d.kind === 'match') { tag = 'MATCH' + (ans.kickOff ? ' ' + ans.kickOff : ''); col = '#F2F5F8'; }
+                else if (d.kind === 'session') { tag = d.s.colour + ' \u00b7 ' + d.s.title; col = 'rgb(' + d.s.hex.join(',') + ')'; }
+                else if (d.kind === 'club') { tag = 'Club training'; col = '#5A6476'; }
+                else { tag = 'Rest'; col = '#5A6476'; }
+                return '<div class="wkrow"><span class="wkd">' + d.dayName + '</span><i style="background:' + col + '"></i><span class="wkt">' + tag + '</span></div>';
+            }).join('') + (plan.dropped.length ? '<p class="note">Didn\u2019t fit: ' + plan.dropped.map(function(k){return L.C[k].name;}).join(', ') + '. Two honest sessions beat four crammed ones.</p>' : '');
+        }
+
         window.__m2ftProfile = {
             first: '', band: band, bandName: BANDNAME[band], head: head, body: BODY[wk] || BODY.UNKNOWN,
             cost: "Right now, this marker is costing you " + (COST[wk] || COST.UNKNOWN),
             cant: CANT[wk] || CANT.UNKNOWN, battery: BAND[band], posName: posName, pos: pos,
-            weak: wk, level: lvl || '', timed: (ans.timed === 'yes' ? 'Yes, timed before' : ans.timed === 'roughly' ? 'Roughly' : ans.timed === 'no-want' ? "No, but I'd like to know" : ans.timed === 'no-care' ? "No, and it's never mattered" : ''),
+            weak: wk, level: lvl || '', week: plan.week, plan: plan.plan, dropped: plan.dropped, matchLabel: matchLabel, kickOff: ans.kickOff || '', trainLabel: trainLabel, timed: (ans.timed === 'yes' ? 'Yes, timed before' : ans.timed === 'roughly' ? 'Roughly' : ans.timed === 'no-want' ? "No, but I'd like to know" : ans.timed === 'no-care' ? "No, and it's never mattered" : ''),
             days: (ans.days || '').replace('-', '\u2013') + ' per week',
             goal: { know: "I'd know if I'm actually good enough", picked: "I'd get picked, or make the squad", waste: "I'd stop wasting time on the wrong training", scout: "I'd have something to show a scout or academy", confidence: "I'd feel more confident going into games" }[ans.goal] || '',
             dont: "Heavy loading, max-speed chasing, long conditioning blocks"
