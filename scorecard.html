@@ -321,8 +321,8 @@
 
         <form name="existing-numbers" data-netlify="true" hidden>
             <input type="hidden" name="form-name" value="existing-numbers">
-            <input name="player"><input name="email"><input name="sprint20"><input name="sprint30">
-            <input name="cmj"><input name="beep"><input name="yoyo"><input name="source"><input name="notes">
+            <input name="player"><input name="email"><input name="age_band"><input name="sprint"><input name="cmj">
+            <input name="slj"><input name="cod"><input name="engine"><input name="rsa"><input name="source"><input name="notes">
         </form>
 
         <div class="msg" id="msg"></div>
@@ -561,26 +561,40 @@
     }
 
     /* ── post-download: bring your own numbers ─────────────────── */
+    /* field set per age band — exactly what that band's battery tests, nothing else */
+    var NMB = {
+        "8–11":  { test: 'm20', sprint: '20m sprint (seconds)', sp: '3.42', slj: 'Standing long jump (cm)', sljPh: '145', cod: 'Modified 5-0-5 (seconds)', codPh: '2.85', eng: '600m run time, or Yo-Yo IR1 level', engPh: '2:35 or 15.2', rsa: false },
+        "12–14": { test: 'm30', sprint: '30m sprint (seconds)', sp: '4.62', slj: 'Standing long jump (cm)', sljPh: '185', cod: '5-0-5 (seconds, best side)', codPh: '2.62', eng: 'Yo-Yo IR1 level', engPh: '16.3', rsa: false },
+        "15–16": { test: 'm30', sprint: '30m sprint (seconds)', sp: '4.36', slj: null, cod: '5-0-5 (seconds, best side)', codPh: '2.48', eng: '30-15 IFT level', engPh: '19.1', rsa: true },
+        "17–18": { test: 'm30', sprint: '30m split from your 40m (seconds)', sp: '4.28', slj: null, cod: 'Reactive change of direction (seconds)', codPh: '2.40', eng: '30-15 IFT level', engPh: '20.2', rsa: true },
+        "19–23": { test: 'm30', sprint: '30m split from your 40m (seconds)', sp: '4.24', slj: null, cod: 'Reactive change of direction (seconds)', codPh: '2.36', eng: '30-15 IFT level, or Yo-Yo IR2', engPh: '20.8', rsa: true },
+        "Adult": { test: 'm30', sprint: '30m sprint (seconds)', sp: '4.42', slj: 'Standing long jump (cm)', sljPh: '190', cod: '5-0-5 (seconds, best side)', codPh: '2.70', eng: '30-15 IFT level', engPh: '18.4', rsa: false }
+    };
+
     function numbersHTML() {
         var n = window.M2FTNORMS, p0 = window.__m2ftProfile || {};
+        var band = p0.band || '12–14';
+        var b = NMB[band] || NMB['12–14'];
+        var dist = (b.test === 'm20' ? '20m' : '30m');
         var head = '<div class="nm"><h3>Got numbers already?</h3>';
         if (n) {
-            head += '<p class="nm-intro" style="margin-bottom:.7rem">Where a ' + ((p0.band === "12\u201314") ? "12\u201314" : (p0.band || "12\u201314")) + ' player sits on 20m sprint, compared with boys and girls of the same age band.</p>'
-                + n.chart({ test: 'm20', band: p0.band || '12\u201314' })
+            head += '<p class="nm-intro" style="margin-bottom:.7rem">Where a ' + band + ' player sits on ' + dist + ' sprint, compared with boys and girls of the same age band.</p>'
+                + n.chart({ test: b.test, band: band })
                 + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span><span><i style="background:#7FE0A8"></i>Elite</span></div>';
         }
+        var f = '<div><label for="nsex">Boy or girl</label><select id="nsex"><option value="M">Boy</option><option value="F">Girl</option></select></div>'
+            + '<div><label for="nsp">' + b.sprint + '</label><input id="nsp" name="sprint" type="text" inputmode="decimal" placeholder="e.g. ' + b.sp + '"></div>'
+            + '<div><label for="ncmj">Countermovement jump (cm)</label><input id="ncmj" name="cmj" type="text" inputmode="decimal" placeholder="e.g. 38"></div>';
+        if (b.slj) f += '<div><label for="nslj">' + b.slj + '</label><input id="nslj" name="slj" type="text" inputmode="decimal" placeholder="e.g. ' + b.sljPh + '"></div>';
+        f += '<div><label for="ncod">' + b.cod + '</label><input id="ncod" name="cod" type="text" inputmode="decimal" placeholder="e.g. ' + b.codPh + '"></div>'
+            + '<div><label for="neng">' + b.eng + '</label><input id="neng" name="engine" type="text" inputmode="text" placeholder="e.g. ' + b.engPh + '"></div>';
+        if (b.rsa) f += '<div><label for="nrsa">6&times;30m drop-off (%)</label><input id="nrsa" name="rsa" type="text" inputmode="decimal" placeholder="e.g. 4.2"></div>';
+        f += '<div><label for="nsrc">How was the sprint timed?</label><select id="nsrc" name="source"><option value="">Choose one</option><option>Electronic gates</option><option>Stopwatch</option><option>Not sure</option></select></div>';
+
         return head
-            + '<p class="nm-intro">If you have been tested before \\u2014 at a club, a school, a county trial or a college fitness test \\u2014 send what you have and Marco will put it next to the band average, and tell you whether it is actually comparable.</p>'
-            + '<form id="nmForm"><div class="nm-grid">'
-            + '<div><label for="nsex">Boy or girl</label><select id="nsex"><option value="M">Boy</option><option value="F">Girl</option></select></div>'
-            + '<div><label for="n20">20m sprint (seconds)</label><input id="n20" name="sprint20" type="text" inputmode="decimal" placeholder="e.g. 3.12"></div>'
-            + '<div><label for="n30">30m sprint (seconds)</label><input id="n30" name="sprint30" type="text" inputmode="decimal" placeholder="e.g. 4.45"></div>'
-            + '<div><label for="ncmj">Vertical jump (cm)</label><input id="ncmj" name="cmj" type="text" inputmode="decimal" placeholder="e.g. 38"></div>'
-            + '<div><label for="nbeep">Beep test (level reached)</label><input id="nbeep" name="beep" type="text" inputmode="decimal" placeholder="e.g. 9.4"></div>'
-            + '<div><label for="nyoyo">Yo-Yo test (level)</label><input id="nyoyo" name="yoyo" type="text" inputmode="decimal" placeholder="e.g. 16.3"></div>'
-            + '<div><label for="nsrc">How was it timed?</label><select id="nsrc" name="source"><option value="">Choose one</option><option>Electronic gates</option><option>Stopwatch</option><option>Not sure</option></select></div>'
-            + '</div>'
-            + '<p class="nm-note">Only fill in what you actually have. Leave the rest blank \\u2014 a gap is more useful to us than a guess.</p>'
+            + '<p class="nm-intro">These are exactly what a ' + band + ' testing day measures, so your numbers go straight onto the same scale as ours. Only fill in what you have \\u2014 a gap is more useful than a guess.</p>'
+            + '<form id="nmForm"><div class="nm-grid">' + f + '</div>'
+            + '<p class="nm-note">A sprint time from a phone or a stopwatch usually reads one to two tenths quicker than gates. Say so below and Marco will allow for it.</p>'
             + '<button class="cta" type="submit" id="nmBtn">Send my numbers</button></form></div>';
     }
 
@@ -591,27 +605,31 @@
             e.preventDefault();
             var g = function (id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
             window.__m2ftSex = g('nsex') || 'M';
-            var vals = { sprint20: g('n20'), sprint30: g('n30'), cmj: g('ncmj'), beep: g('nbeep'), yoyo: g('nyoyo'), source: g('nsrc') };
-            var has = ['sprint20', 'sprint30', 'cmj', 'beep', 'yoyo'].some(function (k) { return vals[k]; });
+            var vals = { sprint: g('nsp'), cmj: g('ncmj'), slj: g('nslj'), cod: g('ncod'), engine: g('neng'), rsa: g('nrsa'), source: g('nsrc') };
+            var has = ['sprint', 'cmj', 'slj', 'cod', 'engine', 'rsa'].some(function (k) { return vals[k]; });
             var btn = document.getElementById('nmBtn');
             if (!has) { btn.textContent = 'Add at least one number first'; return; }
-            btn.disabled = true; btn.textContent = 'Sending\\u2026';
+            btn.disabled = true; btn.textContent = 'Sending\u2026';
             var p = new URLSearchParams();
             p.append('form-name', 'existing-numbers');
             p.append('player', $('fn') ? $('fn').value : '');
             p.append('email', $('em') ? $('em').value : '');
+            p.append('age_band', (window.__m2ftProfile || {}).band || '');
             Object.keys(vals).forEach(function (k) { p.append(k, vals[k]); });
             fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() })
                 .then(done).catch(done);
             function done() {
-                var n2 = window.M2FTNORMS, pf = window.__m2ftProfile || {}, sex = (window.__m2ftSex || 'M');
-                var j = (n2 && vals.sprint20) ? n2.judge('m20', sex, pf.band || '12\u201314', vals.sprint20) : null;
+                var n2 = window.M2FTNORMS, pf = window.__m2ftProfile || {}, sex = window.__m2ftSex;
+                var band = pf.band || '12\u201314', b2 = NMB[band] || NMB['12\u201314'];
+                var j = (n2 && vals.sprint) ? n2.judge(b2.test, sex, band, vals.sprint) : null;
                 var verdict = '';
                 if (j) {
-                    verdict = '<p class="nm-verdict"><b>Your 20m time: ' + vals.sprint20 + 's \u2014 ' + j.band.toLowerCase() + '.</b> For a ' + (pf.band || '') + ' ' + (sex === 'F' ? 'girl' : 'boy') + ', that is ' + j.blurb + '</p>'
-                        + n2.chart({ test: 'm20', band: pf.band || '12\u201314' });
+                    var dist = b2.test === 'm20' ? '20m' : '30m';
+                    verdict = '<p class="nm-verdict"><b>Your ' + dist + ' time: ' + vals.sprint + 's \u2014 ' + j.band.toLowerCase() + '.</b> For a ' + band + ' ' + (sex === 'F' ? 'girl' : 'boy') + ', that is ' + j.blurb + '</p>'
+                        + n2.chart({ test: b2.test, band: band })
+                        + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span><span><i style="background:#7FE0A8"></i>Elite</span></div>';
                 }
-                f.innerHTML = verdict + '<p class="nm-done"><b>Got them.</b> Marco will check the protocol and put them next to your band average \\u2014 usually within a day. One thing worth knowing now: if that sprint time came off a stopwatch, treat any difference under about a tenth of a second as noise, because hand-timing is less precise than the change we are trying to spot.</p>';
+                f.innerHTML = verdict + '<p class="nm-done"><b>Got them.</b> Marco will check the protocol and put them next to your band average \u2014 usually within a day.</p>';
             }
         });
     }
