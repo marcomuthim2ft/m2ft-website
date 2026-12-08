@@ -30,6 +30,7 @@
 /quiz.html  /#testing  301!
 
 /profile  /profile.html  200!
+/scorecard  /scorecard.html  200!
 
 # Contact
 /contact.html  /#contact  301!

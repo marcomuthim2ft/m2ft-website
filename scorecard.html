@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Scorecard — Which Marker Is Costing You Minutes? | Marco Muthi Performance</title>
+    <meta name="description" content="Eight questions, two minutes. Find out which of the four physical markers — sprint, agility, power, engine — is actually costing you minutes, benchmarked to your age band and position.">
+    <link rel="canonical" href="https://m2ftperformance.com/scorecard">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Marco Muthi Performance">
+    <meta property="og:title" content="The Scorecard — free 2-minute diagnosis">
+    <meta property="og:description" content="Which marker is costing you minutes? Find your profile, then measure it for real.">
+    <meta property="og:image" content="https://m2ftperformance.com/og-image.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+    :root{--ink:#090B10;--panel:#10131A;--panel2:#151923;--text:#F2F5F8;--mist:#98A2B3;--accent:#7FD4FF;--line:rgba(255,255,255,.08);--fd:'Archivo','Helvetica Neue',sans-serif;--fb:'Space Grotesk','Segoe UI',sans-serif}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--ink);color:var(--text);font-family:var(--fb);font-weight:300;min-height:100vh;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .shell{max-width:860px;margin:0 auto;padding:0 1.25rem 4rem}
+    .top{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0 0}
+    .mark{font-family:var(--fd);font-weight:800;letter-spacing:.14em;font-size:.85rem;text-decoration:none}
+    .mark em{color:var(--accent);font-style:normal}
+    .home{color:var(--mist);font-size:.8rem;text-decoration:none;letter-spacing:.12em;text-transform:uppercase}
+    .home:hover{color:var(--accent)}
+    .progress{height:3px;background:var(--line);border-radius:2px;margin:1.4rem 0 2.4rem;overflow:hidden}
+    .fill{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+    .step{display:none}
+    .step.on{display:block;animation:fade .35s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .eyebrow{font-family:var(--fd);font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+    h1{font-family:var(--fd);font-weight:800;font-size:clamp(2rem,5.6vw,3.4rem);line-height:1.04;text-transform:uppercase}
+    h1 .thin{color:var(--mist)}
+    .lede{color:var(--mist);font-size:1.02rem;line-height:1.6;max-width:46ch;margin:1.2rem 0 2rem}
+    .qhead{font-family:var(--fd);font-weight:800;font-size:clamp(1.35rem,3.4vw,2rem);text-transform:uppercase;line-height:1.12;margin-bottom:.5rem}
+    .qsub{color:var(--mist);font-size:.92rem;margin-bottom:1.6rem}
+    .opts{display:grid;gap:.7rem}
+    .opt{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:var(--fb);font-weight:400;font-size:1rem;padding:1.05rem 1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:border-color .15s,background .15s,transform .1s}
+    .opt:hover{border-color:var(--accent);background:var(--panel2)}
+    .opt:active{transform:scale(.99)}
+    .opt small{display:block;color:var(--mist);font-size:.8rem;margin-top:.2rem}
+    .opt .tick{color:var(--accent);font-family:var(--fd);font-weight:700;opacity:0;transition:opacity .15s}
+    .opt:hover .tick{opacity:1}
+    .back{background:none;border:none;color:var(--mist);font-family:var(--fb);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin-top:1.8rem;padding:.4rem 0}
+    .back:hover{color:var(--accent)}
+    .start{display:inline-flex;align-items:center;gap:.7rem;background:var(--accent);color:var(--ink);font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;border:none;border-radius:10px;padding:1.05rem 1.7rem;cursor:pointer;margin-top:.4rem}
+    .start:hover{filter:brightness(1.08)}
+    .note{color:var(--mist);font-size:.78rem;margin-top:1rem;letter-spacing:.04em}
+    .badge{display:inline-block;font-family:var(--fd);font-weight:800;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--accent);padding:.35rem .7rem;border-radius:4px;margin-bottom:1.2rem}
+    .rtitle{font-family:var(--fd);font-weight:800;font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.06;text-transform:uppercase;margin-bottom:.8rem}
+    .rband{color:var(--mist);font-family:var(--fd);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2rem}
+    .block{border-top:1px solid var(--line);padding-top:1.3rem;margin-top:1.3rem}
+    .block h2{font-family:var(--fd);font-weight:700;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);margin-bottom:.7rem}
+    .block p{font-size:1rem;line-height:1.65}
+    .block p+p{margin-top:.9rem}
+    .callout{background:var(--panel);border-left:2px solid var(--accent);padding:1.1rem 1.2rem;border-radius:0 8px 8px 0;margin-top:1.5rem;font-size:.88rem;line-height:1.6;color:#C9D3DF}
+    .callout b{color:var(--text)}
+    .gate{margin-top:2rem}
+    .gate label{display:block;font-family:var(--fd);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-bottom:.5rem}
+    .gate input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:var(--fb);font-size:1rem;padding:.95rem 1.1rem;margin-bottom:.9rem}
+    .gate input:focus{outline:none;border-color:var(--accent)}
+    .cta{display:inline-flex;align-items:center;gap:.7rem;background:var(--accent);color:var(--ink);font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;border:none;border-radius:10px;padding:1.05rem 1.7rem;cursor:pointer;text-decoration:none}
+    .cta.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:.6rem}
+    .cta.ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .foot{color:var(--mist);font-size:.78rem;line-height:1.6;margin-top:1.6rem}
+    .msg{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;font-size:.82rem;color:var(--mist);margin-top:1.4rem;line-height:1.55}
+    @media(max-width:640px){.cta{width:100%;justify-content:center}.cta.ghost{margin:.7rem 0 0;width:100%}}
+    </style>
+</head>
+<body>
+<div class="shell">
+    <div class="top">
+        <a class="mark" href="/">MARCO MUTHI PERFORMANCE<em>.</em></a>
+        <a class="home" href="/">Back to site</a>
+    </div>
+    <div class="progress"><div class="fill" id="bar"></div></div>
+
+    <section class="step on" data-step="0">
+        <div class="eyebrow">The Scorecard</div>
+        <h1>Which of the four markers<br><span class="thin">is costing you minutes?</span></h1>
+        <p class="lede">Eight questions, about two minutes. You'll get a diagnosis built from your age band and your position &mdash; then the one thing a questionnaire can't tell you.</p>
+        <button class="start" id="go">Start the scorecard &rarr;</button>
+        <p class="note">No email needed to see your result.</p>
+    </section>
+
+    <section class="step" data-step="1">
+        <div class="eyebrow">01 &middot; Age</div>
+        <h2 class="qhead">How old is the player?</h2>
+        <p class="qsub">This sets the benchmark. A nine-year-old and a semi-pro never chase the same numbers.</p>
+        <div class="opts">
+            <button class="opt" data-k="band" data-v="8–11" data-next="2">8&ndash;11<small>Foundation</small><span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="band" data-v="12–14" data-next="2">12&ndash;14<small>Growth spurt</small><span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="band" data-v="15–16" data-next="2">15&ndash;16<small>Development</small><span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="band" data-v="17–18" data-next="2">17&ndash;18<small>Performance</small><span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="band" data-v="19–23" data-next="2">19&ndash;23<small>Senior &amp; semi-pro</small><span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="band" data-v="Adult" data-next="2">Adult<small>Amateur &amp; returning</small><span class="tick">&rarr;</span></button>
+        </div>
+        <button class="back" data-back="0">&larr; Back</button>
+    </section>
+
+    <section class="step" data-step="2">
+        <div class="eyebrow">02 &middot; Level</div>
+        <h2 class="qhead">Where do you play now?</h2>
+        <p class="qsub">No wrong answer &mdash; "just training" is a normal one.</p>
+        <div class="opts">
+            <button class="opt" data-k="level" data-v="school" data-next="3">School football<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="level" data-v="grassroots" data-next="3">Grassroots / Sunday league<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="level" data-v="district" data-next="3">District or county<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="level" data-v="academy" data-next="3">Academy<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="level" data-v="semi-pro" data-next="3">Semi-pro or pro<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="level" data-v="training only" data-next="3">Just training, not in a team<span class="tick">&rarr;</span></button>
+        </div>
+        <button class="back" data-back="1">&larr; Back</button>
+    </section>
+
+    <section class="step" data-step="3">
+        <div class="eyebrow">03 &middot; Your game</div>
+        <h2 class="qhead">What gets you in the team?</h2>
+        <p class="qsub">Answer the way you'd answer a coach, not a form.</p>
+        <div class="opts">
+            <button class="opt" data-k="strength" data-v="engine" data-next="4">My engine &mdash; I outrun people<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="strength" data-v="speed" data-next="4">My speed &mdash; I'm gone in a race<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="strength" data-v="power" data-next="4">My power &mdash; I win the physical battle<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="strength" data-v="tech" data-next="4">My first touch and passing<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="strength" data-v="reading" data-next="4">My reading of the game<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="strength" data-v="unsure" data-next="4">Honestly? I'm not sure<span class="tick">&rarr;</span></button>
+        </div>
+        <button class="back" data-back="2">&larr; Back</button>
+    </section>
+
+    <section class="step" data-step="4">
+        <div class="eyebrow">04 &middot; The gap</div>
+        <h2 class="qhead">Last season, what cost you most?</h2>
+        <p class="qsub">Be honest. This one decides your whole result.</p>
+        <div class="opts">
+            <button class="opt" data-k="weak" data-v="ENGINE" data-next="5">I fade &mdash; good early, gone late<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="weak" data-v="SPEED" data-next="5">I get caught in a race<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="weak" data-v="POWER" data-next="5">I get knocked off the ball<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="weak" data-v="AGILITY" data-next="5">I can't turn or change direction quickly<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="weak" data-v="UNKNOWN" data-next="5">I don't know &mdash; nobody's ever told me<span class="tick">&rarr;</span></button>
+        </div>
+        <button class="back" data-back="3">&larr; Back</button>
+    </section>
+
+    <section class="step" data-step="5">
+        <div class="eyebrow">05 &middot; Measurement</div>
+        <h2 class="qhead">Do you know your 10-metre sprint time?</h2>
+        <p class="qsub">Almost everyone says no. That's the point.</p>
+        <div class="opts">
+            <button class="opt" data-k="timed" data-v="yes" data-next="6">Yes, I've been timed<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="timed" data-v="roughly" data-next="6">Roughly &mdash; someone timed me once<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="timed" data-v="no-want" data-next="6">No, but I'd like to know<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="timed" data-v="no-care" data-next="6">No, and it's never mattered to me<span class="tick">&rarr;</span></button>
+        </div>
+        <button class="back" data-back="4">&larr; Back</button>
+    </section>
+
+    <section class="step" data-step="6">
+        <div class="eyebrow">06 &middot; Position</div>
+        <h2 class="qhead">Where do you play most?</h2>
+        <p class="qsub">This is what your report gets benchmarked against.</p>
+        <div class="opts">
+            <button class="opt" data-k="pos" data-v="GK" data-next="7">Goalkeeper<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="pos" data-v="WIDE" data-next="7">Full-back or wing-back<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="pos" data-v="WIDE" data-next="7">Wide midfielder or winger<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="pos" data-v="CENTRAL" data-next="7">Central midfielder<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="pos" data-v="DEFSTRIKER" data-next="7">Centre-back<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="pos" data-v="DEFSTRIKER" data-next="7">Striker<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="pos" data-v="UNFIXED" data-next="7">Not fixed yet &mdash; I play everywhere<small>Completely normal under 12</small><span class="tick">&rarr;</span></button>
+        </div>
+        <button class="back" data-back="5">&larr; Back</button>
+    </section>
+
+    <section class="step" data-step="7">
+        <div class="eyebrow">07 &middot; Load</div>
+        <h2 class="qhead">How many days a week do you train?</h2>
+        <p class="qsub">Include club training and matches, not just extra work.</p>
+        <div class="opts">
+            <button class="opt" data-k="days" data-v="0-1" data-next="8">0&ndash;1<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="days" data-v="2-3" data-next="8">2&ndash;3<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="days" data-v="4-5" data-next="8">4&ndash;5<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="days" data-v="6+" data-next="8">6+<span class="tick">&rarr;</span></button>
+        </div>
+        <button class="back" data-back="6">&larr; Back</button>
+    </section>
+
+    <section class="step" data-step="8">
+        <div class="eyebrow">08 &middot; The goal</div>
+        <h2 class="qhead">If you knew your numbers, what would change?</h2>
+        <p class="qsub">Last one.</p>
+        <div class="opts">
+            <button class="opt" data-k="goal" data-v="know" data-next="9">I'd know if I'm actually good enough<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="goal" data-v="picked" data-next="9">I'd get picked, or make the squad<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="goal" data-v="waste" data-next="9">I'd stop wasting time on the wrong training<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="goal" data-v="scout" data-next="9">I'd have something to show a scout or academy<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="goal" data-v="confidence" data-next="9">I'd feel more confident going into games<span class="tick">&rarr;</span></button>
+        </div>
+        <button class="back" data-back="7">&larr; Back</button>
+    </section>
+
+    <section class="step" data-step="9">
+        <div class="badge">Your diagnosis</div>
+        <h2 class="rtitle" id="rTitle"></h2>
+        <p class="rband" id="rBand"></p>
+
+        <div class="block">
+            <h2>What we read from your answers</h2>
+            <p id="rBody"></p>
+        </div>
+
+        <div class="block">
+            <h2>What it's costing you</h2>
+            <p id="rCost"></p>
+        </div>
+
+        <div class="block">
+            <h2>What a questionnaire can't tell you</h2>
+            <p id="rCant"></p>
+        </div>
+
+        <div class="callout">
+            <b>Every word above is a prediction, not a measurement.</b> It's built from what you told us &mdash; your age band, your position, your answers. The only way to know where you actually sit is to time you.
+        </div>
+
+        <div class="block">
+            <h2>Your age band's battery</h2>
+            <p id="rTest"></p>
+        </div>
+
+        <form class="gate" name="scorecard" method="POST" data-netlify="true" action="/scorecard-thanks.html">
+            <input type="hidden" name="form-name" value="scorecard">
+            <input type="hidden" name="diagnosis" id="fDiag">
+            <input type="hidden" name="profile" id="fProfile">
+            <label for="em">Where do we send the full written profile?</label>
+            <input type="text" name="first_name" id="fn" placeholder="First name" required>
+            <input type="email" name="email" id="em" placeholder="Email address" required>
+            <button class="cta" type="submit">Send my profile &rarr;</button>
+            <a class="cta ghost" id="waBtn" href="#">Book a testing day</a>
+            <p class="foot">The full profile is a four-page report: your diagnosis explained, the four markers in your age band, a drill for each, and what happens on a testing day. We send it by hand &mdash; usually within a day. No newsletter, no list.</p>
+        </form>
+
+        <div class="msg" id="msg"></div>
+        <button class="back" id="retake">&larr; Start again</button>
+    </section>
+</div>
+
+<script>
+(function () {
+    var ans = {};
+    var $ = function (id) { return document.getElementById(id); };
+
+    var HEAD = {
+        "ENGINE|WIDE": "You're a wide player with a 60-minute engine. The position needs 90.",
+        "ENGINE|CENTRAL": "Right profile, wrong fuel tank.",
+        "ENGINE|DEFSTRIKER": "Your engine is fine for the role. Your first step isn't.",
+        "ENGINE|GK": "Keepers rarely lose games on engine. If you fade late, that's unusual \u2014 and fixable.",
+        "ENGINE|UNFIXED": "Your fitness is the ceiling \u2014 wherever you end up playing.",
+        "SPEED|WIDE": "For a wide player, this is the one that costs you.",
+        "SPEED|CENTRAL": "Not a sprinter's role \u2014 but you're losing the transition.",
+        "SPEED|DEFSTRIKER": "You win the duel and lose the race after it.",
+        "SPEED|GK": "Your first three steps decide every 1v1. That's the gap.",
+        "SPEED|UNFIXED": "Top speed is your gap \u2014 and it's the most trainable one you have.",
+        "POWER|WIDE": "Wide roles forgive this \u2014 until the duel at the back post.",
+        "POWER|CENTRAL": "You're getting moved off the ball in the middle third.",
+        "POWER|DEFSTRIKER": "This is the one that decides your position.",
+        "POWER|GK": "Reach and spring are a keeper's currency. This is the one to fix.",
+        "POWER|UNFIXED": "Strength is the gap. In most positions it's fixable in six weeks.",
+        "AGILITY|WIDE": "You're fast in a straight line and slow in a phone box.",
+        "AGILITY|CENTRAL": "Central midfield is a turning sport. This is your bottleneck.",
+        "AGILITY|DEFSTRIKER": "First step decides your duels \u2014 and yours is late.",
+        "AGILITY|GK": "Keepers live in a five-metre box. Your turning circle is the problem.",
+        "AGILITY|UNFIXED": "Change of direction is the gap, and it's the one players never train."
+    };
+    var UNK = "You don't know where you're losing time. That's the most common answer \u2014 and the most expensive.";
+
+    var BODY = {
+        ENGINE: "Fading late is rarely a general fitness problem. It's usually a <b>repeat-sprint</b> problem: the first five sprints are fine, the sixth onwards aren't. Standard conditioning doesn't fix it, because the bottleneck isn't your lungs \u2014 it's how fast your legs recover between efforts.",
+        SPEED: "Acceleration over the first five metres decides duels, second balls and through-balls. It's also the most trainable part of the sprint curve \u2014 which is good news, because most players spend their time on top-speed work that never touches it.",
+        POWER: "Getting knocked off the ball is rarely about size. It's force production in the first half-second, and how well you use your base. A lighter player with good mechanics wins more duels than a heavier one without them. Power is the most measurable of the four.",
+        AGILITY: "Change of direction is the half of agility nobody trains. Players assume it's the same as speed \u2014 it isn't. You can be quick over twenty metres and lose every five-metre turn, because turning is a deceleration skill, and deceleration is trainable.",
+        UNKNOWN: "Almost every player asked gives this answer. Not through carelessness \u2014 because nobody has ever measured them. And here's the trap: when you don't know which marker is holding you back, you train the one you <i>enjoy</i>. The gap never closes, because it was never the one being trained."
+    };
+    var COST = {
+        ENGINE: "the last twenty minutes of every game \u2014 the phase where matches are actually decided.",
+        SPEED: "every race you should win and every recovery run you don't quite make \u2014 the two moments a coach remembers.",
+        POWER: "possession in the final third, and the goals that come from a second of hold-up play.",
+        AGILITY: "every 50/50 in the middle third, and the second ball you're always a fraction late to.",
+        UNKNOWN: "a season. Sometimes the age group where selection actually happens."
+    };
+    COST.GK = "the saves that look routine on television and aren't \u2014 the low one to your left, the second phase after a parry.";
+    var CANT = {
+        ENGINE: "your actual repeat-sprint drop-off. That needs electronic timing across six efforts, not a questionnaire \u2014 two players with identical answers can differ by 12% in how far they fall away.",
+        SPEED: "whether your gap is acceleration or top speed. They look identical from the touchline and they train completely differently.",
+        POWER: "your force output, and whether one side is materially weaker. Asymmetry is common, invisible, and a known injury risk.",
+        AGILITY: "whether the gap is in your legs or your mechanics. Both present the same way and need opposite fixes.",
+        UNKNOWN: "everything \u2014 which is precisely the point. There's no baseline to train against."
+    };
+    var BAND = {
+        "8–11": "600\u2013800m run (no maximal aerobic test), 20m sprint with a 10m split, standing long jump and countermovement jump, modified 5-0-5. Scored on technique as much as time.",
+        "12–14": "30m sprint with 5/10/20m splits, CMJ, standing long jump and 2kg ball throw, 5-0-5 both directions plus single-leg jumps to screen left against right, and the Yo-Yo IR1 for the engine.",
+        "15–16": "30m sprint plus a flying 20m, CMJ and squat jump, 5-0-5 both directions, the 30-15 intermittent fitness test, 6\u00d730m repeat sprints, and five fast rebounds for reactive strength.",
+        "17–18": "40m sprint with splits plus a flying 20m, drop jumps and reactive strength, reactive change of direction, the 30-15 IFT and 6\u00d730m repeat sprints reported as fatigue drop-off.",
+        "19–23": "40m sprint plus a flying 30m, a full power set including peak power and reactive strength index, reactive change of direction, the 30-15 IFT or Yo-Yo IR2, and 6\u00d730m repeat sprints.",
+        "Adult": "30m sprint with a flying 20m load-managed around injury history, CMJ and standing long jump, 5-0-5, and the 30-15 IFT \u2014 repeat sprints once a base is established."
+    };
+    var BANDNAME = {"8–11":"Foundation","12–14":"Growth spurt","15–16":"Development","17–18":"Performance","19–23":"Senior & semi-pro","Adult":"Amateur & returning"};
+
+    function show(n) {
+        document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('on', s.dataset.step == n); });
+        var pct = n >= 9 ? 100 : Math.round(n / 8 * 100);
+        $('bar').style.width = pct + '%';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (n === 9) render();
+    }
+
+    document.querySelectorAll('.opt').forEach(function (b) {
+        b.addEventListener('click', function () {
+            ans[b.dataset.k] = b.dataset.v;
+            show(b.dataset.next);
+        });
+    });
+    document.querySelectorAll('.back[data-back]').forEach(function (b) {
+        b.addEventListener('click', function () { show(b.dataset.back); });
+    });
+    $('go').addEventListener('click', function () { show(1); });
+    $('retake').addEventListener('click', function () { ans = {}; show(0); });
+
+    function render() {
+        var wk = ans.weak || "UNKNOWN";
+        var pos = ans.pos || "UNFIXED";
+        var band = ans.band || "Adult";
+        var head = wk === "UNKNOWN" ? UNK : (HEAD[wk + "|" + pos] || HEAD[wk + "|UNFIXED"]);
+
+        var posName = { GK: "Goalkeeper", WIDE: "Wide defender / midfielder", CENTRAL: "Central midfielder", DEFSTRIKER: "Defender / striker", UNFIXED: "Position not fixed" }[pos];
+        var lvl = ans.level || "";
+        var bandLabel = band + " \u00b7 " + BANDNAME[band];
+
+        $('rTitle').textContent = head;
+        $('rBand').textContent = bandLabel + " \u00b7 " + posName + (lvl ? " \u00b7 " + lvl : "");
+        $('rBody').innerHTML = BODY[wk] || BODY.UNKNOWN;
+        $('rCost').textContent = "Right now, this marker is costing you " + (COST[wk] || COST.UNKNOWN);
+        $('rCant').textContent = CANT[wk] || CANT.UNKNOWN;
+        $('rTest').textContent = BAND[band];
+
+        var diag = head + " [" + band + " / " + pos + " / " + wk + "]";
+        $('fDiag').value = diag;
+        $('fProfile').value = JSON.stringify(ans);
+
+        var msg = "Hi Marco \u2014 I did the Scorecard: " + band + " " + posName + ", " + (lvl || "player") + ". It flagged " + wk.toLowerCase() + ". I'd like to book a testing day.";
+        $('waBtn').href = "https://wa.me/447852710207?text=" + encodeURIComponent(msg);
+        $('msg').textContent = "Your WhatsApp message will read: \u201C" + msg + "\u201D";
+    }
+})();
+</script>
+</body>
+</html>
