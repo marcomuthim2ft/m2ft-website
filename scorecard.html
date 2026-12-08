@@ -592,17 +592,17 @@
         f += '<div><label for="nsrc">How was the sprint timed?</label><select id="nsrc" name="source"><option value="">Choose one</option><option>Electronic gates</option><option>Stopwatch</option><option>Not sure</option></select></div>';
 
         return head
-            + '<p class="nm-intro">These are exactly what a ' + band + ' testing day measures, so your numbers go straight onto the same scale as ours. Only fill in what you have \\u2014 a gap is more useful than a guess.</p>'
-            + '<form id="nmForm"><div class="nm-grid">' + f + '</div>'
+            + '<p class="nm-intro">These are exactly what a ' + band + ' testing day measures, so your numbers go straight onto the same scale as ours. Only fill in what you have \u2014 a gap is more useful than a guess.</p>'
+            + '<div id="nmForm"><div class="nm-grid">' + f + '</div>'
             + '<p class="nm-note">A sprint time from a phone or a stopwatch usually reads one to two tenths quicker than gates. Say so below and Marco will allow for it.</p>'
-            + '<button class="cta" type="submit" id="nmBtn">Send my numbers</button></form></div>';
+            + '<button class="cta" type="button" id="nmBtn">Send my numbers</button></div></div>';
     }
 
     function bindNumbers() {
-        var f = document.getElementById('nmForm');
-        if (!f) return;
-        f.addEventListener('submit', function (e) {
-            e.preventDefault();
+        var f = document.getElementById('nmForm'), BB = document.getElementById('nmBtn');
+        if (!f || !BB) return;
+        BB.addEventListener('click', function (e) {
+            e.preventDefault(); e.stopPropagation();
             var g = function (id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
             window.__m2ftSex = g('nsex') || 'M';
             var vals = { sprint: g('nsp'), cmj: g('ncmj'), slj: g('nslj'), cod: g('ncod'), engine: g('neng'), rsa: g('nrsa'), source: g('nsrc') };
