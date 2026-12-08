@@ -526,12 +526,6 @@
             payload.append('diagnosis', $('fDiag').value);
             payload.append('profile', $('fProfile').value);
 
-            var send = fetch('/', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: payload.toString()
-            }).catch(function () { return null; });
-
             function makePdf() {
                 try {
                     var p = window.__m2ftProfile;
@@ -540,8 +534,8 @@
                     var safe = fn.replace(/[^a-z0-9]/gi, '');
                     doc.save('M2FT-Profile-' + (safe || 'player') + '.pdf');
                     form.innerHTML = '<div class="callout"><b>Your profile is downloading now.</b> Four pages \u2014 the diagnosis, the four markers in your age band, a drill for each, and what happens on a testing day. If it doesn\u2019t appear, check your downloads folder or your phone\u2019s Files app.</div>'
-                        + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nAge band: ' + p.band + ' (' + p.bandName + ')\nPosition: ' + p.posName + '\nFlagged: ' + p.wk + '\nDiagnosis: ' + p.head + '\nSignal: ' + $('fDiag').value, 'Send my profile to Marco on WhatsApp')
-                        + '<p class="foot" style="margin-top:.6rem">Your details are saved either way. This button just gets them to Marco immediately rather than waiting on email.</p>'
+                        + '<p class="foot" style="margin:.9rem 0 .2rem"><b>Last step \u2014 send me this so I know who you are.</b></p>'
+                        + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nAge band: ' + p.band + ' (' + p.bandName + ')\nPosition: ' + p.posName + '\nFlagged: ' + p.wk + '\nDiagnosis: ' + p.head + '\nSignal: ' + $('fDiag').value, 'Send it to Marco on WhatsApp')
                         + numbersHTML();
                     bindNumbers();
                 } catch (err) {
@@ -551,12 +545,14 @@
             }
 
             if (window.M2FTPDF && window.jspdf) {
-                send.then(makePdf);
+                makePdf();
             } else {
-                send.then(function () {
-                    form.innerHTML = '<div class="callout"><b>Your profile has been requested.</b> Marco will send the four-page report by hand, usually within a day.</div>' + numbersHTML();
+                (function () {
+                    form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Send Marco your details on WhatsApp and he\u2019ll send the profile by hand.</div>'
+                        + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nEmail: ' + $('em').value + '\nAge band: ' + (window.__m2ftProfile || {}).band, 'Send my details to Marco')
+                        + numbersHTML();
                     bindNumbers();
-                });
+                })();
             }
         });
     }
@@ -603,7 +599,7 @@
             + '<p class="nm-intro">These are exactly what a ' + band + ' testing day measures, so your numbers go straight onto the same scale as ours. Only fill in what you have \u2014 a gap is more useful than a guess.</p>'
             + '<div id="nmForm"><div class="nm-grid">' + f + '</div>'
             + '<p class="nm-note">A sprint time from a phone or a stopwatch usually reads one to two tenths quicker than gates. Say so below and Marco will allow for it.</p>'
-            + '<button class="cta" type="button" id="nmBtn">Send my numbers</button></div></div>';
+            + '<button class="cta" type="button" id="nmBtn">Send my numbers on WhatsApp</button></div></div>';
     }
 
     function bindNumbers() {
@@ -639,8 +635,9 @@
                 }
                 var lines = [];
                     Object.keys(vals).forEach(function (k) { if (vals[k]) lines.push(k + ': ' + vals[k]); });
-                    var msg = 'Hi Marco \u2014 my M2FT test numbers.\n\nAge band: ' + (window.__m2ftProfile || {}).band + '\n' + lines.join('\n') + (j ? ('\n\nSprint band: ' + j.band) : '');
-                    f.innerHTML = verdict + '<p class="nm-done"><b>Got them.</b> Saved on our side \u2014 and if you tap below, they reach me straight away.</p>' + relayBtn(msg, 'Send my numbers to Marco');
+                    var msg = 'Hi Marco \u2014 my M2FT test numbers.\n\nName: ' + ($('fn') ? $('fn').value : '') + '\nAge band: ' + (window.__m2ftProfile || {}).band + '\n' + lines.join('\n') + (j ? ('\n\nSprint band: ' + j.band) : '') + '\n\nSent from the M2FT scorecard.';
+                    window.open('https://wa.me/447852710207?text=' + encodeURIComponent(msg), '_blank');
+                    f.innerHTML = verdict + '<p class="nm-done"><b>Opening WhatsApp.</b> Press send there and it comes straight to my phone. If nothing opened, ' + '<a href="https://wa.me/447852710207?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">tap here</a>.</p>';
             }
         });
     }
