@@ -29,7 +29,8 @@
 /assessment  /#testing  301!
 /quiz.html  /#testing  301!
 
-/profile  /profile.html  200!
+/profile  /scorecard  301!
+/profile.html  /scorecard  301!
 /scorecard  /scorecard.html  200!
 
 # Contact
