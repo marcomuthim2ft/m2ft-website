@@ -79,6 +79,13 @@
     .nm-grid input:focus,.nm-grid select:focus{outline:none;border-color:var(--accent)}
     .nm-note{font-size:.8rem;color:var(--mist);line-height:1.5;margin:.2rem 0 1rem}
     .nm-done{font-size:.95rem;color:var(--text);line-height:1.6}
+    .nm-chart{width:100%;height:auto;display:block;margin:.2rem 0 .1rem;overflow:visible}
+    .nm-lbl{font-family:var(--fb);font-size:2.6px;fill:var(--mist);letter-spacing:.1em;text-transform:uppercase}
+    .nm-lbl-m{fill:var(--text)}
+    .nm-lbl-f{fill:#FF8FD0}
+    .nm-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.72rem;color:var(--mist);margin:.5rem 0 0}
+    .nm-legend i{display:inline-block;width:.62rem;height:.62rem;border-radius:2px;margin-right:.3rem;vertical-align:-1px}
+    .nm-verdict{font-size:.95rem;line-height:1.55;margin:1rem 0 0;color:var(--text)}
     @media(max-width:560px){.nm-grid{grid-template-columns:1fr}}
     .gate input[type=time]{max-width:180px}
     .wklist{display:grid;gap:.3rem;margin-top:.2rem}
@@ -324,6 +331,7 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="/norms.js" defer></script>
 <script src="/scorecard-logic.js" defer></script>
 <script src="/scorecard-pdf.js" defer></script>
 <script>
@@ -554,9 +562,17 @@
 
     /* ── post-download: bring your own numbers ─────────────────── */
     function numbersHTML() {
-        return '<div class="nm"><h3>Got numbers already?</h3>'
+        var n = window.M2FTNORMS, p0 = window.__m2ftProfile || {};
+        var head = '<div class="nm"><h3>Got numbers already?</h3>';
+        if (n) {
+            head += '<p class="nm-intro" style="margin-bottom:.7rem">Where a ' + ((p0.band === "12\u201314") ? "12\u201314" : (p0.band || "12\u201314")) + ' player sits on 20m sprint, compared with boys and girls of the same age band.</p>'
+                + n.chart({ test: 'm20', band: p0.band || '12\u201314' })
+                + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span><span><i style="background:#7FE0A8"></i>Elite</span></div>';
+        }
+        return head
             + '<p class="nm-intro">If you have been tested before \\u2014 at a club, a school, a county trial or a college fitness test \\u2014 send what you have and Marco will put it next to the band average, and tell you whether it is actually comparable.</p>'
             + '<form id="nmForm"><div class="nm-grid">'
+            + '<div><label for="nsex">Boy or girl</label><select id="nsex"><option value="M">Boy</option><option value="F">Girl</option></select></div>'
             + '<div><label for="n20">20m sprint (seconds)</label><input id="n20" name="sprint20" type="text" inputmode="decimal" placeholder="e.g. 3.12"></div>'
             + '<div><label for="n30">30m sprint (seconds)</label><input id="n30" name="sprint30" type="text" inputmode="decimal" placeholder="e.g. 4.45"></div>'
             + '<div><label for="ncmj">Vertical jump (cm)</label><input id="ncmj" name="cmj" type="text" inputmode="decimal" placeholder="e.g. 38"></div>'
@@ -574,6 +590,7 @@
         f.addEventListener('submit', function (e) {
             e.preventDefault();
             var g = function (id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
+            window.__m2ftSex = g('nsex') || 'M';
             var vals = { sprint20: g('n20'), sprint30: g('n30'), cmj: g('ncmj'), beep: g('nbeep'), yoyo: g('nyoyo'), source: g('nsrc') };
             var has = ['sprint20', 'sprint30', 'cmj', 'beep', 'yoyo'].some(function (k) { return vals[k]; });
             var btn = document.getElementById('nmBtn');
@@ -587,7 +604,14 @@
             fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() })
                 .then(done).catch(done);
             function done() {
-                f.innerHTML = '<p class="nm-done"><b>Got them.</b> Marco will check the protocol and put them next to your band average \\u2014 usually within a day. One thing worth knowing now: if that sprint time came off a stopwatch, treat any difference under about a tenth of a second as noise, because hand-timing is less precise than the change we are trying to spot.</p>';
+                var n2 = window.M2FTNORMS, pf = window.__m2ftProfile || {}, sex = (window.__m2ftSex || 'M');
+                var j = (n2 && vals.sprint20) ? n2.judge('m20', sex, pf.band || '12\u201314', vals.sprint20) : null;
+                var verdict = '';
+                if (j) {
+                    verdict = '<p class="nm-verdict"><b>Your 20m time: ' + vals.sprint20 + 's \u2014 ' + j.band.toLowerCase() + '.</b> For a ' + (pf.band || '') + ' ' + (sex === 'F' ? 'girl' : 'boy') + ', that is ' + j.blurb + '</p>'
+                        + n2.chart({ test: 'm20', band: pf.band || '12\u201314' });
+                }
+                f.innerHTML = verdict + '<p class="nm-done"><b>Got them.</b> Marco will check the protocol and put them next to your band average \\u2014 usually within a day. One thing worth knowing now: if that sprint time came off a stopwatch, treat any difference under about a tenth of a second as noise, because hand-timing is less precise than the change we are trying to spot.</p>';
             }
         });
     }
