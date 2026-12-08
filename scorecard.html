@@ -133,7 +133,7 @@
     <section class="step" data-step="1">
         <div class="eyebrow">01 &middot; Age</div>
         <h2 class="qhead">How old are you?</h2>
-        <p class="qsub">This sets your benchmark — a nine-year-old and a semi-pro never chase the same numbers.</p>
+        <p class="qsub">This sets your benchmark — a nine-year-old and a semi-pro never chase the same numbers. Filling this in for your child? Answer as them.</p>
         <div class="opts">
             <button class="opt" data-k="band" data-v="8–11" data-next="2">8&ndash;11<small>Foundation</small><span class="tick">&rarr;</span></button>
             <button class="opt" data-k="band" data-v="12–14" data-next="2">12&ndash;14<small>Growth spurt</small><span class="tick">&rarr;</span></button>
@@ -590,7 +590,9 @@
         var rows = '';
         ['sprint','cmj','slj','cod','eng','rsa'].forEach(function (k) {
             var f = F[k]; if (!f) return;
-            var ref = (k === 'sprint') ? (n.averageTime(F.test, sex, p.band) + 's typical') : '&mdash;';
+            var ref = '&mdash;';
+            if (k === 'sprint') ref = n.averageTime(F.test, sex, p.band) + 's typical';
+            else if (n.REF[k] && n.REF[k][p.band]) ref = n.REF[k][p.band].v + ' academy';
             var mine = got[k] ? (got[k] + (f.unit ? ' ' + f.unit : '')) : '&mdash;';
             rows += '<tr><td>' + f.l + '</td><td class="you">' + mine + '</td><td>' + ref + '</td></tr>';
         });
@@ -598,7 +600,7 @@
             + n.chart({ test: F.test, band: p.band, value: sprintVal, sex: sex })
             + '<table><thead><tr><th>Test</th><th style="text-align:right">You</th><th>Typical</th></tr></thead><tbody>' + rows + '</tbody></table>'
             + '<p class="note">' + (j ? '<b>Your ' + (F.test === 'm20' ? '20m' : '30m') + ' puts you at ' + j.band.toLowerCase() + '.</b> ' + j.blurb + ' ' : '')
-            + 'Sprint bands come from published academy standards for boys and girls. The other tests are shown blank on the right because we don\'t publish a typical number we haven\'t measured ourselves &mdash; your testing day fills those in.</p></div>';
+            + 'Sprint bands are published academy standards for boys and girls; the engine figure is the mean from a study of high-level Belgian youth players, so a grassroots player will usually sit below it. ' + n.NO_STANDARD + '</p></div>';
     }
 
     /* ── optional test numbers, asked inside the quiz, band-gated ── */
@@ -606,7 +608,8 @@
         var n = window.M2FTNORMS, band = window.__m2ftBand || '12–14';
         var F = n && n.FIELDS[band]; if (!F) return;
         var h = '<h3>You said you have been timed — add the numbers (optional)</h3>'
-            + '<p>A <b>' + band + '</b> testing day measures these. Fill in whatever you have and you\'ll see where it puts you; leave the rest blank and you\'ll still see the band averages.</p><div class="numgrid">';
+            + '<p>A <b>' + band + '</b> testing day measures these. Fill in whatever you have and you\'ll see where it puts you \u2014 leave the rest blank and you\'ll still see the band averages.</p>'
+            + '<p style="font-size:.78rem;opacity:.85"><b>What we can benchmark:</b> sprint has published academy bands for boys and girls. Engine has a published mean from 15 upward. ' + (n.NO_STANDARD || '') + '</p><div class="numgrid">';
         h += '<div><label for="qsex">Boy or girl</label><select id="qsex"><option value="M">Boy</option><option value="F">Girl</option></select></div>';
         ['sprint','cmj','slj','cod','eng','rsa'].forEach(function (k) {
             var f = F[k]; if (!f) return;

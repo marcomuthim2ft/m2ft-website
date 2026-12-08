@@ -126,8 +126,8 @@ window.M2FTPDF = (function () {
         ["Age band", p.band + " \u2014 " + p.bandName],
         ["Level", p.level || "\u2014"],
         ["Position", p.posName],
-        ["Timed before", (p.nums && p.nums.length)
-        ? p.nums.map(function (x) { return x.label.replace(/ \(.*\)/, "") + " " + x.label.match(/\(([^)]+)\)/) ? x.value : x.value; }).length + " tests — " + p.nums.map(function (x) { return x.value; }).join(" · ")
+              ["Timed before", (p.nums && p.nums.length)
+        ? p.nums.map(function (x) { return x.value; }).join(" \u00b7 ")
         : (p.timed || "\u2014")],
         ["Match day", p.matchLabel || "\u2014"],
         ["Club training", p.trainLabel || "\u2014"]

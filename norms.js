@@ -134,6 +134,16 @@ window.M2FTNORMS = (function () {
   }
 
 
+  /* published reference means — only where a real study covers the band */
+  var REF = {
+    eng: {
+      "15–16": { v: "2,024 m", src: "Deprez 2014, Belgian high-level U15" },
+      "17–18": { v: "2,404 m", src: "Deprez 2014, Belgian high-level U17" },
+      "19–23": { v: "2,475 m", src: "Deprez 2014, Belgian high-level U19" }
+    }
+  };
+  var NO_STANDARD = "There is no published youth-football standard for the jumps or the change-of-direction test that we would put our name to. Your testing day sets yours \u2014 and once Marco has run twenty players in your band, yours is the number that matters.";
+
   /* what each band's testing day actually measures — shared by quiz and PDF */
   var FIELDS = {
     "8–11":  { test:"m20", sprint:{k:"sprint",l:"20m sprint",u:"s",ph:"3.42"}, cmj:{l:"Countermovement jump",u:"cm",ph:"28"},
@@ -156,5 +166,5 @@ window.M2FTNORMS = (function () {
                eng:{l:"30-15 IFT level",u:"",ph:"18.4"} }
   };
 
-  return { FIELDS: FIELDS, judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS };
+  return { FIELDS: FIELDS, REF: REF, NO_STANDARD: NO_STANDARD, judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS };
 })();
