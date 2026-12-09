@@ -551,6 +551,55 @@
             payload.append('diagnosis', $('fDiag').value);
             payload.append('profile', $('fProfile').value);
 
+            /* iOS Safari ignores <a download> on blob URLs and often just
+               opens the file or does nothing. Where the browser can share a
+               File we hand it to the native share sheet instead, which has a
+               real "Save to Files" option. Everything else falls back to a
+               plain download link. */
+            var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+            function pdfCardHTML(p, fname, canShare) {
+                var label, sub, attr;
+                if (canShare) {
+                    label = 'Save to my phone';
+                    sub = 'Opens the share sheet \u2014 choose Save to Files, or send it straight on.';
+                    attr = '';
+                } else if (IS_IOS) {
+                    label = 'Open and save';
+                    sub = 'Opens the PDF. Tap the share icon, then Save to Files.';
+                    attr = ' target="_blank" rel="noopener"';
+                } else {
+                    label = 'Download to my phone';
+                    sub = 'Goes straight to your Downloads folder.';
+                    attr = ' download="' + fname + '"';
+                }
+                return '<div class="pdfcard">'
+                    + '<div class="pdfcard-t">Your written profile</div>'
+                    + '<div class="pdfcard-s">4 pages &middot; ' + p.band + ' ' + (p.bandName || '') + '</div>'
+                    + '<a class="cta" id="pdfView" href="' + window.__m2ftPdf.url + '" target="_blank" rel="noopener">View my profile</a>'
+                    + '<a class="ghostbtn" id="pdfDl" href="' + window.__m2ftPdf.url + '"' + attr + '>' + label + '</a>'
+                    + '<p class="foot" style="text-align:center;margin:.7rem 0 0">' + sub + '</p>'
+                    + '</div>';
+            }
+
+            function bindPdfCard() {
+                var dl = document.getElementById('pdfDl');
+                if (!dl) return;
+                dl.addEventListener('click', function (e) {
+                    var st = window.__m2ftPdf;
+                    if (!st || !st.file) return;              // plain download path
+                    if (!navigator.canShare || !navigator.canShare({ files: [st.file] })) return;
+                    e.preventDefault();
+                    navigator.share({
+                        files: [st.file],
+                        title: 'M2FT Performance \u2014 written profile'
+                    }).catch(function () {
+                        window.open(st.url, '_blank');        // cancelled or refused
+                    });
+                });
+            }
+
             function makePdf() {
                 try {
                     var p = window.__m2ftProfile;
@@ -558,17 +607,17 @@
                     var doc = window.M2FTPDF.build(p);
                     var safe = (fn || 'player').replace(/[^a-z0-9]/gi, '');
                     var fname = 'M2FT-Profile-' + (safe || 'player') + '.pdf';
-                    var url = doc.output('bloburl');
-                    form.innerHTML = '<div class="pdfcard">'
-                        + '<div class="pdfcard-t">Your written profile</div>'
-                        + '<div class="pdfcard-s">4 pages &middot; ' + p.band + ' ' + (p.bandName || '') + '</div>'
-                        + '<a class="cta" id="pdfView" href="' + url + '" target="_blank" rel="noopener">View my profile</a>'
-                        + '<a class="ghostbtn" id="pdfDl" href="' + url + '" download="' + fname + '">Download to my phone</a>'
-                        + '<p class="foot" style="text-align:center;margin:.7rem 0 0">iPhone: opens in Files &mdash; tap Share, then Save to Files. Android: it goes to Downloads.</p>'
-                        + '</div>'
-                        + '<p class="foot" style="margin:1rem 0 .2rem"><b>Last step &mdash; send me this so I know who you are.</b></p>'
+                    var blob = doc.output('blob');
+                    var url = URL.createObjectURL(blob);
+                    var file = null;
+                    try { file = new File([blob], fname, { type: 'application/pdf' }); } catch (e) { file = null; }
+                    var canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+                    window.__m2ftPdf = { blob: blob, url: url, file: file, fname: fname };
+                    form.innerHTML = pdfCardHTML(p, fname, canShare)
+                        + '<p class="foot" style="margin:1rem 0 .2rem"><b>Last step \u2014 send me this so I know who you are.</b></p>'
                         + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nAge band: ' + p.band + ' (' + p.bandName + ')\nPosition: ' + p.posName + '\nFlagged: ' + (p.weak || 'nothing flagged') + '\nDiagnosis: ' + p.head + '\nSignal: ' + $('fDiag').value, 'Send it to Marco on WhatsApp')
                         + numbersHTML();
+                    bindPdfCard();
                     bindNumbers();
                 } catch (err) {
                     form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Your details were still saved \u2014 Marco will send the profile by hand.</div>' + numbersHTML();
