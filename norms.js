@@ -50,7 +50,7 @@ window.M2FTNORMS = (function () {
     }
   };
 
-  var BANDS = ["Elite", "Academy level", "Good club level", "Developing"];
+  var BANDS = ["Academy level", "Good club level", "Developing"];
   var BLURB = {
     "Elite": "faster than most academy players of the same age \u2014 speed is a weapon, and it gets noticed.",
     "Academy level": "the typical range for players in pro academies and talent centres.",
@@ -65,8 +65,10 @@ window.M2FTNORMS = (function () {
     var v = parseFloat(String(value).replace(",", "."));
     if (!isFinite(v) || v <= 0) return null;
     var name;
-    if (v <= T.elite) name = "Elite";
-    else if (v <= T.acad) name = "Academy level";
+    /* Only three tiers are published for these bands. "elite" is stored equal to
+       "acad" in every row, so a fourth tier would be zero-width and anyone at
+       academy pace would be mislabelled. Cap at academy. */
+    if (v <= T.acad) name = "Academy level";
     else if (v <= T.dev) name = "Good club level";
     else name = "Developing";
     var pos = scale(test, T, v);
@@ -75,10 +77,11 @@ window.M2FTNORMS = (function () {
 
   /* map seconds onto 0-100 where 0 = slow end of "developing", 100 = elite */
   function scale(test, T, v) {
-    var slowEnd = T.dev + (T.dev - T.club);
-    var p = (slowEnd - v) / (slowEnd - T.elite) * 100;
+    var slowEnd = slowEndOf(T);
+    var p = (slowEnd - v) / (slowEnd - T.acad) * 100;
     return Math.max(2, Math.min(99, p));
   }
+  function slowEndOf(T) { return T.dev + (T.dev - T.club); }
 
   /* average marker position for a band+sex (mid of academy range) */
   function averagePos(test, sex, band) {
@@ -97,14 +100,13 @@ window.M2FTNORMS = (function () {
     var test = opts.test || "m20", band = opts.band || "12–14";
     var T = (test === "m30" ? S30 : S20).M[band];
     var w = 100, h = 46, y = 14, bh = 13;
-    var slowEnd = T.dev + (T.dev - T.club);
-    var eliteDraw = T.elite - 0.02;
-    function xOf(v) { return (slowEnd - v) / (slowEnd - eliteDraw) * w; }
+    var slowEnd = slowEndOf(T);
+    var fastEnd = T.acad;
+    function xOf(v) { return Math.max(0, Math.min(100, (slowEnd - v) / (slowEnd - fastEnd) * w)); }
     var segs = [
       { n: "Developing", from: slowEnd, to: T.dev, c: "#5A6476" },
       { n: "Good club", from: T.dev, to: T.club, c: "#7FD4FF" },
-      { n: "Academy", from: T.club, to: T.acad, c: "#FFC46B" },
-      { n: "Elite", from: T.acad, to: eliteDraw, c: "#7FE0A8" }
+      { n: "Academy", from: T.club, to: T.acad, c: "#FFC46B" }
     ];
     var svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" class="nm-chart" role="img" aria-label="Sprint band comparison">';
     segs.forEach(function (s) {
@@ -113,7 +115,9 @@ window.M2FTNORMS = (function () {
     });
     svg += '<rect x="0" y="' + y + '" width="' + w + '" height="' + bh + '" fill="none" stroke="#2A3140" stroke-width="0.3"/>';
     /* labels */
+    var topLbl = (band === "8\u201311") ? "fast for age" : "academy pace";
     svg += '<text x="0" y="' + (y + bh + 5) + '" class="nm-lbl">slower</text>';
+    svg += '<text x="' + w + '" y="' + (y - 6.5) + '" text-anchor="end" class="nm-lbl">' + topLbl + '</text>';
     svg += '<text x="' + w + '" y="' + (y + bh + 5) + '" text-anchor="end" class="nm-lbl">faster</text>';
     /* average markers */
     var am = averagePos(test, "M", band), af = averagePos(test, "F", band);
