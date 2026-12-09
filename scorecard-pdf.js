@@ -134,10 +134,10 @@ window.M2FTPDF = (function () {
     /* ══ PAGE 2 — ATHLETE PROFILE ══ */
     newPage();
     var NUMS = (p.nums || []), N = window.M2FTNORMS || null;
-    kick("Athlete profile   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
-    h1("Seven axes. One honest picture.", 17);
+    kick("The Muthi Athlete Profile   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
+    h1("The Muthi Athlete Profile", 19);
     y += 1.2; rule(ACCENT, 30);
-    wrap("Every number you gave us sits on one of seven axes. Where a published band exists it is scored against it; where one doesn't, the axis becomes your own baseline and fills in as you retest.", CW, 7.5, 3.35, MIST);
+    wrap("Seven measured, four coached. Every number you gave us sits on one of seven axes, and those seven resolve into four colour-coded markers. Where a published band exists you are scored against it; where one doesn't, the axis becomes your own baseline and fills in as you retest.", CW, 7.5, 3.35, MIST);
     y += 3;
 
     var PR = N ? N.profile(p.sex, p.band, NUMS) : null;
