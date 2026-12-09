@@ -154,7 +154,8 @@ window.M2FTDEMO = (function () {
   }
 
   /* draws one frame of the skeleton into a <g> */
-  function draw(g, pose, col) {
+  function draw(g, pose, col, k) {
+    k = k || 1;
     while (g.firstChild) g.removeChild(g.firstChild);
     var st = "rgb(" + col[0] + "," + col[1] + "," + col[2] + ")";
     var hx = pose[0], hy = pose[1], sx = pose[2], sy = pose[3];
@@ -167,15 +168,15 @@ window.M2FTDEMO = (function () {
     function limb(pts, w, op) {
       g.appendChild(el("polyline", {
         points: pts.join(" "), fill: "none", stroke: st,
-        "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round",
+        "stroke-width": (w * k).toFixed(2), "stroke-linecap": "round", "stroke-linejoin": "round",
         opacity: op == null ? 1 : op
       }));
     }
     /* far arm + far leg first, so the near side reads on top */
     limb([sx, sy, (sx + h1x) / 2, (sy + h1y) / 2 + 1.4, h1x, h1y], 2.2, 0.55);
     limb([hx, hy, k1x, k1y, f1x, f1y], 2.8, 0.55);
-    g.appendChild(el("line", { x1: hx, y1: hy, x2: sx, y2: sy, stroke: st, "stroke-width": 3.6, "stroke-linecap": "round" }));
-    g.appendChild(el("circle", { cx: nx.toFixed(1), cy: ny.toFixed(1), r: 4.4, fill: "none", stroke: st, "stroke-width": 2.5 }));
+    g.appendChild(el("line", { x1: hx, y1: hy, x2: sx, y2: sy, stroke: st, "stroke-width": (3.6 * k).toFixed(2), "stroke-linecap": "round" }));
+    g.appendChild(el("circle", { cx: nx.toFixed(1), cy: ny.toFixed(1), r: (4.4 * k).toFixed(2), fill: "none", stroke: st, "stroke-width": (2.5 * k).toFixed(2) }));
     limb([sx, sy, (sx + h2x) / 2, (sy + h2y) / 2 - 1.4, h2x, h2y], 2.4, 1);
     limb([hx, hy, k2x, k2y, f2x, f2y], 3.1, 1);
   }
@@ -197,8 +198,23 @@ try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motio
     svg.appendChild(gfig);
     wrap.appendChild(svg);
     var frames = pat.f, n = frames.length, HOLD = 0.9, MOVE = 0.55;
-    draw(gfig, frames[0], col);
-    if (reduce) { draw(gfig, frames[Math.floor(n / 2)], col); return wrap; }
+    /* fit every frame of this pattern to the box, feet on the ground line */
+    var minX = 1e9, maxX = -1e9, maxY = -1e9;
+    for (var fi = 0; fi < n; fi++) {
+      var p = frames[fi];
+      for (var pi = 0; pi < 16; pi += 2) {
+        if (p[pi] < minX) minX = p[pi];
+        if (p[pi] > maxX) maxX = p[pi];
+        if (p[pi + 1] > maxY) maxY = p[pi + 1];
+      }
+    }
+    var aw = (maxX - minX) || 1, ah = (maxY - 26) || 1;
+    var sc = Math.min((120 - 24) / aw, (71 - 12) / ah, 3.0);
+    var cx = (minX + maxX) / 2;
+    gfig.setAttribute("transform", "translate(" + (60 - cx * sc).toFixed(2) + "," + (71 - maxY * sc).toFixed(2) + ") scale(" + sc.toFixed(3) + ")");
+    var k = 1 / sc;
+    draw(gfig, frames[0], col, k);
+    if (reduce) { draw(gfig, frames[Math.floor(n / 2)], col, k); return wrap; }
 
     var running = false, raf = null, t0 = 0;
     function tick(ts) {
@@ -211,7 +227,7 @@ try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motio
       var t = frac < HOLD / seg ? 0 : (frac - HOLD / seg) / (MOVE / seg);
       t = t < 0 ? 0 : t > 1 ? 1 : t;
       t = t * t * (3 - 2 * t);
-      draw(gfig, lerpPose(a, b, t), col);
+      draw(gfig, lerpPose(a, b, t), col, k);
       raf = requestAnimationFrame(tick);
     }
     function start() { if (running) return; running = true; t0 = 0; raf = requestAnimationFrame(tick); }
