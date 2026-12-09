@@ -196,9 +196,8 @@ try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motio
     var gfig = el("g", {});
     svg.appendChild(gfig);
     wrap.appendChild(svg);
-    draw(gfig, frames[0], col);
-
     var frames = pat.f, n = frames.length, HOLD = 0.9, MOVE = 0.55;
+    draw(gfig, frames[0], col);
     if (reduce) { draw(gfig, frames[Math.floor(n / 2)], col); return wrap; }
 
     var running = false, raf = null, t0 = 0;
