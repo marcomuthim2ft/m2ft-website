@@ -73,53 +73,145 @@
     UNKNOWN: "everything — which is precisely the point. There's no baseline to train against."
   };
 
-  /* ── exercise library: marker x venue ─────────────────────────── */
-  var EX = {
-    SPEED: {
-      pitch: { title: "Falling starts + 20m fly", kit: "Cones or a wall",
-        steps: "Stand tall, let yourself fall forward until you must step, sprint 15m out of the fall. Walk back. Then build 15m and hold a flying 10m at full speed. Full recovery — this is speed, not fitness.",
-        dose: "6 falls + 4 flies", time: "12 min" },
-      home: { title: "Wall drive + 10m accelerations", kit: "A wall, 10m of space",
-        steps: "Hands on a wall, body at 45°, drive one knee up hard for 10 each leg. Then from a two-point start sprint 10m, walk back, repeat. Keep every rep maximal and rest fully.",
-        dose: "3×10 drives + 6×10m", time: "12 min" },
-      gym: { title: "Sled or band-resisted accelerations", kit: "Sled or heavy band",
-        steps: "Load light enough that speed isn't wrecked. Sprint 10–15m against resistance, full recovery, then one unresisted rep to feel the contrast. Stop the moment you slow down.",
-        dose: "5 resisted + 2 free", time: "15 min" }
+  /* ── exercise library: band x marker x 3 options (v = venue) ──────
+     Three per marker per band so the planner can rotate week to week and
+     so a 9-year-old never receives a 23-year-old's session. v:"any" fits
+     pitch, home or gym; specific tags are picked only when they match. */
+  var EXB = {
+    "8–11": {
+      SPEED: [
+        { v:"any", title:"10-metre standing starts", kit:"Cones or a chalk line", steps:"Stand still, one foot forward. Go on a clap and sprint 10 metres, then walk back. Judge it on the first three steps, not the finish.", dose:"6 × 10m", time:"8 min", note:"At 8–11 we coach acceleration technique and nothing else. No flying sprints, no 40 metres." },
+        { v:"any", title:"Partner chase over 15 metres", kit:"A partner", steps:"Stand shoulder to shoulder. On go, both sprint 15 metres; the chaser tries to tag before the line. Swap roles after every rep. Racing is the session.", dose:"6 reps each", time:"10 min", note:"Games hold attention better than sets and reps at this age — and the effort is just as honest." },
+        { v:"any", title:"Gentle hill accelerations", kit:"A small slope", steps:"Find a slight uphill, 10 to 15 metres. Sprint up it, walk down slowly. The hill shortens the stride and teaches a strong push without ever reaching top speed.", dose:"6 × 10–15m", time:"10 min", note:"Uphill keeps the speed low and the force high — the right mix before puberty." }
+      ],
+      POWER: [
+        { v:"any", title:"Jump and stick", kit:"Nothing", steps:"Swing the arms and jump forward, then freeze in a squat for two seconds without wobbling. Judge how you land, not how far. Stop as soon as a landing looks messy.", dose:"4 × 3 jumps", time:"8 min", note:"No loaded jumps and no drop jumps. Landing control is the whole session." },
+        { v:"any", title:"Pogo hops", kit:"Nothing", steps:"Stay tall, hands on hips, bounce off the ankles only — small, fast hops with minimal knee bend. Three sets of fifteen, full rest between.", dose:"3 × 15", time:"6 min", note:"Ankle stiffness is the foundation everything else is built on." },
+        { v:"any", title:"Hopscotch and single-leg hops", kit:"Chalk, tape or cones", steps:"Hop through a simple pattern on one leg, then the other, sticking each landing. Control on both sides is the target — if one leg is clearly worse, that is useful information.", dose:"3 rounds each leg", time:"8 min", note:"Single-leg control at this age is where most future asymmetry gets caught early." }
+      ],
+      AGILITY: [
+        { v:"any", title:"Tag and turn", kit:"A partner, a 10×10m box", steps:"One player chases inside a small box; the runner changes direction to escape. Two minutes on, one off, three rounds. Turning at speed is the entire skill.", dose:"3 × 2 min", time:"10 min", note:"Change of direction at this age is a game, not a drill — and it teaches itself that way." },
+        { v:"any", title:"Cone slalom, walk to jog to run", kit:"6 cones", steps:"Weave through six cones, building from a walk to a jog to a hard run across three passes. Stay low through the turns. The quality of the turn matters, not the speed of the run.", dose:"3 passes each pace", time:"8 min" },
+        { v:"any", title:"Stop on the call", kit:"A partner", steps:"Jog forwards; on a clap, stop dead within two steps and hold. Then add a turn and go the other way. This is the braking skill every change of direction is built on.", dose:"10 stops", time:"6 min", note:"Deceleration is the part children fall over doing — so practise it on purpose." }
+      ],
+      ENGINE: [
+        { v:"any", title:"Talking-pace run", kit:"A watch", steps:"Run steadily for six to eight minutes at a pace where you could hold a conversation. If you are too breathless to talk, slow down. The point is the habit, not the effort.", dose:"6–8 min", time:"10 min", note:"There is no maximal aerobic test and no interval work at this age — we build the habit, not the tank." },
+        { v:"any", title:"Small-sided games", kit:"Bibs and a ball", steps:"Three against three in a small pitch, four blocks of three minutes with a minute's rest. The small pitch does the conditioning for you.", dose:"4 × 3 min", time:"16 min", note:"Small-sided games are the most effective conditioning tool there is at this age." },
+        { v:"any", title:"Relay races", kit:"Cones, a partner", steps:"Shuttle relays over ten metres in teams, six to eight races with rest between. Conditioning disguised as a competition, which is exactly right here.", dose:"6–8 races", time:"12 min" }
+      ]
     },
-    POWER: {
-      pitch: { title: "Broad jump + stick landing", kit: "Nothing",
-        steps: "Swing the arms back, jump forward as far as possible, land in a held squat for two seconds without stumbling. Reset fully between jumps. Stop the set if a landing wobbles.",
-        dose: "5×3 jumps", time: "10 min" },
-      home: { title: "Countermovement jump + pogo hops", kit: "Nothing",
-        steps: "Hands on hips, dip and jump as high as you can, land soft and hold. Then 3×20 fast pogo hops, staying tall — ankles only, minimal knee bend.",
-        dose: "5×3 jumps + 3×20 pogos", time: "10 min" },
-      gym: { title: "Trap-bar or goblet squat jump", kit: "Gym",
-        steps: "Light load, 20–30% of bodyweight max. Squat and jump for height, land soft, full reset. Quality over load — if the jump height drops, the set is over.",
-        dose: "4×5", time: "12 min" }
+    "12–14": {
+      SPEED: [
+        { v:"any", title:"10m acceleration into a 20m build", kit:"Cones", steps:"From a three-point start, sprint 10 metres hard, then let the next 10 build to about 90 per cent. Walk back. We stop before top speed on purpose.", dose:"6 × 30m", time:"12 min", note:"No true max-velocity work during a growth spurt — coordination dips first, then returns." },
+        { v:"home", title:"Wall drill + 15m acceleration", kit:"A wall, 15m of space", steps:"Hands on a wall, body at 45 degrees, drive each knee up hard ten times per leg. Then sprint 15 metres from a standing start, walk back, repeat.", dose:"3×10 + 6×15m", time:"12 min" },
+        { v:"any", title:"Band-resisted 10 metres", kit:"A light band, a partner", steps:"A partner holds a light band around your waist. Sprint 10 metres against it, then one free rep. Light load only — if your stride shortens badly, it is too heavy.", dose:"5 resisted + 2 free", time:"10 min", note:"Light resistance only. Heavy sled work waits until after the growth spurt." }
+      ],
+      POWER: [
+        { v:"any", title:"Countermovement jump + stick", kit:"Nothing", steps:"Hands on hips, dip and jump as high as you can, land soft and hold for two seconds. Reset fully between jumps. Judge the landing first.", dose:"4 × 3", time:"10 min" },
+        { v:"any", title:"Single-leg hop and stick", kit:"Nothing", steps:"Hop forward on one leg, stick the landing, then repeat on the other side. Three each side, with someone watching or filming. A clear difference between sides is worth knowing about.", dose:"3 × 3 each leg", time:"10 min", note:"A gap of about 15 per cent between sides is a flag to look into, never a label on a child." },
+        { v:"any", title:"Broad jump with a held landing", kit:"A tape measure", steps:"Jump as far as you can, land and hold. Measure it so you can compare weeks later — not so you can chase it every session.", dose:"4 × 3", time:"8 min", note:"Record it, don't chase it. During a growth spurt the number can go backwards for a while and that is normal." }
+      ],
+      AGILITY: [
+        { v:"any", title:"5-10-5 at 70, then 90 per cent", kit:"3 cones", steps:"Run the shuttle at about 70 per cent for three reps, then at 90 for three more. Stay low, plant the outside foot, and alternate the starting side.", dose:"3 + 3 reps", time:"10 min", note:"Technical first, then fast. The order matters more than the volume." },
+        { v:"any", title:"Turn and go on a call", kit:"A partner", steps:"Jog in towards a cone; on the partner's call, plant and accelerate out of a 90 degree cut. The call comes late so you cannot pre-plan the turn.", dose:"8 cuts", time:"10 min" },
+        { v:"any", title:"Sprint and stop in three steps", kit:"Cones", steps:"Sprint 10 metres and come to a complete stop within three steps, staying balanced. Add a turn out of the stop once the plain version is clean.", dose:"8 reps", time:"8 min", note:"This is the deceleration base that keeps knees and ankles intact through the growth spurt." }
+      ],
+      ENGINE: [
+        { v:"any", title:"15-15 repeat runs, capped at six", kit:"A timer", steps:"Run hard for 15 seconds, walk 15. Six reps is the whole set — we do not chase a seventh at this age. Aim for rep six to look like rep one.", dose:"2 × 6", time:"15 min", note:"Cap the sets at six. We build the base, we don't chase personal bests." },
+        { v:"any", title:"Small-sided 4v4 blocks", kit:"Bibs and a ball", steps:"Four against four in a small area, four blocks of two minutes with ninety seconds rest. Keeps the heart rate high without a running track.", dose:"4 × 2 min", time:"16 min" },
+        { v:"any", title:"20m shuttle sets", kit:"2 cones", steps:"Run 20 metres out and back six times at a strong but repeatable pace. Two sets, three minutes between. Slow down and the set is over.", dose:"2 × 6", time:"12 min" }
+      ]
     },
-    AGILITY: {
-      pitch: { title: "5-10-5 shuttle, both sides", kit: "3 cones",
-        steps: "Sprint 5m, plant the outside foot, cut back 10m, cut again and finish through the middle. Stay low — the turn happens below the hips. Alternate the starting side every rep.",
-        dose: "6 reps · 45s rest", time: "10 min" },
-      home: { title: "Lateral shuffle + turn-and-go", kit: "2 shoes or bottles",
-        steps: "Shuffle 3m between two markers, four lengths, staying low. Then a turn-and-go: jog in, plant, and accelerate out of a 90° cut on a call. Use a partner or a phone timer to signal.",
-        dose: "6 lengths + 6 cuts", time: "10 min" },
-      gym: { title: "Lateral bound to stick", kit: "Gym floor space",
-        steps: "Bound sideways from one leg, land on the other and hold for a full second without wobbling. This trains the braking half of the turn. Keep sets short and sharp.",
-        dose: "4×5 each side", time: "10 min" }
+    "15–16": {
+      SPEED: [
+        { v:"any", title:"Build 15 + flying 20", kit:"Cones", steps:"Build up over 15 metres and hold full speed through the next 20. Full recovery — three to four minutes between reps. This is a speed session, not fitness.", dose:"4 × 35m", time:"15 min", note:"First band that gets true max-velocity work, and only with full recovery between reps." },
+        { v:"any", title:"Falling starts", kit:"Nothing", steps:"Stand tall, let yourself fall forward until you have to step, then sprint 20 metres out of the fall. Walk back and take full rest.", dose:"6 × 20m", time:"12 min" },
+        { v:"any", title:"Sled 15m + free 15m contrast", kit:"A sled or heavy band", steps:"Sprint 15 metres resisted, rest, then 15 metres free. The contrast teaches the legs to turn force into speed. Stop when the free rep no longer feels faster.", dose:"4 + 4", time:"15 min" }
+      ],
+      POWER: [
+        { v:"any", title:"Drop jump from a low box", kit:"A 30cm box", steps:"Step off, land on both feet, and rebound straight up as fast as you can. Keep the contact short. Quality falls away quickly, so six is plenty.", dose:"4 × 4", time:"12 min", note:"First proper plyometrics. Box low, contacts few, every landing watched." },
+        { v:"gym", title:"Loaded jump, light", kit:"Gym, trap bar or dumbbells", steps:"With about 20 to 30 per cent of bodyweight, squat and jump for height, land soft, reset fully. If jump height drops, the set is finished.", dose:"4 × 4", time:"12 min" },
+        { v:"any", title:"Lateral bounds for distance", kit:"Nothing", steps:"Bound sideways from one leg to the other, covering as much ground as you can, and stick each landing for a second. This trains the braking half of every turn.", dose:"4 × 5 each side", time:"10 min" }
+      ],
+      AGILITY: [
+        { v:"any", title:"Reactive 5-10-5", kit:"3 cones, a partner", steps:"The same shuttle, but the partner calls the direction as you arrive at the middle. You cannot plan the turn, which is the entire point.", dose:"6 reps", time:"10 min" },
+        { v:"any", title:"Mirror the attacker", kit:"A partner, a 10×10m box", steps:"One player leads, the other shadows and has to stay square. Ninety seconds on, ninety off, four rounds. Add a ball to the leader once it is clean.", dose:"4 × 90s", time:"14 min" },
+        { v:"any", title:"Cut and accelerate with the ball", kit:"A ball, 2 cones", steps:"Receive on the back foot, cut 90 degrees past a cone and accelerate five metres. Alternate sides every rep so both feet get the work.", dose:"8 each side", time:"12 min" }
+      ],
+      ENGINE: [
+        { v:"any", title:"15-15 repeat sprints", kit:"A timer", steps:"Sprint 15 seconds, walk 15. Two sets of six, four minutes between sets. Rep six should still look like rep one — if it does not, stop the set.", dose:"2 × 6", time:"15 min" },
+        { v:"any", title:"30-15 intervals", kit:"Cones, timer, audio cue", steps:"Thirty seconds hard, fifteen seconds walk, until you have done four to six minutes of work. The work-to-rest ratio is the whole test, so keep it honest.", dose:"4–6 min of work", time:"15 min", note:"This is the format the testing day uses — training it is what makes your test mean something." },
+        { v:"gym", title:"Bike or rower intervals", kit:"Gym", steps:"Twenty seconds hard, forty easy, six times, two sets. Hold back enough to match rep six — repeatability is the target, not one best effort.", dose:"2 × 6", time:"18 min" }
+      ]
     },
-    ENGINE: {
-      pitch: { title: "15-15 repeat sprints", kit: "A timer",
-        steps: "Sprint hard for 15 seconds, walk for 15. That's one rep. The target is that rep six looks like rep one — the moment it doesn't, the set is over. Do not push through the drop-off.",
-        dose: "2 sets × 6", time: "15 min" },
-      home: { title: "Shuttle runs on the spot", kit: "5m of space, timer",
-        steps: "Sprint 5m out and back repeatedly for 20 seconds, rest 40. Keep the intensity honest — this should feel harder than it looks. Stop when the pace falls away.",
-        dose: "6 reps · 40s rest", time: "12 min" },
-      gym: { title: "Bike or rower intervals", kit: "Gym",
-        steps: "20 seconds all-out, 40 seconds easy, six times. Two sets with three minutes between. The aim is repeatability, not a single best effort — hold back enough to match rep six.",
-        dose: "2 sets × 6", time: "18 min" }
+    "17–18": {
+      SPEED: [
+        { v:"any", title:"Build 30 + flying 30", kit:"Cones", steps:"Build over 30 metres, then hold maximum speed for the next 30. Four to five minutes rest between reps. Anything less and it stops being speed.", dose:"4 × 60m", time:"20 min", note:"Full-speed work only survives on full recovery. Short rests turn this into a fitness session." },
+        { v:"any", title:"Heavy sled 20m + free 20m", kit:"A sled", steps:"Load it heavy enough that the first three steps are genuinely slow, sprint 20 metres, then contrast with a free 20. Six of each, full recovery.", dose:"6 + 6", time:"18 min" },
+        { v:"any", title:"Falling start with 10m splits", kit:"Cones, timer", steps:"Fall into a 40 metre sprint and have someone call your 10 metre splits. It shows exactly where you leak speed — usually the transition, not the top end.", dose:"4 × 40m", time:"16 min" }
+      ],
+      POWER: [
+        { v:"any", title:"Depth jump to broad jump", kit:"A 40cm box", steps:"Step off the box, land, and immediately bound forward as far as possible. Stick the landing. Five reps is a full set — depth jumps are potent, not frequent.", dose:"4 × 5", time:"15 min" },
+        { v:"gym", title:"Loaded jump, moderate", kit:"Gym, trap bar", steps:"Thirty to forty per cent of bodyweight, five jumps, land soft, full reset. Stop the moment height drops or the landing gets noisy.", dose:"4 × 5", time:"15 min" },
+        { v:"any", title:"Single-leg hop for distance + stick", kit:"A tape measure", steps:"Three hops on one leg for maximum total distance, then the other. Compare sides — more than a ten per cent gap is worth fixing before it becomes an injury.", dose:"3 × 3 each leg", time:"12 min", note:"Compare the two legs, not just the distance. The size of the gap is the finding." }
+      ],
+      AGILITY: [
+        { v:"any", title:"Reactive cut off a visual cue", kit:"A partner, cones", steps:"Approach a gate at speed and cut left or right on the partner's hand signal, given late. Six reps each direction, full recovery.", dose:"12 reps", time:"12 min" },
+        { v:"any", title:"1v1 in a 10×10 box", kit:"A partner, a ball", steps:"Attacker tries to beat the defender to a line; defender tries to stay in front. Ninety seconds, then swap. The closest thing to a match you can train.", dose:"6 × 90s", time:"15 min" },
+        { v:"any", title:"Receive, turn, accelerate", kit:"A ball, 3 cones", steps:"Receive with your back to a cone, turn past it in one movement and accelerate five metres. Both directions, both feet.", dose:"8 each side", time:"12 min" }
+      ],
+      ENGINE: [
+        { v:"any", title:"6×30m repeat sprints with drop-off", kit:"Cones, timer", steps:"Six 30 metre sprints with twenty seconds between. Time every rep. If rep six is more than five per cent slower than your best, that is your real limit — stop there next time.", dose:"2 sets of 6", time:"18 min", note:"The drop-off percentage is the number that matters. More than five per cent means the set was too big." },
+        { v:"any", title:"30-15 intermittent", kit:"Cones, audio cue", steps:"Thirty seconds hard, fifteen walk, six to eight minutes of work. This is the format the testing day uses, so training it makes your test meaningful.", dose:"6–8 min", time:"18 min" },
+        { v:"gym", title:"4×4 minute intervals", kit:"Bike or rower", steps:"Four minutes hard, three easy, four rounds. Hard means you could not hold it much past the fourth minute. It builds the top end that short intervals miss.", dose:"4 × 4 min", time:"25 min" }
+      ]
+    },
+    "19–23": {
+      SPEED: [
+        { v:"any", title:"Flying 30 with full recovery", kit:"Cones", steps:"Build over 30, hold maximum for 30, then rest five minutes. Three to four reps. If you cannot hit the same speed on rep three, you have trained fitness, not speed.", dose:"4 × 60m", time:"20 min", note:"Senior speed is maintained, not built. Two quality exposures a week is the ceiling." },
+        { v:"any", title:"Heavy sled + contrast", kit:"A sled", steps:"Heavy 20 metres, then a free 20. Load so the start is slow but the posture holds. Six pairs, full recovery, and stop when the free rep is no longer faster.", dose:"6 + 6", time:"18 min" },
+        { v:"any", title:"Curved and arcing sprints", kit:"Cones", steps:"Sprint 30 metres along a gentle arc, both directions. Straight-line speed rarely decides football — holding it while turning does.", dose:"6 each way", time:"16 min" }
+      ],
+      POWER: [
+        { v:"any", title:"Depth jump, higher box", kit:"A 50–60cm box", steps:"Step off, land, rebound immediately for height. Short contacts, full recovery. Six reps maximum per set — this is the most potent thing in the programme and the easiest to overdo.", dose:"4 × 4", time:"15 min", note:"Highest-intensity plyometric in the programme. Never after conditioning, never on sore legs." },
+        { v:"gym", title:"Trap-bar jump, loaded", kit:"Gym", steps:"Thirty to forty per cent of bodyweight, four jumps for height, land soft. This is a peak-power stimulus: do it fresh, never tired.", dose:"4 × 4", time:"15 min" },
+        { v:"gym", title:"Olympic-style pull or clean, if coached", kit:"Gym, a coach", steps:"Only with a coach watching. Three to five reps at moderate load, full recovery. The point is how fast you produce force, not the number on the bar.", dose:"5 × 3", time:"18 min", note:"Coached only. If there is no one qualified watching, use the loaded jump instead." }
+      ],
+      AGILITY: [
+        { v:"any", title:"Reactive COD, unscheduled", kit:"A partner, cones", steps:"Two gates, one cue. The partner decides late which gate you attack. Eight reps each side, full recovery. No pre-planning allowed — that is the whole adaptation.", dose:"16 reps", time:"15 min" },
+        { v:"any", title:"1v1 with a finishing action", kit:"A partner, a ball, a goal", steps:"Beat the defender then shoot within three touches. Ten reps, alternating roles. Fatigue makes this sloppy fast, so keep the sets short.", dose:"10 reps", time:"15 min" },
+        { v:"any", title:"Cut with the ball at speed", kit:"A ball, 4 cones", steps:"Dribble at pace through a gate, cut sharply on the call, accelerate out. Both feet, both directions, full recovery between reps.", dose:"8 each side", time:"14 min" }
+      ],
+      ENGINE: [
+        { v:"any", title:"Yo-Yo style shuttle sets", kit:"Cones, audio cue", steps:"Progressive shuttle runs to a beep, stopping when you cannot reach the line twice. One set. This is the closest training to the test itself.", dose:"1 set to failure", time:"18 min" },
+        { v:"any", title:"8×30m repeat sprints", kit:"Cones, timer", steps:"Eight 30 metre sprints, twenty seconds between, two sets. Track the drop-off across the set — it is the most football-specific number you own.", dose:"2 × 8", time:"20 min" },
+        { v:"gym", title:"4×4 minute intervals", kit:"Bike or rower", steps:"Four minutes hard, three easy, four rounds. A weekly top-up that costs your legs less than running does, which matters if you play Saturday.", dose:"4 × 4 min", time:"25 min" }
+      ]
+    },
+    "Adult": {
+      SPEED: [
+        { v:"any", title:"20m accelerations, progressive", kit:"Cones", steps:"Six 20 metre accelerations at about 85 per cent, walking back. Week one is technique; add speed only when the legs feel springy the next day.", dose:"6 × 20m", time:"12 min", note:"Returning after a layoff, tendons adapt slower than muscles. Build up before you sprint flat out." },
+        { v:"any", title:"Build 20 + flying 10", kit:"Cones", steps:"Build over 20 metres and hold top speed for 10. Four reps with full recovery. Short, sharp, and kind to a body that has not sprinted in a while.", dose:"4 × 30m", time:"12 min" },
+        { v:"any", title:"Hill sprints", kit:"A slope", steps:"Ten to fifteen metres uphill, walk down, six reps. Uphill sprinting loads the legs hard with much less hamstring risk than flat-out running.", dose:"6 reps", time:"12 min", note:"The safest hard sprinting there is for a player coming back — no top speed, all force." }
+      ],
+      POWER: [
+        { v:"any", title:"Countermovement jump", kit:"Nothing", steps:"Hands free, dip and jump for height, land soft and reset. Five sets of three with full rest.", dose:"5 × 3", time:"10 min" },
+        { v:"any", title:"Box jump, step down", kit:"A low box", steps:"Jump onto a low box, land softly, then step down — never jump down. Eight reps. Stepping down protects the Achilles and knees while you rebuild tolerance.", dose:"3 × 8", time:"10 min", note:"Always step down. Jumping down is where returning players tear something." },
+        { v:"any", title:"Broad jump + stick", kit:"Nothing", steps:"Jump forward, land, hold for two seconds. Four sets of three. It teaches the braking you need for turning, which is what most returning players lose first.", dose:"4 × 3", time:"8 min" }
+      ],
+      AGILITY: [
+        { v:"any", title:"5-0-5 at a controlled pace", kit:"3 cones", steps:"The shuttle, both directions, at about 80 per cent. Six reps each way. Don't chase a time in the first month — chase clean footwork.", dose:"12 reps", time:"12 min", note:"Weeks one to four are about tolerance, not performance." },
+        { v:"any", title:"Turn and go", kit:"Cones, a partner", steps:"Jog in, plant, turn 90 degrees and accelerate out on a call. Eight reps each direction.", dose:"16 reps", time:"10 min" },
+        { v:"any", title:"Lateral shuffle + stick", kit:"2 markers", steps:"Shuffle three metres between markers, four lengths, staying low. Then stop dead and hold. Three rounds.", dose:"3 rounds", time:"8 min" }
+      ],
+      ENGINE: [
+        { v:"any", title:"4×4 minute tempo", kit:"A watch", steps:"Four minutes at a pace you could just about hold, three minutes easy, four rounds. The most reliable way to rebuild aerobic fitness without wrecking your legs.", dose:"4 × 4 min", time:"28 min", note:"Tempo, not intervals. Fast enough to build the engine, slow enough to survive the week." },
+        { v:"any", title:"15-15, capped at six", kit:"A timer", steps:"Fifteen seconds hard, fifteen walk, six reps, two sets. Cap it — returning players recover slower than they expect.", dose:"2 × 6", time:"15 min" },
+        { v:"gym", title:"Bike intervals", kit:"Gym or a bike", steps:"Twenty seconds hard, forty easy, eight times. Joint-friendly conditioning that will not leave you sore for the weekend game.", dose:"8 reps", time:"16 min" }
+      ]
     }
   };
+
   var GK_OVERRIDE = {
     SPEED: { pitch: { title: "Low starts from keeper stance", kit: "Nothing" }, home: { title: "Low starts off a line", kit: "5m of space" }, gym: { title: "Low starts + lateral drive", kit: "Gym floor" } },
     AGILITY: { pitch: { title: "Shuffle + dive reset", kit: "Soft ground" }, home: { title: "Shuffle + get-up speed", kit: "Mat or carpet" }, gym: { title: "Lateral bound + reset", kit: "Gym floor" } },
@@ -184,56 +276,24 @@
       }
       if (!slot) { dropped.push(marker); return; }
       used[slot.day] = true;
-      var exSet = isGK && GK_OVERRIDE[marker] ? null : EX[marker];
-      var base = exSet ? exSet[venue] : null;
-      var text = base ? base : null;
-      if (!text) {
-        // GK override: reuse the outfield steps but swap the title
-        text = EX[marker][venue];
-        text = { title: GK_OVERRIDE[marker][venue].title + " (keeper)", kit: GK_OVERRIDE[marker][venue].kit, steps: text.steps, dose: text.dose, time: text.time };
+      var set = (EXB[ans.band] || EXB.Adult)[marker] || EXB.Adult[marker];
+      var rot = (typeof ans.rotation === "number") ? ans.rotation : Math.floor(Date.now() / 604800000) % 3;
+      var text = null;
+      for (var k = 0; k < set.length; k++) {
+        var cand = set[(rot + k) % set.length];
+        if (cand.v === "any" || cand.v === venue) { text = cand; break; }
+      }
+      if (!text) text = set[rot % set.length];
+      if (isGK) {
+        text = { v: text.v, title: text.title + " (keeper)", kit: text.kit,
+                 steps: text.steps, dose: text.dose, time: text.time, note: text.note };
       }
       plan.push({
         day: slot.day, dayName: DAYS[slot.day], off: slot.off, q: slot.q,
         marker: marker, colour: C[marker].colour, hex: C[marker].hex,
-        title: text.title, steps: text.steps, dose: text.dose, time: text.time, kit: text.kit,
+        title: text.title, steps: text.steps, dose: text.dose, time: text.time, kit: text.kit, bandNote: text.note || "",
         role: slot.off === -1 ? "Sharp and short — the day before" : slot.off === 1 ? "Flush the legs — the day after" : slot.off === -2 || slot.off === -3 ? "Freshest legs of the week — the session that matters" : "Away from the match — full effort"
       });
-    });
-
-    // ── age-band gating: a 9-year-old never gets a max-speed or repeat-sprint session
-    var band = ans.band || "Adult";
-    var young = (band === "8\u201311" || band === "12\u201314");
-    plan.forEach(function (s) {
-      s.bandNote = "";
-      if (band === "8\u201311") {
-        if (s.marker === "ENGINE") {
-          s.title = "Easy continuous run + games";
-          s.steps = "A steady 6\u20138 minute run at a pace you could talk through, then two or three short games \u2014 tag, chase, small-sided. No sprinting to exhaustion. At this age the engine work is play, not intervals.";
-          s.dose = "6\u20138 min + games"; s.time = "15 min"; s.kit = "A field";
-          s.bandNote = "At 8\u201311 there is no maximal aerobic test and no interval work \u2014 we build the habit, not the tank.";
-        }
-        if (s.marker === "SPEED") {
-          s.title = "10m accelerations only";
-          s.steps = "From a standing start, sprint 10m and walk back. That is the whole session. No flying sprints, no 40m \u2014 at this age we coach the first three steps, not top speed.";
-          s.dose = "6 \u00d7 10m"; s.time = "8 min";
-          s.bandNote = "Max-speed chasing is off the table at this age. Acceleration and technique only.";
-        }
-        if (s.marker === "POWER") {
-          s.title = "Jump and land, technique first";
-          s.steps = "Standing long jump and small two-foot hops, landing softly and holding for a second. Scored on how you land, not how far. Stop the moment a landing looks messy.";
-          s.dose = "4 \u00d7 3 jumps"; s.time = "8 min";
-          s.bandNote = "No loaded jumps and no drop jumps. Landing control is the whole point.";
-        }
-      }
-      if (band === "12\u201314") {
-        if (s.marker === "SPEED") {
-          s.steps = s.steps.replace(/flying 10m at full speed/i, "20m build");
-          s.bandNote = "No true max-velocity work during a growth spurt \u2014 coordination dips first, then returns.";
-        }
-        if (s.marker === "ENGINE") {
-          s.bandNote = "Cap the sets at six. During a growth spurt we build the base, we don\u2019t chase personal bests.";
-        }
-      }
     });
 
     plan.sort(function (a, b) { return a.day - b.day; });
@@ -273,7 +333,7 @@
   }
 
   var api = { C: C, ORDER: ORDER, BAND: BAND, HEAD: HEAD, BODY: BODY, COST: COST, CANT: CANT,
-              EX: EX, DAYS: DAYS, diagnose: diagnose, planWeek: planWeek, UNK: UNK, NEED: NEED };
+              EX: EXB, EXB: EXB, DAYS: DAYS, diagnose: diagnose, planWeek: planWeek, UNK: UNK, NEED: NEED };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.M2FTLogic = api;
 })(typeof window !== "undefined" ? window : globalThis);

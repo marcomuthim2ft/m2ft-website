@@ -80,9 +80,13 @@ for (const k of L.ORDER) console.log(`   ${k.padEnd(8)} = ${L.C[k].colour.padEnd
 
 // ---- 7. exercise coverage: every marker x venue returns a full session
 console.log("\n=== 7. EXERCISE COVERAGE ===");
-let exbad = [];
-for (const m of L.ORDER) for (const v of ["pitch","home","gym"]) {
-  const e = L.EX[m][v];
-  if (!e || !e.title || !e.steps || !e.dose) exbad.push([m,v]);
+let exbad = [], exn = 0, noAny = [];
+for (const b of Object.keys(L.EXB)) for (const m of L.ORDER) {
+  const set = L.EXB[b][m] || [];
+  exn += set.length;
+  if (set.length !== 3) exbad.push([b,m,"count "+set.length]);
+  if (!set.some(e => e.v === "any")) noAny.push([b,m]);
+  set.forEach((e,i) => { if (!e.title || !e.steps || !e.dose || !e.time) exbad.push([b,m,"#"+i]); });
 }
-console.log("marker×venue combos:", L.ORDER.length*3, "| incomplete:", exbad.length, exbad.map(x=>x.join("/")).join(" "));
+console.log("band×marker sets:", Object.keys(L.EXB).length*L.ORDER.length, "| exercises:", exn, "| incomplete:", exbad.length, exbad.map(x=>x.join("/")).join(" "));
+console.log("sets without an 'any-venue' option:", noAny.length, noAny.map(x=>x.join("/")).join(" "));
