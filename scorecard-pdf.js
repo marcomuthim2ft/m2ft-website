@@ -182,11 +182,16 @@ window.M2FTPDF = (function () {
       else if (f) { label = f.l; unit = f.u ? " " + f.u : ""; }
       else { label = n2.k; }
 
+      var TEST = (FLD.test || "m30");
       if (n2.k === "sprint" && N && f) {
-        var J = N.judge(f.test, p.sex, p.band, n2.value);
-        if (J) { pos = J.pos; verdict = J.band; typ = "Band average " + N.averageTime(f.test, p.sex, p.band) + "s"; }
-      } else if (n2.k === "eng" && N && N.REF && N.REF.eng && N.REF.eng[p.band]) {
-        typ = "Published mean at " + p.band + ": " + N.REF.eng[p.band].v;
+        var J = N.judge(TEST, p.sex, p.band, n2.value);
+        if (J) { pos = J.pos; verdict = J.band; typ = "Band average " + N.averageTime(TEST, p.sex, p.band) + "s over " + (TEST === "m20" ? "20m" : "30m"); }
+      } else if (n2.k === "eng" && N && N.REF && N.REF.eng) {
+        var r = N.REF.eng[p.band];
+        if (r) { typ = "Published mean for " + p.band + ": " + r.v; }
+        else if (p.band === "12\u201314" && N.REF.eng["15\u201316"]) {
+          typ = "Closest published mean (U15): " + N.REF.eng["15\u201316"].v;
+        }
       }
 
       doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
