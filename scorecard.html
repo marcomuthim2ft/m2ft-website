@@ -121,6 +121,25 @@
   .nm-rl{fill:#98A2B3;font-size:9.5px;font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.06em}
   .nm-idx{fill:#F2F5F8;font-size:19px;font-family:Archivo,sans-serif;font-weight:800}
   .nm-ixl{fill:#98A2B3;font-size:5px;font-family:Archivo,sans-serif;letter-spacing:.16em}
+
+    /* moved demos — animated kinograms on every session card */
+    .demo{display:inline-flex;width:88px;height:60px;flex:0 0 auto;border-radius:11px;overflow:hidden;
+      background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.055),rgba(255,255,255,.012));
+      border:1px solid rgba(255,255,255,.05)}
+    .demo svg{width:100%;height:100%;display:block}
+    .sesswrap{margin-top:1.4rem}
+    .sesswrap>h3{font-family:var(--fd);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--mist);margin-bottom:.9rem}
+    .sesscard{display:grid;grid-template-columns:88px 1fr;gap:.9rem;padding:.85rem;border:1px solid var(--line);
+      border-radius:14px;margin-bottom:.6rem;align-items:start;background:rgba(255,255,255,.012)}
+    .sesscard .sday{font-family:var(--fd);font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;
+      color:var(--mist);margin-bottom:.3rem}
+    .sesscard h4{font-family:var(--fd);font-size:.98rem;line-height:1.25;margin:0 0 .3rem}
+    .sesscard .smeta{font-size:.7rem;color:var(--mist);letter-spacing:.04em;margin-bottom:.5rem}
+    .sesscard p{font-size:.83rem;line-height:1.55;color:var(--txt2,rgba(242,245,248,.82));margin:0}
+    .sesscard .snote{font-size:.76rem;font-style:italic;color:rgb(255,196,107);margin-top:.5rem;line-height:1.5}
+    .sesscard .srole{font-size:.72rem;color:var(--mist);margin-top:.45rem;font-style:italic}
+    @media(max-width:420px){.sesscard{grid-template-columns:70px 1fr}.demo{width:70px;height:52px}}
 </style>
 </head>
 <body>
@@ -359,6 +378,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <script src="/norms.js" defer></script>
 <script src="/scorecard-logic.js" defer></script>
+<script src="/demos.js" defer></script>
 <script src="/scorecard-pdf.js" defer></script>
 <script>
 (function () {
@@ -525,6 +545,8 @@
             }).join('') + (plan.dropped.length ? '<p class="note">Didn\u2019t fit: ' + plan.dropped.map(function(k){return L.C[k].name;}).join(', ') + '. Two honest sessions beat four crammed ones.</p>' : '');
         }
 
+        renderSessCards(plan, wkBox);
+
         window.__m2ftBand = (ans.band || '12–14');
             window.__m2ftProfile = {
             first: '', band: band, bandName: BANDNAME[band], head: head, body: BODY[wk] || BODY.UNKNOWN,
@@ -636,6 +658,37 @@
 
 
 
+
+
+    function renderSessCards(plan, after) {
+        var host = document.getElementById('sessWrap');
+        if (!host) {
+            host = document.createElement('div');
+            host.id = 'sessWrap';
+            host.className = 'sesswrap';
+            if (after && after.parentNode) after.parentNode.insertBefore(host, after.nextSibling);
+            else return;
+        }
+        if (!plan || !plan.plan || !plan.plan.length) { host.innerHTML = ''; return; }
+        var out = '<h3>Your sessions \u2014 what to actually do</h3>';
+        plan.plan.forEach(function (s) {
+            out += '<div class="sesscard" data-demo="' + s.title.replace(/"/g, '&quot;') + '">'
+                + '<div class="demoslot"></div>'
+                + '<div><div class="sday" style="color:rgb(' + s.hex.join(',') + ')">' + s.dayName + ' \u00b7 ' + s.colour + '</div>'
+                + '<h4>' + s.title + '</h4>'
+                + '<div class="smeta">' + s.dose + ' &middot; ' + s.time + ' &middot; ' + s.kit + '</div>'
+                + '<p>' + s.steps + '</p>'
+                + (s.bandNote ? '<div class="snote">' + s.bandNote + '</div>' : '')
+                + '<div class="srole">' + s.role + '</div></div></div>';
+        });
+        host.innerHTML = out;
+        if (window.M2FTDEMO) {
+            host.querySelectorAll('.sesscard').forEach(function (c) {
+                var slot = c.querySelector('.demoslot');
+                if (slot) slot.appendChild(window.M2FTDEMO.make(c.getAttribute('data-demo')));
+            });
+        }
+    }
 
     function comparisonHTML() {
         var n = window.M2FTNORMS, p = window.__m2ftProfile || {};
