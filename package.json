@@ -1,0 +1,23 @@
+{
+  "name": "deploy",
+  "version": "1.0.0",
+  "description": "**Elite Football Coaching & Performance Training**",
+  "main": "m2-scorecard-quiz.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcomuthim2ft/m2ft-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/marcomuthim2ft/m2ft-website/issues"
+  },
+  "homepage": "https://github.com/marcomuthim2ft/m2ft-website#readme",
+  "dependencies": {
+    "jspdf": "^2.5.1"
+  }
+}

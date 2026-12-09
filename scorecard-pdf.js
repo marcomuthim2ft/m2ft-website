@@ -5,7 +5,7 @@ window.M2FTPDF = (function () {
   var INK = [9,11,16], PANEL = [16,19,26], PANEL2 = [22,27,36];
   var TEXT = [242,245,248], BODY = [214,222,232], MIST = [170,182,198];
   var ACCENT = [127,212,255], HAIR = [42,49,64];
-  var LIMIT = 236;                 /* anything below this risks the anchored quote */
+  var LIMIT = 236; var TOT = 5;                 /* anything below this risks the anchored quote */
 
   function build(p) {
     var L = window.M2FTLogic;
@@ -25,7 +25,7 @@ window.M2FTPDF = (function () {
       doc.text("MARCO MUTHI PERFORMANCE", M, H - 20.5);
       doc.setFont("helvetica", "normal"); doc.setFontSize(6.6);
       doc.text("Epsom, Surrey   \u00b7   marco@officialm2ft.com   \u00b7   +44 7852 710207", M, H - 10);
-      doc.text(n + " / 4", W - M, H - 10, { align: "right" });
+      doc.text(n + " / " + TOT, W - M, H - 10, { align: "right" });
     }
     function wrap(str, w, size, lh, colour, style, indent) {
       doc.setFont("helvetica", style || "normal"); doc.setFontSize(size);
@@ -145,7 +145,88 @@ window.M2FTPDF = (function () {
     anchor("The gap you can't see is the one you keep training around.", [127,224,168]);
     foot(1);
 
-    /* ══ PAGE 2 — MARKERS + BAND ══ */
+
+    /* ══ PAGE 2 — YOUR NUMBERS ══ */
+    newPage();
+    kick("Your numbers   \u00b7   against the rest of the band");
+    h1("Where you actually sit.", 17);
+    y += 3;
+
+    var NUMS = (p.nums || []), N = window.M2FTNORMS || null;
+    var FLD = (N && N.FIELDS && N.FIELDS[p.band]) || {};
+
+    function numBar(yy, pos) {
+      var w = CW, h = 3.4;
+      doc.setFillColor(90,100,118);  doc.rect(M, yy, w*0.34, h, "F");
+      doc.setFillColor(127,212,255); doc.rect(M + w*0.34, yy, w*0.33, h, "F");
+      doc.setFillColor(255,196,107); doc.rect(M + w*0.67, yy, w*0.33, h, "F");
+      if (pos != null) {
+        var px = M + (w * Math.max(2, Math.min(99, pos)) / 100);
+        doc.setFillColor(242,245,248); doc.rect(px - 0.8, yy - 1.8, 1.6, h + 3.6, "F");
+      }
+    }
+
+    if (!NUMS.length) {
+      wrap("You didn\u2019t have any test numbers to enter \u2014 which is honest, and it is exactly what a testing day fixes. Everything in this report is built from your answers, not your measurements. The numbers below are what a " + p.band + " testing day produces, so you know what you\u2019ll walk away with.", CW, 9, 3.9, BODY);
+      y += 5;
+    } else {
+      wrap("What you gave us, set against the published data for " + p.band + ". Sprint has academy bands for boys and girls; the engine figure is a published mean. The jumps and the change of direction have no youth standard we would stand behind \u2014 so those become your own baseline to beat in six weeks.", CW, 8.2, 3.5, MIST);
+      y += 6;
+    }
+
+    var shown = 0;
+    NUMS.forEach(function (n2) {
+      if (y > LIMIT - 14 || shown >= 6) return;
+      var f = FLD[n2.k], label, unit = "", pos = null, typ = "", verdict = "";
+      if (n2.k === "x") { label = n2.label; unit = ""; }
+      else if (f) { label = f.l; unit = f.u ? " " + f.u : ""; }
+      else { label = n2.k; }
+
+      if (n2.k === "sprint" && N && f) {
+        var J = N.judge(f.test, p.sex, p.band, n2.value);
+        if (J) { pos = J.pos; verdict = J.band; typ = "Band average " + N.averageTime(f.test, p.sex, p.band) + "s"; }
+      } else if (n2.k === "eng" && N && N.REF && N.REF.eng && N.REF.eng[p.band]) {
+        typ = "Published mean at " + p.band + ": " + N.REF.eng[p.band].v;
+      }
+
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text(String(label).toUpperCase(), M, y);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(11.5); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text(String(n2.value) + unit, W - M, y, { align: "right" });
+      y += 3.4;
+
+      if (pos != null) { numBar(y, pos); y += 6.4; }
+      else if (n2.k !== "x") { numBar(y, null); y += 6.4; }
+
+      var note = verdict ? (verdict + "  \u00b7  " + typ) : (typ || "Your baseline \u2014 no published band for this test");
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text(note, M, y);
+      y += 7.4;
+      shown++;
+    });
+
+    if (NUMS.length) {
+      y += 1;
+      doc.setFillColor(90,100,118); doc.rect(M, y - 1.6, 4.6, 2.6, "F");
+      doc.setFillColor(127,212,255); doc.rect(M + 5, y - 1.6, 4.6, 2.6, "F");
+      doc.setFillColor(255,196,107); doc.rect(M + 10, y - 1.6, 4.6, 2.6, "F");
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text("developing", M + 15.6, y + 0.6);
+      doc.text("good club", M + 34, y + 0.6);
+      doc.text("academy pace", M + 52, y + 0.6);
+      doc.text("white bar = you", M + 82, y + 0.6);
+      y += 9;
+    }
+
+    if (y < LIMIT - 30) {
+      lbl("What this becomes on the day");
+      wrap("A " + p.band + " testing day measures the full battery, in the same order, on the same surface, every time. That is the only thing that makes two results comparable \u2014 and it is why a retest six weeks later tells you something a mirror never will.", CW, 7.9, 3.5, BODY);
+      y += 4;
+    }
+    anchor("A number you can compare beats a feeling you can\u2019t.", [255,196,107]);
+    foot(2);
+
+    /* ══ PAGE 3 — MARKERS + BAND ══ */
     newPage();
     kick("The four markers   \u00b7   your age band");
     h1("Four numbers. Everything else is opinion.", 17);
@@ -197,7 +278,7 @@ window.M2FTPDF = (function () {
       y += 2.4; hr();
     });
     anchor("Six markers, one hour, the same way every time. That's what makes a number worth comparing.", ACCENT);
-    foot(2);
+    foot(3);
 
     /* ══ PAGE 3 — THE COLOUR-CODED WEEK ══ */
     newPage();
@@ -302,7 +383,7 @@ window.M2FTPDF = (function () {
       });
     }
     anchor("Freshest legs to the weakest marker. Everything else waits its turn.", [255,143,208]);
-    foot(3);
+    foot(4);
 
     /* ══ PAGE 4 — BOOKING ══ */
     newPage();
@@ -369,7 +450,7 @@ window.M2FTPDF = (function () {
     }
     wrap("Team days are the cheaper route: a squad of ten or more, tested in one visit, every player benchmarked by age band and position.", CW, 7.6, 3.4, MIST);
     anchor("Two to three days after the test you'll have numbers. Six weeks later, a different player.", ACCENT);
-    foot(4);
+    foot(5);
 
     return doc;
   }

@@ -337,7 +337,7 @@
             <input type="text" name="first_name" id="fn" placeholder="First name" required>
             <input type="tel" name="phone" id="ph" placeholder="WhatsApp number, e.g. 07700 900123" required><input type="email" name="email" id="em" placeholder="Email (optional)" style="margin-top:-.5rem"><p class="foot" style="margin:-.2rem 0 .9rem">We build your report on your phone and open WhatsApp with it ready to send. No waiting on email.</p>
             <button class="cta" type="submit" id="sendBtn">Build my profile &rarr;</button>
-            <a class="cta ghost" id="waBtn" href="#">Book a testing day</a>
+            <a class="cta ghost" href="tel:+447852710207">Book a testing day &mdash; call Marco</a>
             <p class="foot">The full profile is a four-page report: your diagnosis explained, the four markers in your age band, a drill for each, and what happens on a testing day. We send it by hand &mdash; usually within a day. No newsletter, no list.</p>
         </form>
 
@@ -503,7 +503,7 @@
         $('fProfile').value = JSON.stringify(ans);
 
         var msg = "Hi Marco \u2014 I did the Scorecard: " + band + " " + posName + ", " + (lvl || "player") + ". It flagged " + wk.toLowerCase() + ". I'd like to book a testing day.";
-        $('waBtn').href = "https://wa.me/447852710207?text=" + encodeURIComponent(msg);
+        
                 $('msg').textContent = "Your WhatsApp message reads: \u201C" + msg + "\u201D";
         var DAYN = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
         var plan = L.planWeek(ans);
@@ -577,7 +577,6 @@
                 return '<div class="pdfcard">'
                     + '<div class="pdfcard-t">Your written profile</div>'
                     + '<div class="pdfcard-s">4 pages &middot; ' + p.band + ' ' + (p.bandName || '') + '</div>'
-                    + '<a class="cta" id="pdfView" href="' + window.__m2ftPdf.url + '" target="_blank" rel="noopener">View my profile</a>'
                     + '<a class="ghostbtn" id="pdfDl" href="' + window.__m2ftPdf.url + '"' + attr + '>' + label + '</a>'
                     + '<p class="foot" style="text-align:center;margin:.7rem 0 0">' + sub + '</p>'
                     + '</div>';
@@ -614,14 +613,10 @@
                     var canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
                     window.__m2ftPdf = { blob: blob, url: url, file: file, fname: fname };
                     form.innerHTML = pdfCardHTML(p, fname, canShare)
-                        + '<p class="foot" style="margin:1rem 0 .2rem"><b>Last step \u2014 send me this so I know who you are.</b></p>'
-                        + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nAge band: ' + p.band + ' (' + p.bandName + ')\nPosition: ' + p.posName + '\nFlagged: ' + (p.weak || 'nothing flagged') + '\nDiagnosis: ' + p.head + '\nSignal: ' + $('fDiag').value, 'Send it to Marco on WhatsApp')
-                        + numbersHTML();
+                        + '';
                     bindPdfCard();
-                    bindNumbers();
                 } catch (err) {
-                    form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Your details were still saved \u2014 Marco will send the profile by hand.</div>' + numbersHTML();
-                    bindNumbers();
+                    form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Your details were still saved \u2014 Marco will send the profile by hand.</div>';
                 }
             }
 
@@ -629,10 +624,7 @@
                 makePdf();
             } else {
                 (function () {
-                    form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Send Marco your details on WhatsApp and he\u2019ll send the profile by hand.</div>'
-                        + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nPhone: ' + (($('ph')||{}).value||'') + '\nAge band: ' + (window.__m2ftProfile || {}).band, 'Send my details to Marco')
-                        + numbersHTML();
-                    bindNumbers();
+                    form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Send Marco your details on WhatsApp and he\u2019ll send the profile by hand.</div>';
                 })();
             }
         });
@@ -680,9 +672,22 @@
             h += '<div><label for="q_' + k + '">' + lab + '</label><input id="q_' + k + '" data-k="' + k + '" type="text" inputmode="decimal" placeholder="e.g. ' + f.ph + '"></div>';
         });
         h += '</div>'
+            + '<p style="font-size:.74rem;opacity:.8;margin:1.1rem 0 .5rem"><b>Any other tests?</b> Got a standing long jump, a sprint time on a different distance, a gym number? Add it here \u2014 we\'ll put it in your profile as extra information, clearly separate from the tests we standardise.</p>'
+            + '<div id="xRows"></div>'
+            + '<button type="button" id="xAdd" style="background:transparent;border:1px dashed var(--line);color:var(--mist);border-radius:10px;padding:.7rem;width:100%;font-family:var(--fb);font-size:.84rem;cursor:pointer;margin-bottom:.4rem">+ Add another test</button>'
             + '<button type="button" id="numNext" style="margin-top:1.1rem;width:100%;background:var(--text);color:var(--ink);border:0;border-radius:12px;padding:1rem;font-family:var(--fd);font-weight:700;font-size:.98rem;cursor:pointer">Continue &rarr;</button>';
         document.getElementById('numStep').innerHTML = h;
         document.getElementById('numNext').addEventListener('click', function () { show(6); });
+        window.__m2ftCustom = [];
+        function addXRow() {
+            var row = document.createElement('div');
+            row.className = 'xrow';
+            row.style.cssText = 'display:grid;grid-template-columns:1.4fr 1fr;gap:.5rem;margin-bottom:.5rem';
+            row.innerHTML = '<input class="xname" type="text" placeholder="Test name, e.g. standing long jump" style="width:100%">'
+                + '<input class="xval" type="text" inputmode="decimal" placeholder="Result" style="width:100%">';
+            document.getElementById('xRows').appendChild(row);
+        }
+        document.getElementById('xAdd').addEventListener('click', addXRow);
     }
 
     document.querySelectorAll('.opt[data-k="timed"]').forEach(function (b) {
@@ -707,6 +712,15 @@
         });
     });
 
+    function collectCustom() {
+        var out = [];
+        document.querySelectorAll('#xRows .xrow').forEach(function (r) {
+            var n = r.querySelector('.xname').value.trim(), v = r.querySelector('.xval').value.trim();
+            if (n && v) out.push({ k: 'x', label: n, value: v });
+        });
+        return out;
+    }
+
     function collectNums() {
         var out = [], F = window.M2FTNORMS && window.M2FTNORMS.FIELDS[window.__m2ftBand || '12–14'];
         if (!F) return out;
@@ -720,12 +734,7 @@
     }
 
     /* WhatsApp relay — the lead reaches Marco even if email never fires */
-    function relayBtn(text, label) {
-        return '<a class="cta" style="margin-top:1rem;display:block;text-align:center" target="_blank" rel="noopener" href="https://wa.me/447852710207?text='
-            + encodeURIComponent(text) + '">' + (label || 'Send this to Marco on WhatsApp') + ' \u2192</a>';
-    }
-
-    /* ── post-download: bring your own numbers ─────────────────── */
+/* ── post-download: bring your own numbers ─────────────────── */
     /* field set per age band — exactly what that band's battery tests, nothing else */
     var NMB = {
         "8–11":  { test: 'm20', sprint: '20m sprint (seconds)', sp: '3.42', slj: 'Standing long jump (cm)', sljPh: '145', cod: 'Modified 5-0-5 (seconds)', codPh: '2.85', eng: '600m run time, or Yo-Yo IR1 level', engPh: '2:35 or 15.2', rsa: false },
@@ -735,80 +744,6 @@
         "19–23": { test: 'm30', sprint: '30m split from your 40m (seconds)', sp: '4.24', slj: null, cod: 'Reactive change of direction (seconds)', codPh: '2.36', eng: '30-15 IFT level, or Yo-Yo IR2', engPh: '20.8', rsa: true },
         "Adult": { test: 'm30', sprint: '30m sprint (seconds)', sp: '4.42', slj: 'Standing long jump (cm)', sljPh: '190', cod: '5-0-5 (seconds, best side)', codPh: '2.70', eng: '30-15 IFT level', engPh: '18.4', rsa: false }
     };
-
-    function numbersHTML() {
-        var n = window.M2FTNORMS, p0 = window.__m2ftProfile || {};
-        var band = p0.band || '12–14';
-        var b = NMB[band] || NMB['12–14'];
-        var dist = (b.test === 'm20' ? '20m' : '30m');
-        var head = '<div class="nm"><h3>Got numbers already?</h3>';
-        if (n) {
-            head += '<p class="nm-intro" style="margin-bottom:.7rem">Where a ' + band + ' player sits on ' + dist + ' sprint, compared with boys and girls of the same age band.</p>'
-                + n.chart({ test: b.test, band: band })
-                + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span></div><p class="nm-note" style="margin-top:.7rem">Only three tiers are published for this band, so there is no separate &ldquo;elite&rdquo; on the scale &mdash; academy pace is the top of what the data supports.</p>';
-        }
-        var f = '<div><label for="nsex">Boy or girl</label><select id="nsex"><option value="M">Boy</option><option value="F">Girl</option></select></div>'
-            + '<div><label for="nsp">' + b.sprint + '</label><input id="nsp" name="sprint" type="text" inputmode="decimal" placeholder="e.g. ' + b.sp + '"></div>'
-            + '<div><label for="ncmj">Countermovement jump (cm)</label><input id="ncmj" name="cmj" type="text" inputmode="decimal" placeholder="e.g. 38"></div>';
-        if (b.slj) f += '<div><label for="nslj">' + b.slj + '</label><input id="nslj" name="slj" type="text" inputmode="decimal" placeholder="e.g. ' + b.sljPh + '"></div>';
-        f += '<div><label for="ncod">' + b.cod + '</label><input id="ncod" name="cod" type="text" inputmode="decimal" placeholder="e.g. ' + b.codPh + '"></div>'
-            + '<div><label for="neng">' + b.eng + '</label><input id="neng" name="engine" type="text" inputmode="text" placeholder="e.g. ' + b.engPh + '"></div>';
-        if (b.rsa) f += '<div><label for="nrsa">6&times;30m drop-off (%)</label><input id="nrsa" name="rsa" type="text" inputmode="decimal" placeholder="e.g. 4.2"></div>';
-        f += '<div><label for="nsrc">How was the sprint timed?</label><select id="nsrc" name="source"><option value="">Choose one</option><option>Electronic gates</option><option>Stopwatch</option><option>Not sure</option></select></div>';
-
-        if ((p0.nums || []).length) {
-            return '<div class="nm"><h3>Where you sit</h3>'
-                + '<p class="nm-intro">Your numbers against the band. Nothing to re-enter.</p>'
-                + n.chart({ test: b.test, band: band, value: (p0.nums.filter(function (x) { return x.k === 'sprint'; })[0] || {}).value, sex: p0.sex })
-                + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span></div><p class="nm-note" style="margin-top:.7rem">Only three tiers are published for this band, so there is no separate &ldquo;elite&rdquo; on the scale &mdash; academy pace is the top of what the data supports.</p></div>';
-        }
-        return head
-            + '<p class="nm-intro">These are exactly what a ' + band + ' testing day measures, so your numbers go straight onto the same scale as ours. Only fill in what you have \u2014 a gap is more useful than a guess.</p>'
-            + '<div id="nmForm"><div class="nm-grid">' + f + '</div>'
-            + '<p class="nm-note">A sprint time from a phone or a stopwatch usually reads one to two tenths quicker than gates. Say so below and Marco will allow for it.</p>'
-            + '<button class="cta" type="button" id="nmBtn">Send my numbers on WhatsApp</button></div></div>';
-    }
-
-    function bindNumbers() {
-        var f = document.getElementById('nmForm'), BB = document.getElementById('nmBtn');
-        if (!f || !BB) return;
-        BB.addEventListener('click', function (e) {
-            e.preventDefault(); e.stopPropagation();
-            var g = function (id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
-            window.__m2ftSex = g('nsex') || 'M';
-            var vals = { sprint: g('nsp'), cmj: g('ncmj'), slj: g('nslj'), cod: g('ncod'), engine: g('neng'), rsa: g('nrsa'), source: g('nsrc') };
-            var has = ['sprint', 'cmj', 'slj', 'cod', 'engine', 'rsa'].some(function (k) { return vals[k]; });
-            var btn = document.getElementById('nmBtn');
-            if (!has) { btn.textContent = 'Add at least one number first'; return; }
-            btn.disabled = true; btn.textContent = 'Sending\u2026';
-            var p = new URLSearchParams();
-            p.append('form-name', 'existing-numbers');
-            p.append('player', $('fn') ? $('fn').value : '');
-            p.append('email', $('em') ? $('em').value : '');
-            p.append('phone', $('ph') ? $('ph').value : '');
-            p.append('age_band', (window.__m2ftProfile || {}).band || '');
-            Object.keys(vals).forEach(function (k) { p.append(k, vals[k]); });
-            fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() })
-                .then(done).catch(done);
-            function done() {
-                var n2 = window.M2FTNORMS, pf = window.__m2ftProfile || {}, sex = window.__m2ftSex;
-                var band = pf.band || '12\u201314', b2 = NMB[band] || NMB['12\u201314'];
-                var j = (n2 && vals.sprint) ? n2.judge(b2.test, sex, band, vals.sprint) : null;
-                var verdict = '';
-                if (j) {
-                    var dist = b2.test === 'm20' ? '20m' : '30m';
-                    verdict = '<p class="nm-verdict"><b>Your ' + dist + ' time: ' + vals.sprint + 's \u2014 ' + j.band.toLowerCase() + '.</b> For a ' + band + ' ' + (sex === 'F' ? 'girl' : 'boy') + ', that is ' + j.blurb + '</p>'
-                        + n2.chart({ test: b2.test, band: band })
-                        + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span></div><p class="nm-note" style="margin-top:.7rem">Only three tiers are published for this band, so there is no separate &ldquo;elite&rdquo; on the scale &mdash; academy pace is the top of what the data supports.</p>';
-                }
-                var lines = [];
-                    Object.keys(vals).forEach(function (k) { if (vals[k]) lines.push(k + ': ' + vals[k]); });
-                    var msg = 'Hi Marco \u2014 my M2FT test numbers.\n\nName: ' + ($('fn') ? $('fn').value : '') + '\nAge band: ' + (window.__m2ftProfile || {}).band + '\n' + lines.join('\n') + (j ? ('\n\nSprint band: ' + j.band) : '') + '\n\nSent from the M2FT scorecard.';
-                    window.open('https://wa.me/447852710207?text=' + encodeURIComponent(msg), '_blank');
-                    f.innerHTML = verdict + '<p class="nm-done"><b>Opening WhatsApp.</b> Press send there and it comes straight to my phone. If nothing opened, ' + '<a href="https://wa.me/447852710207?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">tap here</a>.</p>';
-            }
-        });
-    }
 
 })();
 </script>
