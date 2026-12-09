@@ -1,169 +1,152 @@
-/* M2FT Scorecard — colour-coded weekly plan PDF (4 pages, navy)
+/* M2FT Scorecard — athlete profile PDF (6 pages, navy)
    Depends on jsPDF UMD (window.jspdf.jsPDF) and scorecard-logic.js.
-   v2: larger type scale, fuller pages, footer-anchored pull quotes. */
+   v3: premium pass — limiter readout replaces the averaged INDEX,
+   landing screen and braking get their own page, tighter type scale. */
 window.M2FTPDF = (function () {
   var INK = [9,11,16], PANEL = [16,19,26], PANEL2 = [22,27,36];
   var TEXT = [242,245,248], BODY = [214,222,232], MIST = [170,182,198];
   var ACCENT = [127,212,255], HAIR = [42,49,64];
-  var LIMIT = 236; var TOT = 5;                 /* anything below this risks the anchored quote */
+  var LIMIT = 232; var TOT = 6;
 
   function build(p) {
     var L = window.M2FTLogic;
     var jsPDF = window.jspdf.jsPDF;
     var doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
     var W = 210, H = 297, M = 16, CW = W - M * 2, y = 0;
+    var PAGE = 0;
 
     function bg() {
       doc.setFillColor(INK[0], INK[1], INK[2]); doc.rect(0, 0, W, H, "F");
-      doc.setFillColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.rect(0, 0, W, 2.8, "F");
+      doc.setFillColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.rect(0, 0, W, 2.4, "F");
     }
-    function newPage() { doc.addPage(); bg(); y = M + 4; }
+    function newPage() { doc.addPage(); PAGE++; bg(); y = M + 6; }
     function ord(n) { var v = n % 100, s = ["th","st","nd","rd"]; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
-    function foot(n) {
-      doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.3);
-      doc.line(M, H - 16, W - M, H - 16);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text("MARCO MUTHI PERFORMANCE", M, H - 20.5);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(6.6);
-      doc.text("Epsom, Surrey   \u00b7   marco@officialm2ft.com   \u00b7   +44 7852 710207", M, H - 10);
-      doc.text(n + " / " + TOT, W - M, H - 10, { align: "right" });
+    function foot() {
+      doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.25);
+      doc.line(M, H - 15, W - M, H - 15);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(5.8); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+      doc.text("MARCO MUTHI PERFORMANCE", M, H - 10.6);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(5.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text("Epsom, Surrey   \u00b7   marco@officialm2ft.com   \u00b7   +44 7852 710207", M + 44, H - 10.6);
+      doc.setTextColor(HAIR[0] + 60, HAIR[1] + 66, HAIR[2] + 76);
+      doc.text(String(PAGE) + " \u00b7 " + TOT, W - M, H - 10.6, { align: "right" });
     }
     function wrap(str, w, size, lh, colour, style, indent) {
       doc.setFont("helvetica", style || "normal"); doc.setFontSize(size);
       doc.setTextColor(colour[0], colour[1], colour[2]);
       var lines = doc.splitTextToSize(String(str), w);
-      lines.forEach(function (l) { if (y < H - 24) { doc.text(l, M + (indent || 0), y); y += lh; } });
+      lines.forEach(function (l) { if (y < H - 22) { doc.text(l, M + (indent || 0), y); y += lh; } });
+      return lines.length;
     }
     function kick(str) {
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.6);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.2);
       doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
-      doc.text(str.toUpperCase(), M, y); y += 8;
+      doc.text(String(str).toUpperCase(), M, y); y += 9;
     }
     function h1(str, size) {
-      size = size || 19;
+      size = size || 18;
       doc.setFont("helvetica", "bold"); doc.setFontSize(size); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
       var lines = doc.splitTextToSize(String(str), CW);
-      lines.forEach(function (l) { doc.text(l, M, y); y += size * 0.44; });
-      y += 1.4;
+      lines.forEach(function (l) { doc.text(l, M, y); y += size * 0.46; });
+      y += 1.2;
+    }
+    function rule(c, wd) {
+      doc.setDrawColor((c || ACCENT)[0], (c || ACCENT)[1], (c || ACCENT)[2]);
+      doc.setLineWidth(1.1); doc.line(M, y, M + (wd || 32), y); y += 8;
     }
     function lbl(str) {
-      y += 3.2;
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text(str.toUpperCase(), M, y); y += 5;
+      y += 2.6;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text(String(str).toUpperCase(), M, y); y += 5.2;
     }
-    function hr() {
-      y += 3; doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.28);
-      doc.line(M, y, W - M, y); y += 5;
+    function hr(light) {
+      y += 2.6; doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(light ? 0.14 : 0.24);
+      doc.line(M, y, W - M, y); y += 5.2;
     }
-    function card(x, w, h, colour) {
-      doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]); doc.rect(x, y, w, h, "F");
-      if (colour) { doc.setFillColor(colour[0], colour[1], colour[2]); doc.rect(x, y, 2, h, "F"); }
+    function card(h, colour, fill) {
+      doc.setFillColor((fill || PANEL)[0], (fill || PANEL)[1], (fill || PANEL)[2]);
+      doc.rect(M, y, CW, h, "F");
+      if (colour) { doc.setFillColor(colour[0], colour[1], colour[2]); doc.rect(M, y, 1.6, h, "F"); }
     }
-    /* footer-anchored pull quote — kills ragged empty bottoms on every page */
     function anchor(text, colour) {
-      var ay = H - 48;
-      if (y > ay - 14) return;
-      doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.28);
+      var ay = H - 44;
+      if (y > ay - 16) return;
+      doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.22);
       doc.line(M, ay - 9, W - M, ay - 9);
       var c = colour || ACCENT;
-      doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, ay - 3.4, 1.6, 13, "F");
-      doc.setFont("helvetica", "bolditalic"); doc.setFontSize(11); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-      var lines = doc.splitTextToSize(text, CW - 10);
-      lines.forEach(function (l, i) { doc.text(l, M + 6.5, ay + i * 4.9); });
+      doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, ay - 3.6, 1.4, 12, "F");
+      doc.setFont("helvetica", "bolditalic"); doc.setFontSize(10.4); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.splitTextToSize(text, CW - 9).forEach(function (l, i) { doc.text(l, M + 6, ay + i * 4.8); });
     }
-
-    /* page-1 marker grid: flows with the page, 2x2, colour per marker */
-    function markerGrid() {
-      var cw2 = (CW - 6) / 2, hc = 20, MEAS = {
-        SPEED: "5, 10, 20m splits and top speed",
-        POWER: "Jump height, horizontal force, RSI",
-        AGILITY: "5-0-5 and reactive cuts, both sides",
-        ENGINE: "Repeat-sprint drop-off, 30-15 or Yo-Yo"
-      };
-      if (y > LIMIT - 6) return;
-      y += 2;
-      L.ORDER.forEach(function (k, i) {
-        var c = L.C[k].hex;
-        var x = M + (i % 2) * (cw2 + 6);
-        var yy = y + Math.floor(i / 2) * (hc + 4);
-        doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]); doc.rect(x, yy, cw2, hc, "F");
-        doc.setFillColor(c[0], c[1], c[2]); doc.rect(x, yy, 2, hc, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-        doc.text(L.C[k].name.toUpperCase(), x + 5, yy + 7.4);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(6.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-        doc.text(MEAS[k], x + 5, yy + 12.2);
-        var isGap = (k === p.wk);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(5.8);
-        doc.setTextColor(isGap ? c[0] : MIST[0], isGap ? c[1] : MIST[1], isGap ? c[2] : MIST[2]);
-        doc.text(isGap ? "\u2014  YOUR GAP" : "\u2014  NOT MEASURED YET", x + 5, yy + 17);
-      });
-      y += hc * 2 + 4;
+    function bar(x, w, frac, c, hgt) {
+      hgt = hgt || 1.5;
+      doc.setFillColor(HAIR[0], HAIR[1], HAIR[2]); doc.rect(x, y, w, hgt, "F");
+      if (frac > 0) {
+        doc.setFillColor(c[0], c[1], c[2]);
+        doc.rect(x, y, Math.max(0.6, w * Math.max(0, Math.min(1, frac))), hgt, "F");
+      }
     }
 
     /* ══ PAGE 1 — DIAGNOSIS ══ */
-    bg(); y = M + 4;
+    PAGE = 1; bg(); y = M + 8;
     kick("Player profile   \u00b7   " + (p.first || "Player") + "   \u00b7   " + p.band + "   \u00b7   " + p.bandName);
     h1(p.head, 19);
-    y += 2.4;
-    doc.setDrawColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.setLineWidth(1.2);
-    doc.line(M, y, M + 40, y); y += 8;
+    y += 1.6; rule(ACCENT, 34);
 
     lbl("What we read from your answers");
-    wrap(p.body, CW, 8.9, 3.85, BODY);
+    wrap(p.body, CW, 8.7, 3.85, BODY);
     lbl("What it's costing you");
-    wrap(p.cost, CW, 11, 4.5, TEXT, "bold");
+    y += 0.6;
+    wrap(p.cost, CW, 10.6, 4.5, TEXT, "bold");
+    y += 1.2;
     lbl("What a questionnaire cannot tell you");
-    wrap(p.cant, CW, 8.9, 3.85, BODY);
-    y += 4;
-    var nb = doc.splitTextToSize("Everything on this page is a prediction, not a measurement. It's built from what you told us \u2014 your age band, your position, your answers. The only way to know where you actually sit is to time you.", CW - 12);
-    card(M, CW, 9 + nb.length * 3.7, ACCENT);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.8); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-    nb.forEach(function (l, i) { doc.text(l, M + 6, y + 6.4 + i * 3.7); });
-    y += 11 + nb.length * 3.7;
+    wrap(p.cant, CW, 8.7, 3.85, BODY);
 
-    if (y < LIMIT - 40) {
+    y += 4;
+    var nb = doc.splitTextToSize("Everything on this page is a prediction, not a measurement. It is built from what you told us \u2014 your age band, your position, your answers. The only way to know where you actually sit is to time you.", CW - 12);
+    card(8.4 + nb.length * 3.6, ACCENT);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+    nb.forEach(function (l, i) { doc.text(l, M + 6.4, y + 5.6 + i * 3.6); });
+    y += 10.6 + nb.length * 3.6;
+
+    if (y < LIMIT - 52) {
       lbl("What you told us");
       var rows = [
         ["Age band", p.band + " \u2014 " + p.bandName],
         ["Level", p.level || "\u2014"],
         ["Position", p.posName],
-              ["Timed before", (p.nums && p.nums.length)
-        ? p.nums.map(function (x) { return x.value; }).join(" \u00b7 ")
-        : (p.timed || "\u2014")],
-        ["Match day", p.matchLabel || "\u2014"],
+        ["Timed before", (p.nums && p.nums.length) ? p.nums.length + " markers recorded" : (p.timed || "\u2014")],
+        ["Match day", (p.matchLabel || "\u2014") + (p.kickOff ? "  \u00b7  " + p.kickOff : "")],
         ["Club training", p.trainLabel || "\u2014"]
       ];
       rows.forEach(function (r) {
-        doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-        doc.text(r[0].toUpperCase(), M, y);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(8.4); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-        doc.text(String(r[1]), M + 40, y);
-        y += 9.2;
-        doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.16); doc.line(M, y - 2.4, W - M, y - 2.4);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text(String(r[0]).toUpperCase(), M, y + 2.2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+        doc.text(String(r[1]), M + 42, y + 2.2);
+        y += 7.6;
+        doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.12); doc.line(M, y - 1.4, W - M, y - 1.4);
       });
     }
-    markerGrid();
     anchor("The gap you can't see is the one you keep training around.", [127,224,168]);
-    foot(1);
-
+    foot();
 
     /* ══ PAGE 2 — ATHLETE PROFILE ══ */
     newPage();
     var NUMS = (p.nums || []), N = window.M2FTNORMS || null;
-
     kick("Athlete profile   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
-    h1("Six things make a footballer.", 17);
-    y += 2;
-    wrap("Every number you gave us sits on one of six axes. Where a published band exists it is scored against it; where one doesn\u2019t, the axis becomes your own baseline and fills in as you test.", CW, 7.7, 3.4, MIST);
-    y += 4;
+    h1("Six axes. One honest picture.", 17);
+    y += 1.2; rule(ACCENT, 30);
+    wrap("Every number you gave us sits on one of six axes. Where a published band exists it is scored against it; where one doesn't, the axis becomes your own baseline and fills in as you retest.", CW, 7.5, 3.35, MIST);
+    y += 3;
 
     var PR = N ? N.profile(p.sex, p.band, NUMS) : null;
 
     if (PR) {
-      var nAx = PR.axes.length, R = 37, cx = W / 2, cy = y + 42;
+      var nAx = PR.axes.length, R = 34, cx = W / 2, cy = y + 40;
       var pxy = function (i, f) { var ang = -Math.PI / 2 + i * 2 * Math.PI / nAx; return [cx + Math.cos(ang) * R * f, cy + Math.sin(ang) * R * f]; };
 
-      doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.2);
+      doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.18);
       [0.25, 0.5, 0.75, 1].forEach(function (f) {
         for (var i = 0; i < nAx; i++) { var a1 = pxy(i, f), b1 = pxy((i + 1) % nAx, f); doc.line(a1[0], a1[1], b1[0], b1[1]); }
       });
@@ -171,291 +154,308 @@ window.M2FTPDF = (function () {
       var pts = [];
       PR.axes.forEach(function (ax, i) {
         var e1 = pxy(i, 1); doc.line(cx, cy, e1[0], e1[1]);
-        var f2 = ax.score == null ? 0.34 : Math.max(0.05, Math.min(1, ax.score / 100));
+        var f2 = ax.score == null ? 0.3 : Math.max(0.05, Math.min(1, ax.score / 100));
         pts.push(pxy(i, f2));
       });
 
-      doc.setFillColor(30, 46, 60);
+      doc.setFillColor(28, 44, 58);
       for (var q = 0; q < nAx; q++) { var A = pts[q], B = pts[(q + 1) % nAx]; doc.triangle(cx, cy, A[0], A[1], B[0], B[1], "F"); }
-      doc.setDrawColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.setLineWidth(0.45);
+      doc.setDrawColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.setLineWidth(0.4);
       for (var q2 = 0; q2 < nAx; q2++) { var A2 = pts[q2], B2 = pts[(q2 + 1) % nAx]; doc.line(A2[0], A2[1], B2[0], B2[1]); }
 
       PR.axes.forEach(function (ax, i) {
         var c2 = L.C[ax.marker].hex, q3 = pts[i];
-        doc.setFillColor(c2[0], c2[1], c2[2]); doc.circle(q3[0], q3[1], 1.2, "F");
-        var lp = pxy(i, 1.36);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(5.8);
+        doc.setFillColor(c2[0], c2[1], c2[2]); doc.circle(q3[0], q3[1], 1.15, "F");
+        var lp = pxy(i, 1.34);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.2);
         doc.setTextColor(ax.score == null ? MIST[0] : TEXT[0], ax.score == null ? MIST[1] : TEXT[1], ax.score == null ? MIST[2] : TEXT[2]);
-        doc.text(ax.short, lp[0], lp[1] + 0.8, { align: "center" });
-        if (ax.score != null) {
-          doc.setFontSize(4.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-          doc.text(String(Math.round(ax.score)), lp[0], lp[1] + 3.9, { align: "center" });
-        }
+        doc.text(ax.short, lp[0], lp[1] + 0.6, { align: "center" });
       });
+      y = cy + R * 1.34 + 6;
 
-      if (PR.index != null) {
-        doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-        doc.text(String(PR.index), cx, cy + 2.2, { align: "center" });
-        doc.setFontSize(4.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-        doc.text("INDEX", cx, cy + 5.8, { align: "center" });
+      /* limiter readout replaces the averaged index */
+      var scoredA = PR.axes.filter(function (a) { return a.score != null; });
+      var rank = scoredA.slice().sort(function (a, b) { return a.score - b.score; }).slice(0, 2);
+      if (rank.length) {
+        var chipW = (CW - 5) / Math.max(2, rank.length), ch = 19;
+        doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text("YOUR TWO LIMITERS", M, y); y += 4.2;
+        rank.forEach(function (ax, i) {
+          var x0 = M + i * (chipW + 5), c = L.C[ax.marker].hex;
+          doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]); doc.rect(x0, y, chipW, ch, "F");
+          doc.setFillColor(c[0], c[1], c[2]); doc.rect(x0, y, 1.6, ch, "F");
+          doc.setFont("helvetica", "bold"); doc.setFontSize(10.2); doc.setTextColor(c[0], c[1], c[2]);
+          doc.text(ax.name.toUpperCase(), x0 + 5, y + 7.4);
+          doc.setFont("helvetica", "normal"); doc.setFontSize(6.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+          doc.text(ord(Math.round(ax.score)) + " for age \u00b7 " + (ax.prov === "guide" ? "guide reference" : "published band"), x0 + 5, y + 12.6);
+          doc.text("Priority for the next block.", x0 + 5, y + 16.4);
+        });
+        y += ch + 6;
       }
-      y = cy + R * 1.36 + 3;
 
+      lbl("Axis by axis");
       PR.axes.forEach(function (ax) {
-        if (y > LIMIT - 8) return;
+        if (y > LIMIT - 6) return;
         var c3 = L.C[ax.marker].hex;
-        doc.setFillColor(c3[0], c3[1], c3[2]); doc.rect(M, y - 1.6, 1.6, 5.2, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-        doc.text(ax.name.toUpperCase(), M + 4.5, y + 1.0);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-        doc.text(ax.value ? String(ax.value) : "\u2014", M + 50, y + 1.0);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text(ax.name.toUpperCase(), M, y + 2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text(ax.value ? String(ax.value) : "\u2014", M + 32, y + 2);
+        var bx = M + 58, bw = 62;
+        bar(bx, bw, ax.score == null ? 0 : ax.score / 100, c3);
         if (ax.score != null) {
-          doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(c3[0], c3[1], c3[2]);
-          doc.text(ord(Math.round(ax.score)), W - M, y + 1.0, { align: "right" });
-        } else {
-          doc.setFont("helvetica", "normal"); doc.setFontSize(6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-          doc.text("baseline", W - M, y + 1.0, { align: "right" });
+          doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(c3[0], c3[1], c3[2]);
+          doc.text(String(Math.round(ax.score)), bx + bw + 4, y + 2.2);
         }
-        if (ax.note) {
-          doc.setFont("helvetica", "normal"); doc.setFontSize(5.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-          doc.text(ax.note, M + 4.5, y + 4.9);
-        }
-        y += 8.8;
+        doc.setFont("helvetica", "normal"); doc.setFontSize(5.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text(ax.note || (ax.score == null ? "your own baseline" : ""), M + 32, y + 5.2);
+        y += 8.4;
       });
     }
 
-    if (y < LIMIT - 6) {
-      y += 1;
-      wrap("How the score works: sprint, jump, acceleration and grip are scored against published band means; conditioning against published means from 15 up. Speed folds your 30m time and 10m split; handgrip uses academy means from the same cohort. Deceleration is scored against an adult reference as a guide, not a youth norm, so it shapes the picture without moving the INDEX. Agility has no youth standard we would stand behind, so it stays your baseline. The landing screen is measured on the testing day. Spreads are modelled at 15 per cent of the mean \u2014 the range these cohorts actually report.", CW, 6.4, 2.9, MIST);
+    if (y < LIMIT - 8) {
+      y += 1.5;
+      wrap("How the score works. Speed folds your 30m time and 10m split; power uses arm-swing jump means; strength uses handgrip; conditioning uses published means from 15 up. Deceleration is scored against an adult reference as a guide, not a youth norm \u2014 it shapes the picture without moving the priority order. Agility and anything hollow stay your own baseline until a standard we trust exists, or until you have tested twice.", CW, 5.9, 2.7, MIST);
     }
     anchor("Six axes. Two you can already compare. The rest is what a testing day builds.", [255,196,107]);
-    foot(2);
+    foot();
 
-    /* ══ PAGE 3 — MARKERS + BAND ══ */
+    /* ══ PAGE 3 — THE SIX AXES ══ */
     newPage();
-    kick("The four markers   \u00b7   your age band");
-    h1("Four numbers. Everything else is opinion.", 17);
-    y += 3.4;
-    var bandLines = doc.splitTextToSize("What we test at " + p.band + ": " + p.battery, CW - 10);
-    var bh = 10 + bandLines.length * 3.6;
-    card(M, CW, bh, ACCENT);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-    doc.text("YOUR AGE BAND", M + 6, y + 5.4);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.8); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-    bandLines.forEach(function (l, i) { doc.text(l, M + 6, y + 10.4 + i * 3.6); });
-    y += bh + 4;
-    wrap("What we don't chase yet: " + p.dont, CW, 7.6, 3.4, MIST, "italic");
+    kick("What we measure");
+    h1("Six axes. Nothing decorative.", 17);
+    y += 1.2; rule(ACCENT, 30);
+    var bandLines = doc.splitTextToSize("Your band (" + p.band + "): " + p.battery, CW - 12);
+    var bh = 8.6 + bandLines.length * 3.5;
+    card(bh, ACCENT);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+    doc.text("YOUR AGE BAND BATTERY", M + 6.4, y + 5.2);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+    bandLines.forEach(function (l, i) { doc.text(l, M + 6.4, y + 9.4 + i * 3.5); });
+    y += bh + 5;
+    wrap("What we don't chase yet: " + p.dont, CW, 7.2, 3.3, MIST, "italic");
     y += 5;
 
-    var MARK = [
-      ["01","SPRINT","Acceleration and top speed","How fast you get to top speed over 5, 10 and 20m, and what that top speed is.","Arrives at the ball first, still in the race at 30m.","Second to everything in the first three steps.","SPEED"],
-      ["02","AGILITY","Change of direction","How fast you turn, cut and re-accelerate, with and without the ball.","Can shift weight and be gone before the defender sets.","Beats a man then needs two touches to go again.","AGILITY"],
-      ["03","POWER","Force in the first half-second","Jump height and horizontal force \u2014 duels, headers, striking.","Holds ground, doesn't get moved off the ball.","Bounced in challenges, beaten in the air.","POWER"],
-      ["04","ENGINE","Repeat-sprint ability","How far sprint quality drops between effort 1 and effort 6.","Twentieth minute looks like the first.","Excellent for an hour, invisible for thirty.","ENGINE"]
+    var AX = [
+      ["01","SPEED","Getting there first","30m time and the 10m split inside it \u2014 acceleration and top speed on one axis.","Wins the first three steps, still there at 30m.","Second to every loose ball.","SPEED"],
+      ["02","POWER","Force in half a second","Jump height off two feet \u2014 duels, headers, striking, the first step out of a turn.","Holds ground. Doesn't get moved off it.","Bounced in challenges, beaten in the air.","POWER"],
+      ["03","STRENGTH","The general force ceiling","Handgrip dynamometry. Cheap, portable, and the marker that tracks sprint and jump in exactly this age group.","Gets stronger year on year, not just heavier.","Strength plateauing while size climbs.","POWER"],
+      ["04","AGILITY","Turning on a pattern","Planned 5-0-5 and reactive cuts, both sides \u2014 how fast you plant, turn and go again.","Gone before the defender sets his feet.","Beats a man, then needs two touches.","AGILITY"],
+      ["05","DECELERATION","The stop before the turn","Sprint to a dead stop over a measured distance. The braking half of every cut, and where knees get hurt.","Stops in a short, controlled window.","Brakes late, brakes long, lands heavy.","AGILITY"],
+      ["06","CONDITIONING","Repeat, not endure","30-15 IFT or Yo-Yo, plus repeat-sprint drop-off from 15 up.","Twentieth minute looks like the first.","Fine for an hour, invisible for thirty.","ENGINE"]
     ];
-    MARK.forEach(function (m) {
-      if (y > LIMIT - 16) return;
-      var isWeak = m[6] === p.wk;
-      var mc = L.C[m[6]].hex;
-      if (isWeak) { doc.setFillColor(PANEL2[0], PANEL2[1], PANEL2[2]); doc.rect(M, y - 3.4, CW, 6.2, "F"); }
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
-      doc.text(m[0], M, y + 3);
-      doc.setFontSize(11.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-      doc.text(m[1], M + 9, y + 3.4);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.1); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text(m[2].toUpperCase(), M + 9, y + 8);
-      if (isWeak) {
-        doc.setFillColor(mc[0], mc[1], mc[2]);
-        doc.roundedRect(W - M - 28, y - 1.4, 28, 5.2, 1.2, 1.2, "F");
-        doc.setFontSize(5.8); doc.setTextColor(INK[0], INK[1], INK[2]);
-        doc.text("YOUR MARKER", W - M - 25.6, y + 2.2);
-      }
-      y += 12;
-      wrap(m[3], CW - 9, 8, 3.55, BODY, "normal", 9);
-      y += 1.6;
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(mc[0], mc[1], mc[2]);
-      doc.text("\u2022", M + 9, y);
-      doc.setTextColor(196, 206, 219);
-      wrap(m[4], CW - 14, 7.6, 3.4, [196, 206, 219], "normal", 13);
-      doc.setTextColor(mc[0], mc[1], mc[2]);
-      doc.text("\u2022", M + 9, y);
-      wrap(m[5], CW - 14, 7.6, 3.4, [196, 206, 219], "normal", 13);
-      y += 2.4; hr();
+    AX.forEach(function (a) {
+      if (y > LIMIT - 14) return;
+      var c = L.C[a[6]].hex;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(c[0], c[1], c[2]);
+      doc.text(a[0], M, y + 3.2);
+      doc.setFontSize(10.4); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text(a[1], M + 8, y + 3.4);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(5.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text(a[2].toUpperCase(), M + 8, y + 7.4);
+      y += 10;
+      wrap(a[3], CW - 8, 7.5, 3.3, BODY, "normal", 8);
+      y += 1.4;
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
+      wrap(a[4], CW - 13, 7.2, 3.2, [198, 208, 221], "normal", 12);
+      doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
+      wrap(a[5], CW - 13, 7.2, 3.2, [198, 208, 221], "normal", 12);
+      y += 2;
+      hr(true);
     });
-    anchor("Six markers, one hour, the same way every time. That's what makes a number worth comparing.", ACCENT);
-    foot(3);
+    anchor("Six axes, one hour, the same way every time. That's what makes a number worth comparing.", ACCENT);
+    foot();
 
-    /* ══ PAGE 3 — THE COLOUR-CODED WEEK ══ */
+    /* ══ PAGE 4 — SCREEN + BRAKING ══ */
+    newPage();
+    kick("Two things no questionnaire reaches");
+    h1("How you land. How you stop.", 17);
+    y += 1.2; rule([255,143,208], 30);
+    wrap("These two are why the testing day exists. Neither can be guessed from an answer, both predict what happens to a player over a season, and both are trainable from the first session.", CW, 7.6, 3.4, MIST);
+    y += 4;
+
+    var SCR = p.screen || null;
+    lbl("Landing screen \u2014 the drop jump");
+    if (SCR && SCR.less != null && String(SCR.less).trim() !== "") {
+      var lessV = parseFloat(String(SCR.less).replace(",", "."));
+      var bandLab = !isFinite(lessV) ? "recorded" :
+        (lessV < 4 ? "Excellent" : lessV <= 5 ? "Good" : lessV <= 6 ? "Moderate" : "Poor");
+      card(15, [255,143,208]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text("YOUR SCORE", M + 6.4, y + 5.6);
+      doc.setFontSize(17); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text(String(SCR.less), M + 6.4, y + 13.2);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.8); doc.setTextColor([255,143,208][0], [255,143,208][1], [255,143,208][2]);
+      doc.text(bandLab.toUpperCase(), M + 30, y + 7.4);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+      doc.text("Padua scale \u00b7 under 4 excellent \u00b7 4\u20135 good \u00b7 5\u20136 moderate \u00b7 over 6 poor", M + 30, y + 11.4);
+      doc.text("5 or more is the common flag to work on \u2014 a pattern to coach, not a verdict.", M + 30, y + 14.6);
+      y += 18;
+      if (SCR.faults && SCR.faults.length) {
+        doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text("WHAT WE'D COACH FIRST", M, y); y += 4.4;
+        SCR.faults.forEach(function (f) {
+          if (y > LIMIT - 8) return;
+          doc.setFillColor([255,143,208][0], [255,143,208][1], [255,143,208][2]);
+          doc.circle(M + 1.2, y - 1.1, 0.85, "F");
+          wrap(f, CW - 6, 7.4, 3.25, BODY, "normal", 5);
+          y += 0.8;
+        });
+      }
+    } else {
+      card(19, [255,143,208]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+      doc.text("Not measured yet \u2014 and it is the first thing we do on the day.", M + 6.4, y + 7.2);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text("Stand on a 30cm box, jump forward half your height, land on both feet, then jump", M + 6.4, y + 11.8);
+      doc.text("straight up. Three trials, filmed side-on. Count the errors.", M + 6.4, y + 15.2);
+      y += 22;
+    }
+    y += 2;
+
+    lbl("Braking \u2014 the sprint to stop");
+    var DEC = (N && N.DECEL && N.DECEL[p.band]) ? N.DECEL[p.band] : { approach: 20, mean: 7.93 };
+    var decV = (NUMS.filter(function (q) { return q.k === "decel"; })[0] || {}).value;
+    card(16, [255,143,208]);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+    doc.text("PROTOCOL FOR YOUR BAND", M + 6.4, y + 5.4);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+    doc.text("Sprint maximally through the gate, brake to a standstill. Measure gate to heel.", M + 6.4, y + 9.6);
+    doc.text("Three trials, two minutes apart, shortest counts. " + DEC.approach + "m approach for your band.", M + 6.4, y + 13);
+    y += 19;
+
+    if (decV) {
+      var dv = parseFloat(String(decV).replace(",", "."));
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text("You: " + decV + " m", M, y + 2);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text("Adult reference " + DEC.mean.toFixed(2) + " m \u00b7 shorter is better \u00b7 guide only", M + 40, y + 2);
+      y += 7;
+    } else {
+      doc.setFont("helvetica", "italic"); doc.setFontSize(6.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text("Not measured yet. Adult reference for this distance is " + DEC.mean.toFixed(2) + " m \u2014 recorded as a guide.", M, y + 2);
+      y += 7;
+    }
+
+    if (y < LIMIT - 34) {
+      lbl("Why these two, and not just more sprinting");
+      wrap("Braking generates the highest forces of the day \u2014 up to six times body weight in under fifty milliseconds \u2014 and it happens more often than hard acceleration in a match. A player can post a quick 5-0-5 and still brake badly, because the turn only shows the outcome. The landing screen catches the other half: knees collapsing inward, stiff ankles, a trunk that folds. Both are patterns, both are coachable, and neither is a label on a child.", CW, 7.4, 3.35, BODY);
+    }
+    anchor("Train the stop and the turn takes care of itself. Train the turn and you're guessing.", [255,143,208]);
+    foot();
+
+    /* ══ PAGE 5 — THE WEEK ══ */
     newPage();
     kick("Your week   \u00b7   colour = the marker");
-    h1("Your training week, colour-coded.", 17);
-    y += 3;
-    wrap("Built around your match on " + (p.matchLabel || "match day") + ". The colour tells you which of the four markers that session trains. The day is placed so you're fresh for the one that matters \u2014 never a hard sprint the day before a game.", CW, 7.9, 3.45, MIST);
+    h1("One week, colour-coded.", 17);
+    y += 1.2; rule(ACCENT, 30);
+    wrap("Built around your match on " + (p.matchLabel || "match day") + ". The colour tells you which marker that session trains. The day is placed so you're fresh for the one that matters \u2014 never a hard sprint the day before a game.", CW, 7.6, 3.4, MIST);
     y += 3.4;
 
     var keyW = CW / 4;
     L.ORDER.forEach(function (k, i) {
       var c = L.C[k].hex, x = M + i * keyW;
-      doc.setFillColor(c[0], c[1], c[2]); doc.rect(x, y, keyW - 2, 8.6, "F");
-      doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(INK[0], INK[1], INK[2]);
-      doc.text(L.C[k].colour.toUpperCase(), x + 2.6, y + 3.8);
-      doc.setFontSize(5.6);
-      doc.text(L.C[k].name.toUpperCase(), x + 2.6, y + 6.8);
+      doc.setFillColor(c[0], c[1], c[2]); doc.rect(x, y, keyW - 2, 8.2, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(INK[0], INK[1], INK[2]);
+      doc.text(L.C[k].colour.toUpperCase(), x + 2.4, y + 3.6);
+      doc.setFontSize(5.2);
+      doc.text(L.C[k].name.toUpperCase(), x + 2.4, y + 6.6);
     });
-    y += 12.4;
+    y += 11.6;
 
     p.week.forEach(function (d) {
-      var rowH = 7.9;
-      var isM = d.kind === "match", isS = d.kind === "session";
-      var label = d.dayName.toUpperCase();
-      if (isM) {
-        doc.setFillColor(240, 246, 252); doc.rect(M, y, CW, rowH, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(INK[0], INK[1], INK[2]);
-        doc.text(label, M + 3.4, y + 5.6);
-        doc.setFontSize(8.4);
-        doc.text("MATCH DAY" + (p.kickOff ? "  \u00b7  " + p.kickOff : ""), M + 30, y + 5.6);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor([60,72,90][0], [60,72,90][1], [60,72,90][2]);
-        doc.text("No training. Eat, hydrate, play.", W - M - 3.4, y + 5.6, { align: "right" });
-      } else if (isS) {
+      var rowH = 7.4;
+      if (d.kind === "match") {
+        doc.setFillColor(238, 245, 252); doc.rect(M, y, CW, rowH, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(INK[0], INK[1], INK[2]);
+        doc.text(d.dayName.toUpperCase(), M + 3.2, y + 5.2);
+        doc.setFontSize(7.8);
+        doc.text("MATCH DAY" + (p.kickOff ? "  \u00b7  " + p.kickOff : ""), M + 28, y + 5.2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(6.6); doc.setTextColor(60, 72, 90);
+        doc.text("No training. Eat, hydrate, play.", W - M - 3.2, y + 5.2, { align: "right" });
+      } else if (d.kind === "session") {
         var c = d.s.hex;
         doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]); doc.rect(M, y, CW, rowH, "F");
-        doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y, 2.6, rowH, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-        doc.text(label, M + 5, y + 5.6);
+        doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y, 2.4, rowH, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text(d.dayName.toUpperCase(), M + 4.6, y + 5.2);
         doc.setTextColor(c[0], c[1], c[2]);
-        doc.text(d.s.colour.toUpperCase() + " \u00b7 " + L.C[d.s.marker].name.toUpperCase(), M + 30, y + 5.6);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-        doc.text(d.s.time + "  \u00b7  " + d.s.dose, W - M - 3.4, y + 5.6, { align: "right" });
+        doc.text(d.s.colour.toUpperCase() + " \u00b7 " + L.C[d.s.marker].name.toUpperCase(), M + 28, y + 5.2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+        doc.text(d.s.time + "  \u00b7  " + d.s.dose, W - M - 3.2, y + 5.2, { align: "right" });
       } else if (d.kind === "club") {
-        doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.22);
+        doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.16);
         doc.rect(M, y, CW, rowH);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-        doc.text(label, M + 5, y + 5.6);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(7.4);
-        doc.text("Club training \u2014 no extra work", M + 30, y + 5.6);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text(d.dayName.toUpperCase(), M + 4.6, y + 5.2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(6.8);
+        doc.text("Club training \u2014 it counts as load, we don't add on top", M + 28, y + 5.2);
       } else {
-        doc.setFillColor([12,14,20][0], [12,14,20][1], [12,14,20][2]); doc.rect(M, y, CW, rowH, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-        doc.text(label, M + 5, y + 5.6);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(7.4);
-        doc.text("Rest \u2014 or light movement", M + 30, y + 5.6);
+        doc.setFillColor(12, 14, 20); doc.rect(M, y, CW, rowH, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(HAIR[0] + 40, HAIR[1] + 46, HAIR[2] + 56);
+        doc.text(d.dayName.toUpperCase(), M + 4.6, y + 5.2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(6.8);
+        doc.text("Rest \u2014 or light movement", M + 28, y + 5.2);
       }
-      y += rowH + 1.3;
+      y += rowH + 1.1;
     });
 
     y += 3.4;
-    if (p.dropped && p.dropped.length && y < LIMIT - 22) {
+    if (p.dropped && p.dropped.length && y < LIMIT - 20) {
       lbl("What didn't fit \u2014 and that's fine");
-      wrap("There wasn't room in your week for: " + p.dropped.map(function (k) { return L.C[k].name; }).join(", ") + ". That's a scheduling answer, not a training one. Two honest sessions beat four crammed ones \u2014 and once your numbers are measured, we know exactly which two to keep.", CW, 8, 3.5, MIST);
-      y += 3;
-    }
-
-    if (y < LIMIT - 20) {
-      lbl("Your sessions in full");
-      p.plan.forEach(function (s) {
-        if (y > LIMIT - 6) return;
-        var c = s.hex;
-        doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y - 1.4, 2, 5.2, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-        doc.text(s.dayName.toUpperCase() + "  \u00b7  " + s.title, M + 6, y + 2.4);
-        y += 6.4;
-        doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(c[0], c[1], c[2]);
-        doc.text((L.C[s.marker].name + "  \u00b7  " + s.dose + "  \u00b7  " + s.time + "  \u00b7  " + s.kit).toUpperCase(), M + 6, y);
-        y += 4.2;
-        wrap(s.steps, CW - 7, 7.4, 3.25, BODY, "normal", 6);
-        if (s.bandNote) {
-          y += 0.8;
-          doc.setFont("helvetica", "italic"); doc.setFontSize(6.6); doc.setTextColor([255,196,107][0], [255,196,107][1], [255,196,107][2]);
-          var bl = doc.splitTextToSize(s.bandNote, CW - 7);
-          bl.forEach(function (l) { if (y < H - 24) { doc.text(l, M + 6, y); y += 3.1; } });
-        }
-        y += 1;
-        doc.setFont("helvetica", "italic"); doc.setFontSize(6.7); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-        doc.text(s.role, M + 6, y); y += 6.2;
-      });
-    }
-    if (y < H - 74) {
-      lbl("Rules that hold whatever your week looks like");
-      [["No hard sprint the day before a match.", "Sprint and engine work sit at least two days out. The day before is sharp and short, or nothing."],
-       ["Club training counts.", "It is real load. We schedule around it, we don't add on top of it."],
-       ["Two sessions done beats four planned.", "Miss one? Do the next one in order. The order is the programme."],
-       ["Pain is not a training variable.", "Anything sharp, tell us and the session changes. A niggle ignored in December is a March."]]
-      .forEach(function (r) {
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-        doc.text("—  " + r[0], M, y); y += 4.4;
-        wrap(r[1], CW - 6, 7.2, 3.2, MIST, "normal", 6);
-        y += 1.6;
-      });
+      wrap("There wasn't room in your week for: " + p.dropped.map(function (k) { return L.C[k].name; }).join(", ") + ". That's a scheduling answer, not a training one. Two honest sessions beat four crammed ones \u2014 and once your numbers are measured, we know exactly which two to keep.", CW, 7.4, 3.35, MIST);
     }
     anchor("Freshest legs to the weakest marker. Everything else waits its turn.", [255,143,208]);
-    foot(4);
+    foot();
 
-    /* ══ PAGE 4 — BOOKING ══ */
+    /* ══ PAGE 6 — SESSIONS + NEXT ══ */
     newPage();
-    kick("What happens next");
-    h1("A quiz can tell you where to look.", 17);
-    h1("A test tells you where you are.", 17);
-    y += 3.4;
-    doc.setDrawColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.setLineWidth(1.2);
-    doc.line(M, y, M + 40, y); y += 8;
-    wrap("The week on page three is a starting plan, built from your answers. It is not your programme \u2014 a programme needs your numbers.", CW, 8.9, 3.8, MIST);
-    y += 5;
+    kick("The sessions themselves");
+    h1("Exactly what you do.", 17);
+    y += 1.2; rule(ACCENT, 30);
+    y += 1;
 
-    var STEPS = [
-      ["THE SESSION", "You come in and test on the day. Roughly an hour, on grass, at our Surrey base or at your club. The full battery for " + p.band + ", run the same way every time."],
-      ["THE REPORT", "Within two to three days, the full written report. Every number benchmarked against players your own age group and position, with strengths and gaps in plain English."],
-      ["THE PLAN", "Then your six-week programme is rebuilt off those numbers \u2014 the colours stay, but the sessions change to target the marker the test actually finds."],
-      ["THE RETEST", "Same session, same markers, same timing. The difference shows up in numbers \u2014 not in a mirror, and not in how you feel."]
-    ];
-    STEPS.forEach(function (s, i) {
-      doc.setFont("helvetica", "bold"); doc.setFontSize(8.6); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
-      doc.text("0" + (i + 1), M, y);
-      doc.setFontSize(10.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-      doc.text(s[0], M + 9, y); y += 6.4;
-      wrap(s[1], CW - 9, 8.2, 3.6, BODY, "normal", 9);
-      y += 4; hr();
+    p.plan.forEach(function (s) {
+      if (y > LIMIT - 30) return;
+      var c = s.hex;
+      doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]);
+      var stepsN = doc.splitTextToSize(s.steps, CW - 12).length;
+      var noteN = s.bandNote ? doc.splitTextToSize(s.bandNote, CW - 12).length : 0;
+      var boxH = 21 + stepsN * 3.15 + noteN * 2.9;
+      doc.rect(M, y, CW, boxH, "F");
+      doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y, 2, boxH, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(c[0], c[1], c[2]);
+      doc.text(s.dayName.toUpperCase() + "  \u00b7  " + L.C[s.marker].name.toUpperCase(), M + 5.4, y + 5.6);
+      doc.setFontSize(9); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text(doc.splitTextToSize(s.title, CW - 12)[0], M + 5.4, y + 10.6);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text((s.dose + "  \u00b7  " + s.time + "  \u00b7  " + s.kit).toUpperCase(), M + 5.4, y + 14.6);
+      doc.setFontSize(7.1); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+      var sl = doc.splitTextToSize(s.steps, CW - 12);
+      sl.forEach(function (l, i) { doc.text(l, M + 5.4, y + 19.4 + i * 3.15); });
+      var yy = y + 19.4 + sl.length * 3.15;
+      if (s.bandNote) {
+        doc.setFont("helvetica", "italic"); doc.setFontSize(6.4); doc.setTextColor([255,196,107][0], [255,196,107][1], [255,196,107][2]);
+        doc.splitTextToSize(s.bandNote, CW - 12).forEach(function (l, i) { doc.text(l, M + 5.4, yy + i * 2.9); });
+      }
+      y += boxH + 3;
     });
 
-    y += 3;
-    var import_ = "What to bring: boots for grass, trainers for the gym work, water, and anything a physio has told you. If you've been injured in the last six months, tell us before the day and the battery gets adjusted.";
-    if (y < LIMIT - 46) {
-      var ib = doc.splitTextToSize(import_, CW - 16);
-      card(M, CW, 10.5 + ib.length * 3.6, [255,196,107]);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-      ib.forEach(function (l, i2) { doc.text(l, M + 7, y + 5 + i2 * 3.6); });
-      y += 14 + ib.length * 3.6;
-    }
-
-    if (y < LIMIT - 54) {
-      var half = (CW - 6) / 2;
-      [["AT OUR BASE — EPSOM", "Individual and small-group testing at our Surrey base. One hour, the full battery, numbers the same day."],
-       ["AT YOUR CLUB — 10+", "We bring the kit and run the whole squad in one visit. Every player benchmarked by age band and position."]]
-      .forEach(function (b, i) {
-        var x = M + i * (half + 6);
-        doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]); doc.rect(x, y, half, 26, "F");
-        doc.setFillColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.rect(x, y, 1.8, 26, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
-        doc.text(b[0], x + 5, y + 6);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-        doc.splitTextToSize(b[1], half - 10).forEach(function (l, j) { doc.text(l, x + 5, y + 11.4 + j * 3.3); });
+    if (y < LIMIT - 26) {
+      lbl("Rules that hold whatever your week looks like");
+      [["No hard sprint the day before a match.", "Sprint and engine work sit at least two days out."],
+       ["Club training counts.", "It is real load. We schedule around it."],
+       ["Two sessions done beats four planned.", "Miss one? Do the next in order. The order is the programme."],
+       ["Pain is not a training variable.", "Anything sharp, tell us and the session changes."]]
+      .forEach(function (r) {
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text("\u2014  " + r[0], M, y); y += 4;
+        wrap(r[1], CW - 6, 6.9, 3.1, MIST, "normal", 6);
+        y += 1;
       });
-      y += 31;
     }
-
-    if (y < LIMIT - 24) {
-      card(M, CW, 30, ACCENT);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(11.4); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
-      doc.text("Book a testing day", M + 7, y + 8.4);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-      doc.text("WhatsApp or call +44 7852 710207", M + 7, y + 15.4);
-      doc.setFontSize(7.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text("marco@officialm2ft.com   \u00b7   Epsom, Surrey   \u00b7   team days at your club", M + 7, y + 21.6);
-      doc.text("Enhanced DBS checked   \u00b7   public liability insured", M + 7, y + 26.4);
-      y += 34;
-    }
-    wrap("Team days are the cheaper route: a squad of ten or more, tested in one visit, every player benchmarked by age band and position.", CW, 7.6, 3.4, MIST);
     anchor("Two to three days after the test you'll have numbers. Six weeks later, a different player.", ACCENT);
-    foot(5);
+    foot();
 
     return doc;
   }

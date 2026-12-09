@@ -34,6 +34,6 @@ for(const band of BANDS) for(const pos of POS) for(const weak of WEAK){
 }
 console.log('built',results.length,'| failures',fails.length);
 fails.slice(0,10).forEach(f=>console.log(' !',f));
-const badPages=results.filter(r=>r.pages!==5);
+const badPages=results.filter(r=>r.pages!==6);
 console.log('wrong page count:',badPages.length, badPages.slice(0,6).map(r=>`${r.band}/${r.pos}/${r.weak}=${r.pages}`).join(' '));
 fs.writeFileSync('/tmp/pdfaudit/index.json',JSON.stringify(results));

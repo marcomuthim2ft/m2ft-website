@@ -666,23 +666,47 @@
     function renderNumStep() {
         var n = window.M2FTNORMS, band = window.__m2ftBand || '12–14';
         var F = n && n.FIELDS[band]; if (!F) return;
-        var h = '<h3>You said you have been timed — add the numbers (optional)</h3>'
-            + '<p><b>' + band + '</b> testing day. Fill in what you have \u2014 blank is fine, you\'ll still see the band averages.</p>'
-            + '<p style="font-size:.74rem;opacity:.8;line-height:1.45"><b>Benchmarked:</b> sprint (published academy bands) and engine from 15 up. The jumps and the turn have no youth standard we\'d stand behind \u2014 your test day sets yours.</p><div class="numgrid">';
+        var h = '<h3>Your numbers \u2014 fill in what you have</h3>'
+            + '<p><b>' + band + '</b> battery. Every field is optional \u2014 leave blank and you still see the band averages. Type what you know.</p>'
+            + '<p style="font-size:.74rem;opacity:.8;line-height:1.45"><b>Benchmarked:</b> sprint + 10m split, jump, handgrip and engine (15 up). <b>Guide only:</b> deceleration. <b>Your baseline:</b> the turn.</p><div class="numgrid">';
         h += '<div><label for="qsex">Boy or girl</label><select id="qsex"><option value="M">Boy</option><option value="F">Girl</option></select></div>';
-        ['sprint','cmj','slj','cod','eng','rsa'].forEach(function (k) {
+        ['sprint','acc','cmj','slj','grip','cod','decel','eng','rsa'].forEach(function (k) {
             var f = F[k]; if (!f) return;
             var lab = f.l + (f.u ? ' (' + f.u + ')' : '');
             h += '<div><label for="q_' + k + '">' + lab + '</label><input id="q_' + k + '" data-k="' + k + '" type="text" inputmode="decimal" placeholder="e.g. ' + f.ph + '"></div>';
         });
-        h += '</div>'
-            + '<p style="font-size:.74rem;opacity:.8;margin:1.1rem 0 .5rem"><b>Any other tests?</b> Got a standing long jump, a sprint time on a different distance, a gym number? Add it here \u2014 we\'ll put it in your profile as extra information, clearly separate from the tests we standardise.</p>'
+        h += '</div>';
+
+        /* landing screen — no numbers needed, a score or a tick is enough */
+        h += '<div style="margin-top:1.3rem;padding:1rem;border:1px solid var(--line);border-radius:14px">'
+            + '<p style="font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);margin-bottom:.8rem">Landing screen <span style="text-transform:none;letter-spacing:0;opacity:.7">\u2014 optional</span></p>'
+            + '<div class="numgrid">'
+            + '<div><label for="q_less">LESS score, if you have one</label><input id="q_less" type="text" inputmode="numeric" placeholder="0\u201319, blank if not done"></div>'
+            + '<div><label for="q_less_who">Filmed or looked at by</label><select id="q_less_who"><option value="">Not done</option><option value="coach">A coach</option><option value="physio">A physio</option><option value="parent">A parent</option><option value="self">Filmed it myself</option></select></div>'
+            + '</div>'
+            + '<p style="font-size:.82rem;margin:.9rem 0 .45rem">Anything you already know about how you land?</p>'
+            + '<div style="display:flex;flex-wrap:wrap;gap:.5rem">'
+            + ['Knees drop inward','Heels lift / stiff ankles','Trunk folds forward','One side weaker','Land heavy / noisy']
+                .map(function (t,i){ return '<button type="button" class="lf" data-f="'+t+'" style="background:transparent;border:1px solid var(--line);color:var(--mist);border-radius:999px;padding:.45rem .8rem;font-family:var(--fb);font-size:.78rem;cursor:pointer">'+t+'</button>'; })
+                .join('')
+            + '</div></div>';
+
+        h += '<p style="font-size:.74rem;opacity:.8;margin:1.2rem 0 .5rem"><b>Any other tests?</b> Standing long jump, a sprint over another distance, a gym number \u2014 add it here. It goes in your profile as extra information, clearly separate from the standardised battery.</p>'
             + '<div id="xRows"></div>'
             + '<button type="button" id="xAdd" style="background:transparent;border:1px dashed var(--line);color:var(--mist);border-radius:10px;padding:.7rem;width:100%;font-family:var(--fb);font-size:.84rem;cursor:pointer;margin-bottom:.4rem">+ Add another test</button>'
             + '<button type="button" id="numNext" style="margin-top:1.1rem;width:100%;background:var(--text);color:var(--ink);border:0;border-radius:12px;padding:1rem;font-family:var(--fd);font-weight:700;font-size:.98rem;cursor:pointer">Continue &rarr;</button>';
         document.getElementById('numStep').innerHTML = h;
         document.getElementById('numNext').addEventListener('click', function () { show(6); });
         window.__m2ftCustom = [];
+        document.querySelectorAll('#numStep .lf').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var on = b.getAttribute('data-on') === '1';
+                b.setAttribute('data-on', on ? '0' : '1');
+                b.style.background = on ? 'transparent' : 'rgba(255,143,208,.16)';
+                b.style.borderColor = on ? 'var(--line)' : 'rgb(255,143,208)';
+                b.style.color = on ? 'var(--mist)' : 'var(--text)';
+            });
+        });
         function addXRow() {
             var row = document.createElement('div');
             row.className = 'xrow';
@@ -694,25 +718,23 @@
         document.getElementById('xAdd').addEventListener('click', addXRow);
     }
 
+    /* the number step is always offered — never hidden behind "have you been timed" */
+    function startNumStep() {
+        var wrap = document.getElementById('numStep');
+        if (!wrap) return;
+        if (!wrap.innerHTML.trim()) renderNumStep();
+        wrap.hidden = false;
+        setTimeout(function () {
+            var fld = document.getElementById('q_sprint') || wrap;
+            fld.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 60);
+    }
+
     document.querySelectorAll('.opt[data-k="timed"]').forEach(function (b) {
         b.addEventListener('click', function () {
-            var v = b.dataset.v, wrap = document.getElementById('numStep');
-            var has = (v === 'yes' || v === 'roughly');
-            wrap.hidden = !has;
-            if (has) {
-                if (!wrap.innerHTML.trim()) renderNumStep();
-                else if (!document.getElementById('numNext')) {
-                    var nb = document.createElement('button');
-                    nb.type = 'button'; nb.id = 'numNext'; nb.innerHTML = 'Continue &rarr;';
-                    nb.setAttribute('style', 'margin-top:1.1rem;width:100%;background:var(--text);color:var(--ink);border:0;border-radius:12px;padding:1rem;font-family:var(--fd);font-weight:700;font-size:.98rem;cursor:pointer');
-                    nb.addEventListener('click', function () { show(6); });
-                    wrap.appendChild(nb);
-                }
-                setTimeout(function () {
-                    var fld = document.getElementById('q_sprint') || wrap;
-                    fld.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }, 60);
-            } else { wrap.innerHTML = ''; }
+            var v = b.dataset.v;
+            if (v === 'no') { window.__m2ftSkipped = true; show(6); return; }
+            startNumStep();
         });
     });
 
@@ -725,10 +747,18 @@
         return out;
     }
 
+    function collectScreen() {
+        var s = { less: '', faults: [], who: '' };
+        var le = document.getElementById('q_less'); if (le) s.less = le.value.trim();
+        var wh = document.getElementById('q_less_who'); if (wh) s.who = wh.value;
+        document.querySelectorAll('#numStep .lf[data-on="1"]').forEach(function (b) { s.faults.push(b.dataset.f); });
+        return (s.less || s.faults.length) ? s : null;
+    }
+
     function collectNums() {
         var out = [], F = window.M2FTNORMS && window.M2FTNORMS.FIELDS[window.__m2ftBand || '12–14'];
         if (!F) return out;
-        ['sprint','cmj','slj','cod','eng','rsa'].forEach(function (k) {
+        ['sprint','acc','cmj','slj','grip','cod','decel','eng','rsa'].forEach(function (k) {
             var el = document.getElementById('q_' + k);
             if (!el || !el.value.trim()) return;
             var f = F[k]; if (!f) return;

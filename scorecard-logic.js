@@ -88,6 +88,8 @@
         { v:"any", title:"Jump and stick", kit:"Nothing", steps:"Swing the arms and jump forward, then freeze in a squat for two seconds without wobbling. Judge how you land, not how far. Stop as soon as a landing looks messy.", dose:"4 × 3 jumps", time:"8 min", note:"No loaded jumps and no drop jumps. Landing control is the whole session." },
         { v:"any", title:"Pogo hops", kit:"Nothing", steps:"Stay tall, hands on hips, bounce off the ankles only — small, fast hops with minimal knee bend. Three sets of fifteen, full rest between.", dose:"3 × 15", time:"6 min", note:"Ankle stiffness is the foundation everything else is built on." },
         { v:"any", title:"Hopscotch and single-leg hops", kit:"Chalk, tape or cones", steps:"Hop through a simple pattern on one leg, then the other, sticking each landing. Phone propped against a bag if you want to watch it back.", dose:"3 rounds each leg", time:"8 min", note:"Single-leg control at this age is where most future asymmetry gets caught early." }
+      ,
+        { v:"any", title:"Land quiet, then quiet again", kit:"A step or a low bench", steps:"Step off a low step with both feet, land, and freeze for three seconds. Eight landings. Judge it on noise and on where the knees point, not on height. If you can hear the landing, it was heavy.", dose:"3 × 8 landings", time:"6 min", note:"At this age landing control comes before jump height. Practise it while it is still easy to change." }
       ],
       AGILITY: [
         { v:"any", title:"Box sprints, turn at every corner", kit:"4 cones", steps:"Set a 10-metre box. Sprint one side, turn sharply at the corner, sprint the next. Four laps is one round. Stay low through the turn and don't round the corner wide.", dose:"4 rounds", time:"10 min", note:"Turning is the skill; the sprint is only how you arrive at it." },
@@ -110,11 +112,15 @@
         { v:"any", title:"Countermovement jump + stick", kit:"Nothing", steps:"Hands on hips, dip and jump as high as you can, land soft and hold for two seconds. Reset fully between jumps. Judge the landing first.", dose:"4 × 3", time:"10 min" },
         { v:"any", title:"Single-leg hop and stick", kit:"Nothing, plus a phone", steps:"Hop forward on one leg, stick the landing, then repeat on the other side. Three each side. Prop your phone against a bag and film it so you can compare the two legs.", dose:"3 × 3 each leg", time:"10 min", note:"A gap of about 15 per cent between sides is a flag to look into, never a label on a child." },
         { v:"any", title:"Broad jump with a held landing", kit:"A tape measure", steps:"Jump as far as you can, land and hold. Measure it so you can compare weeks later — not so you can chase it every session.", dose:"4 × 3", time:"8 min", note:"Record it, don't chase it. During a growth spurt the number can go backwards for a while and that is normal." }
+      ,
+        { v:"any", title:"Drop, land, stick", kit:"A step or low box", steps:"Step off a low step, land on both feet, and hold the landing still for three seconds before standing up. Eight landings, judged on quietness and knee position, not on how high you jumped.", dose:"3 × 8 landings", time:"8 min", note:"If a knee drifts inward, slow the whole thing down. This is the screen, practised." }
       ],
       AGILITY: [
         { v:"any", title:"5-10-5 at 70, then 90 per cent", kit:"3 cones", steps:"Run the shuttle at about 70 per cent for three reps, then at 90 for three more. Stay low, plant the outside foot, and alternate the starting side.", dose:"3 + 3 reps", time:"10 min", note:"Technical first, then fast. The order matters more than the volume." },
         { v:"any", title:"Turn and go at the gate", kit:"2 cones", steps:"Jog towards a gate of two cones, plant and cut 90 degrees as you reach it. Alternate which way you turn each rep so you cannot settle into one side.", dose:"8 cuts", time:"10 min" },
         { v:"any", title:"Sprint and stop in three steps", kit:"Cones", steps:"Sprint 10 metres and come to a complete stop within three steps, staying balanced. Add a turn out of the stop once the plain version is clean.", dose:"8 reps", time:"8 min", note:"This is the deceleration base that keeps knees and ankles intact through the growth spurt." }
+      ,
+        { v:"any", title:"Brake in three steps", kit:"2 cones, a tape measure", steps:"Sprint 15 metres through the second cone, then stop dead in three steps. Mark where your heel lands and measure it back to the cone. Walk back, reset, go again. Six reps, and stop when the distance starts growing.", dose:"6 × 15m to stop", time:"10 min", note:"Braking is its own skill. Children who never practise it brake late and long — the exact pattern that loads knees." }
       ],
       ENGINE: [
         { v:"any", title:"15-15 repeat runs, capped at six", kit:"A phone timer", steps:"Run hard for 15 seconds, walk 15. Six reps is the whole set — we do not chase a seventh at this age. Aim for rep six to look like rep one.", dose:"2 × 6", time:"15 min", note:"Cap the sets at six. We build the base, we don't chase personal bests." },
@@ -132,11 +138,15 @@
         { v:"any", title:"Drop jump from a low box", kit:"A 30cm box", steps:"Step off, land on both feet, and rebound straight up as fast as you can. Keep the contact short. Quality falls away quickly, so six is plenty.", dose:"4 × 4", time:"12 min", note:"First proper plyometrics. Box low, contacts few, every landing watched." },
         { v:"gym", title:"Loaded jump, light", kit:"Gym, trap bar or dumbbells", steps:"With about 20 to 30 per cent of bodyweight, squat and jump for height, land soft, reset fully. If jump height drops, the set is finished.", dose:"4 × 4", time:"12 min" },
         { v:"any", title:"Lateral bounds for distance", kit:"Nothing", steps:"Bound sideways from one leg to the other, covering as much ground as you can, and stick each landing for a second. This trains the braking half of every turn.", dose:"4 × 5 each side", time:"10 min" }
+      ,
+        { v:"any", title:"Landing mechanics circuit", kit:"A 30cm box, phone", steps:"Three stations: drop and stick, single-leg hop and stick each side, lateral bound with a held landing. Six reps each. Film one set from the front — knees track over toes or they do not.", dose:"3 × 6 each", time:"12 min", note:"This is the session that changes a landing screen score. Once a week, not once a block." }
       ],
       AGILITY: [
         { v:"any", title:"Ball-roll reaction cut", kit:"A ball, 3 cones", steps:"Roll or throw the ball away at an angle so it runs across you. Sprint and cut to reach it before it stops. Alternate the side you release it. Six reps each way, full recovery.", dose:"12 reps", time:"12 min", note:"The reaction is real because the ball never quite goes where you planned." },
         { v:"any", title:"T-drill with hard turns", kit:"4 cones", steps:"Sprint forward to the middle cone, shuffle right, shuffle left, then backpedal to the start. Stay low, keep the turns sharp, three rounds with a minute's rest.", dose:"3 rounds", time:"12 min" },
         { v:"any", title:"Push, cut and accelerate", kit:"A ball, 2 cones", steps:"Push the ball past a cone, cut 90 degrees after it and accelerate five metres onto it. Alternate sides every rep so both feet get the work.", dose:"8 each side", time:"12 min" }
+      ,
+        { v:"any", title:"Sprint and stop, measured", kit:"Cones, tape measure, phone", steps:"Sprint 20 metres flat out, then brake to a complete standstill. Measure the stop distance and write it down. Three efforts with two minutes between. Film one side-on to see whether you brake on the step before the last.", dose:"3 × 20m to stop", time:"12 min", note:"Track the distance, not how it felt. A shorter stop from the same approach is the only progress that counts." }
       ],
       ENGINE: [
         { v:"any", title:"15-15 repeat sprints", kit:"A phone timer", steps:"Sprint 15 seconds, walk 15. Two sets of six, four minutes between sets. Rep six should still look like rep one — if it does not, stop the set.", dose:"2 × 6", time:"15 min" },
@@ -154,11 +164,15 @@
         { v:"any", title:"Depth jump to broad jump", kit:"A 40cm box", steps:"Step off the box, land, and immediately bound forward as far as possible. Stick the landing. Five reps is a full set — depth jumps are potent, not frequent.", dose:"4 × 5", time:"15 min" },
         { v:"gym", title:"Loaded jump, moderate", kit:"Gym, trap bar", steps:"Thirty to forty per cent of bodyweight, five jumps, land soft, full reset. Stop the moment height drops or the landing gets noisy.", dose:"4 × 5", time:"15 min" },
         { v:"any", title:"Single-leg hop for distance + stick", kit:"A tape measure", steps:"Three hops on one leg for maximum total distance, then the other. Measure both. More than a ten per cent gap is worth fixing before it becomes an injury.", dose:"3 × 3 each leg", time:"12 min", note:"Compare the two legs, not just the distance. The size of the gap is the finding." }
+      ,
+        { v:"any", title:"Rebound and reset", kit:"A 40cm box", steps:"Step off, land, rebound straight up as fast as you can, then reset fully between reps. Five reps is a set, four sets. Stop the moment the landing gets loud.", dose:"4 × 5", time:"12 min", note:"Reactive strength without a screen result is guesswork. Pair it with a filmed landing so both improve together." }
       ],
       AGILITY: [
         { v:"any", title:"Ball-roll cut at pace", kit:"A ball, 4 cones", steps:"Roll the ball hard at an angle and sprint to cut it off before it slows. Twelve reps, alternating sides. The harder you roll it, the harder the cut has to be.", dose:"12 reps", time:"14 min" },
         { v:"any", title:"Slalom gate cuts", kit:"6 cones, a ball", steps:"Dribble at pace through six cones, then cut hard out of the last one and accelerate ten metres. Four rounds each direction.", dose:"8 rounds", time:"14 min" },
         { v:"any", title:"Wall return, turn and go", kit:"A ball, a wall, 3 cones", steps:"Pass the ball into a wall, take the rebound with your back to a cone, turn past it in one movement and accelerate five metres. Both directions, both feet.", dose:"8 each side", time:"12 min", note:"The wall is the passer — set your own timing." }
+      ,
+        { v:"any", title:"Flying 20 into a stop", kit:"Cones, tape measure", steps:"Build 20 metres to near top speed, then brake to a stop inside the marked zone. Full recovery between efforts — this is a quality session, not conditioning. Four efforts, side-on film on the first.", dose:"4 × flying 20 to stop", time:"14 min", note:"Top-speed braking is where the hamstring and knee work hardest. Never in the last ten minutes of a session." }
       ],
       ENGINE: [
         { v:"any", title:"6×30m repeat sprints with drop-off", kit:"Cones, phone timer", steps:"Six 30 metre sprints with twenty seconds between. Time every rep. If rep six is more than five per cent slower than your best, that is your real limit — stop there next time.", dose:"2 sets of 6", time:"18 min", note:"The drop-off percentage is the number that matters. More than five per cent means the set was too big." },
@@ -176,11 +190,15 @@
         { v:"any", title:"Depth jump, higher box", kit:"A 50–60cm box", steps:"Step off, land, rebound immediately for height. Short contacts, full recovery. Six reps maximum per set — this is the most potent thing in the programme and the easiest to overdo.", dose:"4 × 4", time:"15 min", note:"Highest-intensity plyometric in the programme. Never after conditioning, never on sore legs." },
         { v:"gym", title:"Trap-bar jump, loaded", kit:"Gym", steps:"Thirty to forty per cent of bodyweight, four jumps for height, land soft. This is a peak-power stimulus: do it fresh, never tired.", dose:"4 × 4", time:"15 min" },
         { v:"any", title:"Box jump to broad jump contrast", kit:"A box, open space", steps:"One box jump for height, then immediately one broad jump for distance. Four pairs, full recovery. The contrast is the stimulus — stop when the broad jump shortens.", dose:"4 × 2", time:"14 min", note:"A solo replacement for loaded Olympic work: same contrast effect, no coach or bar needed." }
+      ,
+        { v:"any", title:"Single-leg landing control", kit:"A low box", steps:"Hop off the box onto one leg and hold for three seconds, then repeat the other side. Three sets of five each. Compare sides — a landing that looks different left to right is the finding, not the number.", dose:"3 × 5 each leg", time:"12 min", note:"Most non-contact knee injuries happen on one leg. This is the cheapest insurance in the programme." }
       ],
       AGILITY: [
         { v:"any", title:"Random-beep cuts", kit:"A phone, 4 cones", steps:"Start the timer at m2ftperformance.com/beep and set it to random cuts. Shuffle inside a small box; on each beep, plant and sprint five metres out and back. Sixteen reps, full recovery between efforts.", dose:"16 reps", time:"15 min", note:"The beep decides when — that is the part you cannot plan for." },
         { v:"any", title:"Dribble, cut, finish", kit:"A ball, 2 cones, a goal or a wall", steps:"Dribble at pace past a cone, cut inside and shoot or strike within three touches. Ten reps, alternating the cut direction.", dose:"10 reps", time:"15 min" },
         { v:"any", title:"Cut with the ball at speed", kit:"A ball, 4 cones", steps:"Dribble at pace through a gate, cut sharply at the second cone and accelerate out. Both feet, both directions, full recovery between reps.", dose:"8 each side", time:"14 min" }
+      ,
+        { v:"any", title:"Eccentric braking ladder", kit:"Cones, tape measure", steps:"Three sets of three stops from increasing approaches — 10, 15 and 20 metres — all stopping inside the same three-metre box. Walk back between each. The short approach teaches position, the long one teaches force.", dose:"3 × 3 stops", time:"15 min", note:"If the last stop is longer than the first from the same distance, you are fatigued. End the set." }
       ],
       ENGINE: [
         { v:"any", title:"Yo-Yo style shuttle sets", kit:"Cones, phone timer", steps:"Progressive shuttle runs on a timed beep, stopping when you cannot reach the line twice. One set. This is the closest training to the test itself.", dose:"1 set to failure", time:"18 min" },
@@ -198,11 +216,15 @@
         { v:"any", title:"Countermovement jump", kit:"Nothing", steps:"Hands free, dip and jump for height, land soft and reset. Five sets of three with full rest.", dose:"5 × 3", time:"10 min" },
         { v:"any", title:"Box jump, step down", kit:"A low box", steps:"Jump onto a low box, land softly, then step down — never jump down. Eight reps. Stepping down protects the Achilles and knees while you rebuild tolerance.", dose:"3 × 8", time:"10 min", note:"Always step down. Jumping down is where returning players tear something." },
         { v:"any", title:"Broad jump + stick", kit:"Nothing", steps:"Jump forward, land, hold for two seconds. Four sets of three. It teaches the braking you need for turning, which is what most returning players lose first.", dose:"4 × 3", time:"8 min" }
+      ,
+        { v:"any", title:"Controlled landing ladder", kit:"A low step", steps:"Drop and stick, then drop and stick on one leg each side, then a small lateral hop with a held landing. Six reps each stage. Stop when the landing stops being quiet.", dose:"3 × 6 each", time:"12 min", note:"Coming back after time out? Start on the floor, no step, until every landing is silent." }
       ],
       AGILITY: [
         { v:"any", title:"5-0-5 at a controlled pace", kit:"3 cones", steps:"The shuttle, both directions, at about 80 per cent. Six reps each way. Don't chase a time in the first month — chase clean footwork.", dose:"12 reps", time:"12 min", note:"Weeks one to four are about tolerance, not performance." },
         { v:"any", title:"Turn and go at the cone", kit:"3 cones", steps:"Jog in, plant at the cone, turn 90 degrees and accelerate out. Eight reps each direction, alternating so both legs lead.", dose:"16 reps", time:"10 min" },
         { v:"any", title:"Lateral shuffle + stick", kit:"2 markers", steps:"Shuffle three metres between markers, four lengths, staying low. Then stop dead and hold. Three rounds.", dose:"3 rounds", time:"8 min" }
+      ,
+        { v:"any", title:"Descending braking sets", kit:"Cones, tape measure", steps:"Three stops each from 20, 15 and 10 metres, all inside a three-metre box. Full walk back. Stop if a knee or hamstring complains.", dose:"3 × 3 stops", time:"15 min", note:"Returning from injury? Halve the approach distances for the first month, then build back." }
       ],
       ENGINE: [
         { v:"any", title:"4×4 minute tempo", kit:"A watch", steps:"Four minutes at a pace you could just about hold, three minutes easy, four rounds. The most reliable way to rebuild aerobic fitness without wrecking your legs.", dose:"4 × 4 min", time:"28 min", note:"Tempo, not intervals. Fast enough to build the engine, slow enough to survive the week." },
