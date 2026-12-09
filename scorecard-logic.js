@@ -13,17 +13,17 @@
 
   var BAND = {
     "8–11": { name: "Foundation", dontexact: "Heavy loading, max-speed chasing, long conditioning blocks.",
-      battery: "600–800m run (no maximal aerobic test), 20m sprint with a 10m split, standing long jump and countermovement jump, modified 5-0-5. Scored on technique as much as time." },
+      battery: "600–800m run (no maximal aerobic test), 20m sprint with a 10m split, standing long jump and countermovement jump, modified 5-0-5. Scored on technique as much as time. Deceleration: sprint-to-stop over 10m. Plus a filmed landing screen." },
     "12–14": { name: "Growth spurt", dontexact: "Personal bests during a growth spurt — coordination dips first, then returns.",
-      battery: "30m sprint with 5/10/20m splits, countermovement and standing long jump, 5-0-5 both directions plus single-leg jumps to screen left against right, and the Yo-Yo IR1 for the engine." },
+      battery: "30m sprint with 5/10/20m splits, countermovement and standing long jump, 5-0-5 both directions plus single-leg jumps to screen left against right, and the Yo-Yo IR1 for the engine. Deceleration: sprint-to-stop over 15m. Plus a filmed landing screen." },
     "15–16": { name: "Development", dontexact: "Specialising into one physical quality at the cost of the others.",
-      battery: "30m sprint plus a flying 20m, CMJ and squat jump, 5-0-5 both directions, the 30-15 intermittent fitness test, 6×30m repeat sprints, and five fast rebounds for reactive strength." },
+      battery: "30m sprint plus a flying 20m, CMJ and squat jump, 5-0-5 both directions, the 30-15 intermittent fitness test, 6×30m repeat sprints, and five fast rebounds for reactive strength. Deceleration: sprint-to-stop over 20m. Plus a filmed landing screen." },
     "17–18": { name: "Performance", dontexact: "Extra volume in-season. Maintenance beats accumulation once fixtures pile up.",
-      battery: "40m sprint with splits plus a flying 20m, drop jumps and reactive strength, reactive change of direction, the 30-15 IFT and 6×30m repeat sprints reported as fatigue drop-off." },
+      battery: "40m sprint with splits plus a flying 20m, drop jumps and reactive strength, reactive change of direction, the 30-15 IFT and 6×30m repeat sprints reported as fatigue drop-off. Deceleration: sprint-to-stop over 20m. Plus a filmed landing screen." },
     "19–23": { name: "Senior & semi-pro", dontexact: "Generic pre-season blocks that ignore what your numbers already show.",
-      battery: "40m sprint plus a flying 30m, a full power set including peak power and reactive strength index, reactive change of direction, the 30-15 IFT or Yo-Yo IR2, and 6×30m repeat sprints." },
+      battery: "40m sprint plus a flying 30m, a full power set including peak power and reactive strength index, reactive change of direction, the 30-15 IFT or Yo-Yo IR2, and 6×30m repeat sprints. Deceleration: sprint-to-stop over 20m. Plus a filmed landing screen." },
     "Adult": { name: "Amateur & returning", dontexact: "Testing day heroics off no training base — the number isn't worth the hamstring.",
-      battery: "30m sprint with a flying 20m load-managed around injury history, CMJ and standing long jump, 5-0-5, and the 30-15 IFT — repeat sprints once a base is established." }
+      battery: "30m sprint with a flying 20m load-managed around injury history, CMJ and standing long jump, 5-0-5, and the 30-15 IFT — repeat sprints once a base is established. Deceleration: sprint-to-stop over 20m. Plus a filmed landing screen." }
   };
 
   var HEAD = {

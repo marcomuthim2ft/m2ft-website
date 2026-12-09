@@ -226,7 +226,7 @@ window.M2FTPDF = (function () {
 
     if (y < LIMIT - 6) {
       y += 1;
-      wrap("How the score works: sprint, jump, acceleration and grip are scored against published band means; conditioning against published means from 15 up. Acceleration and handgrip use academy means from the same cohort; below U12 they stay modelled or baseline. Agility has no youth standard we would stand behind, so it stays your baseline. Spreads are modelled at 15 per cent of the mean \u2014 the range these cohorts actually report.", CW, 6.4, 2.9, MIST);
+      wrap("How the score works: sprint, jump, acceleration and grip are scored against published band means; conditioning against published means from 15 up. Speed folds your 30m time and 10m split; handgrip uses academy means from the same cohort. Deceleration is scored against an adult reference as a guide, not a youth norm, so it shapes the picture without moving the INDEX. Agility has no youth standard we would stand behind, so it stays your baseline. The landing screen is measured on the testing day. Spreads are modelled at 15 per cent of the mean \u2014 the range these cohorts actually report.", CW, 6.4, 2.9, MIST);
     }
     anchor("Six axes. Two you can already compare. The rest is what a testing day builds.", [255,196,107]);
     foot(2);
