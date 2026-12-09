@@ -115,9 +115,7 @@ window.M2FTNORMS = (function () {
     });
     svg += '<rect x="0" y="' + y + '" width="' + w + '" height="' + bh + '" fill="none" stroke="#2A3140" stroke-width="0.3"/>';
     /* labels */
-    var topLbl = (band === "8\u201311") ? "fast for age" : "academy pace";
     svg += '<text x="0" y="' + (y + bh + 5) + '" class="nm-lbl">slower</text>';
-    svg += '<text x="' + w + '" y="' + (y - 6.5) + '" text-anchor="end" class="nm-lbl">' + topLbl + '</text>';
     svg += '<text x="' + w + '" y="' + (y + bh + 5) + '" text-anchor="end" class="nm-lbl">faster</text>';
     /* average markers */
     var am = averagePos(test, "M", band), af = averagePos(test, "F", band);
