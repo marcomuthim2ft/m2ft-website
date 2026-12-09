@@ -112,7 +112,12 @@
     .foot{color:var(--mist);font-size:.78rem;line-height:1.6;margin-top:1.6rem}
     .msg{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;font-size:.82rem;color:var(--mist);margin-top:1.4rem;line-height:1.55}
     @media(max-width:640px){.cta{width:100%;justify-content:center}.cta.ghost{margin:.7rem 0 0;width:100%}}
-    </style>
+      .pdfcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.3rem;margin:1rem 0}
+  .pdfcard-t{font-family:var(--fd);font-weight:800;font-size:1.12rem;letter-spacing:-.01em;margin-bottom:.2rem}
+  .pdfcard-s{font-size:.8rem;color:var(--mist);margin-bottom:1rem}
+  .pdfcard .cta{display:block;text-align:center;text-decoration:none;margin-bottom:.6rem;padding:1rem}
+  .ghostbtn{display:block;text-align:center;text-decoration:none;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:.95rem;font-family:var(--fb);font-size:.94rem;font-weight:500}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -551,11 +556,18 @@
                     var p = window.__m2ftProfile;
                     p.first = fn;
                     var doc = window.M2FTPDF.build(p);
-                    var safe = fn.replace(/[^a-z0-9]/gi, '');
-                    doc.save('M2FT-Profile-' + (safe || 'player') + '.pdf');
-                    form.innerHTML = '<div class="callout"><b>Your profile is downloading now.</b> Four pages \u2014 the diagnosis, the four markers in your age band, a drill for each, and what happens on a testing day. If it doesn\u2019t appear, check your downloads folder or your phone\u2019s Files app.</div>'
-                        + '<p class="foot" style="margin:.9rem 0 .2rem"><b>Last step \u2014 send me this so I know who you are.</b></p>'
-                        + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nAge band: ' + p.band + ' (' + p.bandName + ')\nPosition: ' + p.posName + '\nFlagged: ' + p.wk + '\nDiagnosis: ' + p.head + '\nSignal: ' + $('fDiag').value, 'Send it to Marco on WhatsApp')
+                    var safe = (fn || 'player').replace(/[^a-z0-9]/gi, '');
+                    var fname = 'M2FT-Profile-' + (safe || 'player') + '.pdf';
+                    var url = doc.output('bloburl');
+                    form.innerHTML = '<div class="pdfcard">'
+                        + '<div class="pdfcard-t">Your written profile</div>'
+                        + '<div class="pdfcard-s">4 pages &middot; ' + p.band + ' ' + (p.bandName || '') + '</div>'
+                        + '<a class="cta" id="pdfView" href="' + url + '" target="_blank" rel="noopener">View my profile</a>'
+                        + '<a class="ghostbtn" id="pdfDl" href="' + url + '" download="' + fname + '">Download to my phone</a>'
+                        + '<p class="foot" style="text-align:center;margin:.7rem 0 0">iPhone: opens in Files &mdash; tap Share, then Save to Files. Android: it goes to Downloads.</p>'
+                        + '</div>'
+                        + '<p class="foot" style="margin:1rem 0 .2rem"><b>Last step &mdash; send me this so I know who you are.</b></p>'
+                        + relayBtn('Hi Marco \u2014 I did the M2FT Scorecard.\n\nName: ' + $('fn').value + '\nAge band: ' + p.band + ' (' + p.bandName + ')\nPosition: ' + p.posName + '\nFlagged: ' + (p.weak || 'nothing flagged') + '\nDiagnosis: ' + p.head + '\nSignal: ' + $('fDiag').value, 'Send it to Marco on WhatsApp')
                         + numbersHTML();
                     bindNumbers();
                 } catch (err) {
@@ -684,7 +696,7 @@
         if (n) {
             head += '<p class="nm-intro" style="margin-bottom:.7rem">Where a ' + band + ' player sits on ' + dist + ' sprint, compared with boys and girls of the same age band.</p>'
                 + n.chart({ test: b.test, band: band })
-                + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span><span><i style="background:#7FE0A8"></i>Elite</span></div>';
+                + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span></div><p class="nm-note" style="margin-top:.7rem">Only three tiers are published for this band, so there is no separate &ldquo;elite&rdquo; on the scale &mdash; academy pace is the top of what the data supports.</p>';
         }
         var f = '<div><label for="nsex">Boy or girl</label><select id="nsex"><option value="M">Boy</option><option value="F">Girl</option></select></div>'
             + '<div><label for="nsp">' + b.sprint + '</label><input id="nsp" name="sprint" type="text" inputmode="decimal" placeholder="e.g. ' + b.sp + '"></div>'
@@ -699,7 +711,7 @@
             return '<div class="nm"><h3>Where you sit</h3>'
                 + '<p class="nm-intro">Your numbers against the band. Nothing to re-enter.</p>'
                 + n.chart({ test: b.test, band: band, value: (p0.nums.filter(function (x) { return x.k === 'sprint'; })[0] || {}).value, sex: p0.sex })
-                + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span><span><i style="background:#7FE0A8"></i>Elite</span></div></div>';
+                + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span></div><p class="nm-note" style="margin-top:.7rem">Only three tiers are published for this band, so there is no separate &ldquo;elite&rdquo; on the scale &mdash; academy pace is the top of what the data supports.</p></div>';
         }
         return head
             + '<p class="nm-intro">These are exactly what a ' + band + ' testing day measures, so your numbers go straight onto the same scale as ours. Only fill in what you have \u2014 a gap is more useful than a guess.</p>'
@@ -738,7 +750,7 @@
                     var dist = b2.test === 'm20' ? '20m' : '30m';
                     verdict = '<p class="nm-verdict"><b>Your ' + dist + ' time: ' + vals.sprint + 's \u2014 ' + j.band.toLowerCase() + '.</b> For a ' + band + ' ' + (sex === 'F' ? 'girl' : 'boy') + ', that is ' + j.blurb + '</p>'
                         + n2.chart({ test: b2.test, band: band })
-                        + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span><span><i style="background:#7FE0A8"></i>Elite</span></div>';
+                        + '<div class="nm-legend"><span><i style="background:#5A6476"></i>Developing</span><span><i style="background:#7FD4FF"></i>Good club</span><span><i style="background:#FFC46B"></i>Academy</span></div><p class="nm-note" style="margin-top:.7rem">Only three tiers are published for this band, so there is no separate &ldquo;elite&rdquo; on the scale &mdash; academy pace is the top of what the data supports.</p>';
                 }
                 var lines = [];
                     Object.keys(vals).forEach(function (k) { if (vals[k]) lines.push(k + ': ' + vals[k]); });
