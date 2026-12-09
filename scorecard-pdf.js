@@ -143,7 +143,7 @@ window.M2FTPDF = (function () {
     var PR = N ? N.profile(p.sex, p.band, NUMS) : null;
 
     if (PR) {
-      var nAx = PR.axes.length, R = 27.5, cx = W / 2, cy = y + 41;
+      var nAx = PR.axes.length, R = 24.5, cx = W / 2, cy = y + 38;
       var pxy = function (i, f) { var ang = -Math.PI / 2 + i * 2 * Math.PI / nAx; return [cx + Math.cos(ang) * R * f, cy + Math.sin(ang) * R * f]; };
 
       doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.18);
@@ -173,11 +173,29 @@ window.M2FTPDF = (function () {
       });
       y = cy + R * 1.34 + 6;
 
+      /* marker key — the four colours the radar dots use, one line */
+      var KEY = [["SPEED","cyan","10m + 30m"],["POWER","amber","jump + grip"],["AGILITY","magenta","turn + braking"],["ENGINE","green","repeat sprint"]];
+      doc.setFont("helvetica", "bold"); doc.setFontSize(5.1); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text("THE FOUR MARKERS", M, y + 1.4);
+      var kx0 = M + 30;
+      KEY.forEach(function (k) {
+        var ck = L.C[k[0]].hex;
+        doc.setFillColor(ck[0], ck[1], ck[2]); doc.rect(kx0, y - 0.2, 1.3, 3.0, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(5.6); doc.setTextColor(ck[0], ck[1], ck[2]);
+        doc.text(k[0], kx0 + 3.2, y + 1.9);
+        var w1 = doc.getTextWidth(k[0]);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(4.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text(k[2], kx0 + 3.2 + w1 + 2.0, y + 1.9);
+        kx0 += 3.2 + w1 + 2.0 + doc.getTextWidth(k[2]) + 6.5;
+      });
+      y += 6.4;
+
+
       /* limiter readout replaces the averaged index */
       var scoredA = PR.axes.filter(function (a) { return a.score != null; });
       var rank = scoredA.slice().sort(function (a, b) { return a.score - b.score; }).slice(0, 2);
       if (rank.length) {
-        var chipW = (CW - 5) / Math.max(2, rank.length), ch = 19;
+        var chipW = (CW - 5) / Math.max(2, rank.length), ch = 16.4;
         doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text("YOUR TWO LIMITERS", M, y); y += 4.2;
         rank.forEach(function (ax, i) {
@@ -185,12 +203,12 @@ window.M2FTPDF = (function () {
           doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]); doc.rect(x0, y, chipW, ch, "F");
           doc.setFillColor(c[0], c[1], c[2]); doc.rect(x0, y, 1.6, ch, "F");
           doc.setFont("helvetica", "bold"); doc.setFontSize(10.2); doc.setTextColor(c[0], c[1], c[2]);
-          doc.text(ax.name.toUpperCase(), x0 + 5, y + 7.4);
+          doc.text(ax.name.toUpperCase(), x0 + 5, y + 6.6);
           doc.setFont("helvetica", "normal"); doc.setFontSize(6.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-          doc.text(ord(Math.round(ax.score)) + " for age \u00b7 " + (ax.prov === "guide" ? "guide reference" : "published band"), x0 + 5, y + 12.6);
-          doc.text("Priority for the next block.", x0 + 5, y + 16.4);
+          doc.text(ord(Math.round(ax.score)) + " for age \u00b7 " + (ax.prov === "guide" ? "guide reference" : "published band"), x0 + 5, y + 11.2);
+          doc.text("Priority for the next block.", x0 + 5, y + 14.6);
         });
-        y += ch + 6;
+        y += ch + 4.6;
       }
 
       lbl("Axis by axis");
