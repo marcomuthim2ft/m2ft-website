@@ -342,6 +342,25 @@ window.M2FTPDF = (function () {
       lbl("Why these two, and not just more sprinting");
       wrap("Braking generates the highest forces of the day \u2014 up to six times body weight in under fifty milliseconds \u2014 and it happens more often than hard acceleration in a match. A player can post a quick 5-0-5 and still brake badly, because the turn only shows the outcome. The landing screen catches the other half: knees collapsing inward, stiff ankles, a trunk that folds. Both are patterns, both are coachable, and neither is a label on a child.", CW, 7.4, 3.35, BODY);
     }
+    /* fill the lower half with the fault reference \u2014 the page was half empty */
+    if (y < LIMIT - 52) {
+      y += 5;
+      lbl("The three faults that cost the most");
+      [["Knees drop inward", "The knee absorbs the landing instead of the hip. It is the pattern most linked to ACL risk \u2014 and the most coachable.", "Lateral bound, stick and hold."],
+       ["Heels lift, stiff ankles", "Force travels through tendon instead of muscle. Shows up as shin pain, heavy landings and a slower first step after it.", "Pogo hops, tall and quiet."],
+       ["Trunk folds forward", "The stop becomes a collapse. Braking distance grows and the turn gets slower the harder you arrive.", "Sprint to stop, chest up for two counts."]
+      ].forEach(function (f) {
+        if (y > LIMIT - 30) return;
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.2); doc.setTextColor(255, 143, 208);
+        doc.text(f[0], M, y + 2.6);
+        y += 6.2;
+        wrap(f[1], CW - 4, 7.2, 3.15, BODY);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(127, 224, 168);
+        doc.text("FIRST FIX  " + f[2].toUpperCase(), M, y + 1.4);
+        y += 6.4;
+        hr(true);
+      });
+    }
     anchor("Train the stop and the turn takes care of itself. Train the turn and you're guessing.", [255,143,208]);
     foot();
 
