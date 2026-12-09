@@ -147,28 +147,37 @@ window.M2FTDEMO = (function () {
     var o = []; for (var i = 0; i < A.length; i++) o.push(lerp(A[i], B[i], t)); return o;
   }
 
-  /* draws one frame of the skeleton into an <svg> */
-  function draw(svg, pose, col, alpha) {
+  function el(n, at) {
+    var x = document.createElementNS("http://www.w3.org/2000/svg", n);
+    for (var k in at) x.setAttribute(k, at[k]);
+    return x;
+  }
+
+  /* draws one frame of the skeleton into a <g> */
+  function draw(g, pose, col) {
+    while (g.firstChild) g.removeChild(g.firstChild);
     var st = "rgb(" + col[0] + "," + col[1] + "," + col[2] + ")";
     var hx = pose[0], hy = pose[1], sx = pose[2], sy = pose[3];
     var k1x = pose[4], k1y = pose[5], f1x = pose[6], f1y = pose[7];
     var k2x = pose[8], k2y = pose[9], f2x = pose[10], f2y = pose[11];
     var h1x = pose[12], h1y = pose[13], h2x = pose[14], h2y = pose[15];
-
-    /* torso lean direction gives the head position */
     var dx = sx - hx, dy = sy - hy, len = Math.sqrt(dx * dx + dy * dy) || 1;
     var nx = sx + (dx / len) * 9, ny = sy + (dy / len) * 9;
 
-    var g = svg.querySelector("g.fig");
-    if (!g) return;
-    g.setAttribute("opacity", alpha == null ? 1 : alpha);
-    g.innerHTML =
-      '<line x1="' + hx + '" y1="' + hy + '" x2="' + sx + '" y2="' + sy + '" stroke="' + st + '" stroke-width="3.4" stroke-linecap="round"/>' +
-      '<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="4.6" fill="none" stroke="' + st + '" stroke-width="2.6"/>' +
-      '<polyline points="' + sx + ',' + sy + ' ' + ((sx + h1x) / 2) + ',' + ((sy + h1y) / 2 + 1) + ' ' + h1x + ',' + h1y + '" fill="none" stroke="' + st + '" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>' +
-      '<polyline points="' + sx + ',' + sy + ' ' + ((sx + h2x) / 2) + ',' + ((sy + h2y) / 2 - 1) + ' ' + h2x + ',' + h2y + '" fill="none" stroke="' + st + '" stroke-width="2.4" stroke-linecap="round"/>' +
-      '<polyline points="' + hx + ',' + hy + ' ' + k1x + ',' + k1y + ' ' + f1x + ',' + f1y + '" fill="none" stroke="' + st + '" stroke-width="3" stroke-linecap="round" opacity="0.72"/>' +
-      '<polyline points="' + hx + ',' + hy + ' ' + k2x + ',' + k2y + ' ' + f2x + ',' + f2y + '" fill="none" stroke="' + st + '" stroke-width="3" stroke-linecap="round"/>';
+    function limb(pts, w, op) {
+      g.appendChild(el("polyline", {
+        points: pts.join(" "), fill: "none", stroke: st,
+        "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round",
+        opacity: op == null ? 1 : op
+      }));
+    }
+    /* far arm + far leg first, so the near side reads on top */
+    limb([sx, sy, (sx + h1x) / 2, (sy + h1y) / 2 + 1.4, h1x, h1y], 2.2, 0.55);
+    limb([hx, hy, k1x, k1y, f1x, f1y], 2.8, 0.55);
+    g.appendChild(el("line", { x1: hx, y1: hy, x2: sx, y2: sy, stroke: st, "stroke-width": 3.6, "stroke-linecap": "round" }));
+    g.appendChild(el("circle", { cx: nx.toFixed(1), cy: ny.toFixed(1), r: 4.4, fill: "none", stroke: st, "stroke-width": 2.5 }));
+    limb([sx, sy, (sx + h2x) / 2, (sy + h2y) / 2 - 1.4, h2x, h2y], 2.4, 1);
+    limb([hx, hy, k2x, k2y, f2x, f2y], 3.1, 1);
   }
 
   var reduce = false;
@@ -182,16 +191,15 @@ try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motio
     wrap.className = "demo";
     wrap.setAttribute("role", "img");
     wrap.setAttribute("aria-label", "Illustration of " + title + " — animated movement pattern");
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 120 80");
-    svg.setAttribute("class", "demofig");
-    svg.innerHTML =
-      '<line x1="0" y1="71" x2="120" y2="71" stroke="rgb(36,42,54)" stroke-width="1" stroke-dasharray="3 3"/>' +
-      '<g class="fig" fill="none"></g>';
+    var svg = el("svg", { viewBox: "0 0 120 80", "class": "demofig" });
+    svg.appendChild(el("line", { x1: 0, y1: 71, x2: 120, y2: 71, stroke: "rgb(36,42,54)", "stroke-width": 1, "stroke-dasharray": "3 3" }));
+    var gfig = el("g", {});
+    svg.appendChild(gfig);
     wrap.appendChild(svg);
+    draw(gfig, frames[0], col);
 
     var frames = pat.f, n = frames.length, HOLD = 0.9, MOVE = 0.55;
-    if (reduce) { draw(svg, frames[Math.floor(n / 2)], col, 1); return wrap; }
+    if (reduce) { draw(gfig, frames[Math.floor(n / 2)], col); return wrap; }
 
     var running = false, raf = null, t0 = 0;
     function tick(ts) {
@@ -204,7 +212,7 @@ try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motio
       var t = frac < HOLD / seg ? 0 : (frac - HOLD / seg) / (MOVE / seg);
       t = t < 0 ? 0 : t > 1 ? 1 : t;
       t = t * t * (3 - 2 * t);
-      draw(svg, lerpPose(a, b, t), col, 1);
+      draw(gfig, lerpPose(a, b, t), col);
       raf = requestAnimationFrame(tick);
     }
     function start() { if (running) return; running = true; t0 = 0; raf = requestAnimationFrame(tick); }
