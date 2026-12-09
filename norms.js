@@ -198,6 +198,26 @@ window.M2FTNORMS = (function () {
     F: {}
   };
 
+  /* ── STRENGTH: handgrip + 10m sprint norms ────────────
+     "Handgrip strength in elite youth football" (2025), Frontiers in
+     Sports and Active Living — 221 male players, 11-18, two German
+     academies, SH1003 dynamometer. Grouped means: U12 18.9kg,
+     U13 23.3, U14 26.0, U15 33.1, U16 35.9, U17 39.8, U19 42.5.
+     HGS correlated r=0.69-0.75 with jumps and r=-0.62 to -0.73 with
+     sprint, so it is a defensible general-strength marker in exactly
+     this population rather than a guess. Academy values: grassroots
+     sits below. Study starts at U12, so 8-11 stays a baseline.
+     The same paper publishes 10m splits, which supersedes the modelled
+     acceleration figure for every band from 12-14 up. */
+  var GRIP = {
+    M: { "12\u201314": 26.0, "15\u201316": 35.9, "17\u201318": 42.5, "19\u201323": 42.5, "Adult": 42.5 },
+    F: {}
+  };
+  var S10 = {
+    M: { "12\u201314": 1.95, "15\u201316": 1.89, "17\u201318": 1.79, "19\u201323": 1.83, "Adult": 1.83 },
+    F: {}
+  };
+
   /* normal CDF — Abramowitz & Stegun 7.1.26 */
   function ncdf(z) {
     var t = 1 / (1 + 0.2316419 * Math.abs(z));
