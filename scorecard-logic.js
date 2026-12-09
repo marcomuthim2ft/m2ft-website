@@ -178,7 +178,7 @@
         { v:"any", title:"Box jump to broad jump contrast", kit:"A box, open space", steps:"One box jump for height, then immediately one broad jump for distance. Four pairs, full recovery. The contrast is the stimulus — stop when the broad jump shortens.", dose:"4 × 2", time:"14 min", note:"A solo replacement for loaded Olympic work: same contrast effect, no coach or bar needed." }
       ],
       AGILITY: [
-        { v:"any", title:"Random-beep cuts", kit:"A phone, 4 cones", steps:"Use a free random-interval timer app. Shuffle inside a small box; on each beep, plant and sprint five metres out and back. Sixteen reps, full recovery between efforts.", dose:"16 reps", time:"15 min", note:"The beep decides when — that is the part you cannot plan for." },
+        { v:"any", title:"Random-beep cuts", kit:"A phone, 4 cones", steps:"Start the timer at m2ftperformance.com/beep and set it to random cuts. Shuffle inside a small box; on each beep, plant and sprint five metres out and back. Sixteen reps, full recovery between efforts.", dose:"16 reps", time:"15 min", note:"The beep decides when — that is the part you cannot plan for." },
         { v:"any", title:"Dribble, cut, finish", kit:"A ball, 2 cones, a goal or a wall", steps:"Dribble at pace past a cone, cut inside and shoot or strike within three touches. Ten reps, alternating the cut direction.", dose:"10 reps", time:"15 min" },
         { v:"any", title:"Cut with the ball at speed", kit:"A ball, 4 cones", steps:"Dribble at pace through a gate, cut sharply at the second cone and accelerate out. Both feet, both directions, full recovery between reps.", dose:"8 each side", time:"14 min" }
       ],

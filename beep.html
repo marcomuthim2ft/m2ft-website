@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beep Timer · M2FT Performance</title>
+<meta name="description" content="A free interval timer for football conditioning and reactive agility. Random cut cues, 15-15 repeat sprints and 30-15 intermittent runs. No app, no ads.">
+<meta name="theme-color" content="#090B10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#090B10; --panel:#10131A; --panel2:#151923;
+    --text:#F2F5F8; --mist:#98A2B3; --hair:#242A36;
+    --accent:#7FD4FF; --amber:#FFC46B; --magenta:#FF8FD0; --green:#7FE0A8;
+    --cyan:127,212,255;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ink); color:var(--text);
+    font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;
+    min-height:100vh; min-height:100dvh;
+    display:flex; flex-direction:column; align-items:center;
+    padding:20px 18px calc(24px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  a{color:var(--accent);text-decoration:none}
+  .top{width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .brand{font-family:Archivo,sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  .back{font-size:.74rem;color:var(--mist);letter-spacing:.04em}
+
+  h1{
+    font-family:Archivo,sans-serif;font-weight:800;font-size:1.5rem;
+    letter-spacing:-.02em;margin:0 0 6px;text-align:center;line-height:1.15;
+  }
+  .sub{margin:0 0 24px;color:var(--mist);font-size:.86rem;text-align:center;max-width:340px;line-height:1.5}
+
+  .modes{width:100%;max-width:460px;display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:26px}
+  .mode{
+    display:flex;align-items:flex-start;gap:12px;text-align:left;
+    background:var(--panel);border:1px solid var(--hair);border-radius:14px;
+    padding:13px 15px;cursor:pointer;transition:border-color .16s,background .16s;
+    font-family:inherit;color:inherit;width:100%;
+  }
+  .mode:hover{border-color:#333b4a}
+  .mode[aria-pressed="true"]{border-color:rgba(var(--cyan),.55);background:linear-gradient(180deg,rgba(var(--cyan),.09),rgba(var(--cyan),.02))}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:0 0 auto;background:var(--hair)}
+  .mode[data-m="cut"][aria-pressed="true"] .dot{background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+  .mode[data-m="1515"][aria-pressed="true"] .dot{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .mode[data-m="3015"][aria-pressed="true"] .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+  .mt{font-family:Archivo,sans-serif;font-weight:700;font-size:.94rem;letter-spacing:-.01em;margin-bottom:2px}
+  .md{font-size:.76rem;color:var(--mist);line-height:1.45}
+
+  .stage{position:relative;width:min(78vw,300px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:22px}
+  .ring{
+    position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(var(--accent) calc(var(--p,0)*1%), var(--hair) 0);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));
+    mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));
+    transition:background .2s linear;
+  }
+  .stage-inner{
+    position:absolute;inset:0;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px;
+  }
+  #phase{
+    font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;font-size:.74rem;color:var(--mist);margin-bottom:6px;
+    transition:color .15s;
+  }
+  #clock{
+    font-family:Archivo,sans-serif;font-weight:800;font-size:3.4rem;line-height:1;
+    letter-spacing:-.045em;font-variant-numeric:tabular-nums;
+  }
+  #rep{font-size:.74rem;color:var(--mist);margin-top:10px;letter-spacing:.05em;min-height:1em}
+  body.go #clock{color:var(--magenta)}
+  body.go #phase{color:var(--magenta)}
+  body.work #clock{color:var(--accent)}
+  body.work #phase{color:var(--accent)}
+  body.rest #clock{color:var(--green)}
+  body.rest #phase{color:var(--green)}
+  body.done #clock{color:var(--amber);font-size:2.2rem}
+  body.done #phase{color:var(--amber)}
+
+  .controls{width:100%;max-width:460px;display:grid;grid-template-columns:1fr;gap:10px}
+  button.primary{
+    font-family:Archivo,sans-serif;font-weight:700;font-size:1rem;letter-spacing:.01em;
+    background:var(--text);color:var(--ink);border:0;border-radius:14px;
+    padding:17px;cursor:pointer;transition:transform .1s,opacity .15s;
+  }
+  button.primary:active{transform:scale(.985)}
+  button.primary[disabled]{opacity:.35;cursor:not-allowed}
+  button.ghost{
+    font-family:"Space Grotesk",sans-serif;font-size:.86rem;color:var(--mist);
+    background:transparent;border:1px solid var(--hair);border-radius:14px;
+    padding:14px;cursor:pointer;transition:border-color .15s,color .15s;
+  }
+  button.ghost:hover{border-color:#333b4a;color:var(--text)}
+  button.ghost[hidden]{display:none}
+
+  .note{
+    max-width:460px;margin:24px 0 0;font-size:.76rem;color:var(--mist);
+    line-height:1.6;border-top:1px solid var(--hair);padding-top:16px;
+  }
+  .note b{color:#C6D0DC;font-weight:600}
+  .note a{text-decoration:underline;text-underline-offset:2px}
+  .foot{margin-top:18px;font-size:.7rem;color:#5F6A7C;letter-spacing:.03em;text-align:center}
+  @media (min-width:520px){ .modes{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">M2FT<span>·</span>Performance</div>
+    <a class="back" href="/scorecard">Back to profile</a>
+  </div>
+
+  <h1>Beep timer</h1>
+  <p class="sub">Cues you can't predict, so you can't cheat the drill. Works with no partner and nothing to install.</p>
+
+  <div class="modes" role="group" aria-label="Timer mode">
+    <button class="mode" data-m="cut" aria-pressed="true">
+      <span class="dot"></span>
+      <span><span class="mt">Random cuts</span><span class="md">A beep every 3–8 seconds, at random. Shuffle in a box — on the beep, plant and sprint 5m out.</span></span>
+    </button>
+    <button class="mode" data-m="1515" aria-pressed="false">
+      <span class="dot"></span>
+      <span><span class="mt">15–15 repeat sprints</span><span class="md">15 seconds hard, 15 seconds walk. Six reps, one set.</span></span>
+    </button>
+    <button class="mode" data-m="3015" aria-pressed="false">
+      <span class="dot"></span>
+      <span><span class="mt">30–15 intermittent</span><span class="md">30 seconds hard, 15 seconds walk, repeating. Stop when you can't hold the pace.</span></span>
+    </button>
+  </div>
+
+  <div class="stage">
+    <div class="ring" id="ring"></div>
+    <div class="stage-inner">
+      <div id="phase">Ready</div>
+      <div id="clock">0:00</div>
+      <div id="rep">Tap start</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="start">Start</button>
+    <button class="ghost" id="stop" hidden>Stop</button>
+  </div>
+
+  <p class="note">
+    <b>Sound on, screen on.</b> The cue is audio, so make sure your phone isn't on silent — and keep the set short enough that you don't need to pick the phone up mid-drill. Screen wake is requested automatically where the browser allows it.
+  </p>
+  <p class="note" style="border-top:0;padding-top:0;margin-top:14px">
+    Needs a bigger challenge? <a href="/scorecard">Run the scorecard</a> and your weekly plan will tell you which of these to do and when.
+  </p>
+  <p class="foot">M2FT Performance · Epsom, Surrey · Training the four markers</p>
+
+<script>
+(function () {
+  "use strict";
+
+  var MODE = "cut";
+  var ac = null, ring = null, wakeLock = null;
+  var raf = 0, running = false, state = null;
+
+  var $phase = document.getElementById("phase");
+  var $clock = document.getElementById("clock");
+  var $rep = document.getElementById("rep");
+  var $ring = document.getElementById("ring");
+  var $start = document.getElementById("start");
+  var $stop = document.getElementById("stop");
+
+  /* ── audio ─────────────────────────────────────────────────────
+     Built on first tap: browsers refuse to start audio without a
+     gesture, and a silent context is worse than none. */
+  function initAudio() {
+    if (ac) { if (ac.state === "suspended") ac.resume(); return; }
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    ac = new Ctx();
+  }
+  function tone(freq, dur, delay, vol) {
+    if (!ac) return;
+    var t0 = ac.currentTime + (delay || 0);
+    var osc = ac.createOscillator();
+    var g = ac.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq || 880, t0);
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(vol || 0.22, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.16));
+    osc.connect(g); g.connect(ac.destination);
+    osc.start(t0); osc.stop(t0 + (dur || 0.16) + 0.03);
+  }
+  function cue(kind) {
+    if (kind === "go")      { tone(1180, 0.14, 0); }
+    if (kind === "go3")     { tone(1180, 0.12, 0); tone(1180, 0.12, 0.2); tone(1180, 0.18, 0.4); }
+    if (kind === "rest")    { tone(520, 0.26, 0); }
+    if (kind === "tick")    { tone(760, 0.07, 0, 0.12); }
+    if (kind === "finish")  { tone(660, 0.2, 0); tone(880, 0.2, 0.22); tone(1320, 0.34, 0.44); }
+  }
+
+  /* ── clock helpers ─────────────────────────────────────────────── */
+  function fmt(ms) {
+    if (ms < 0) ms = 0;
+    var s = Math.ceil(ms / 1000);
+    return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  }
+  function setMode(m) {
+    MODE = m;
+    Array.prototype.forEach.call(document.querySelectorAll(".mode"), function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.m === m));
+    });
+    if (running) stop();
+    reset();
+  }
+  function paint(cls, phase, clock, rep) {
+    document.body.className = cls || "";
+    $phase.textContent = phase;
+    $clock.textContent = clock;
+    $rep.textContent = rep || "";
+  }
+  function reset() {
+    paint("", "Ready", MODE === "cut" ? "0:00" : (MODE === "1515" ? "6 × 15s" : "0:00"), "Tap start");
+    $ring.style.setProperty("--p", 0);
+    $start.textContent = "Start";
+    $start.disabled = false;
+    $stop.hidden = true;
+  }
+
+  /* ── the three modes ─────────────────────────────────────────────
+     One loop drives all of them: each tick asks the current state
+     what phase we are in, then renders. No nested timers, so nothing
+     drifts and nothing keeps firing after Stop. */
+  var WORK_1515 = 15000, REST_1515 = 15000, REPS_1515 = 6;
+  var WORK_3015 = 30000, REST_3015 = 15000;
+
+  function beginCut() {
+    state = { kind: "cut", next: 0, t0: 0, goUntil: 0, count: 0 };
+    state.next = performance.now() + 1200 + Math.random() * 2000;
+    paint("", "Get set", "—", "Beeps at random · 3–8s");
+    loop();
+  }
+  function begin1515() {
+    state = { kind: "1515", phase: "work", until: 0, rep: 1, t0: performance.now() };
+    state.until = state.t0 + WORK_1515;
+    cue("go3");
+    paint("work", "Work", "0:15", "Rep 1 of " + REPS_1515);
+    loop();
+  }
+  function begin3015() {
+    state = { kind: "3015", phase: "work", until: 0, rep: 1, workMs: 0, t0: performance.now() };
+    state.until = state.t0 + WORK_3015;
+    cue("go");
+    paint("work", "Work", "0:30", "Rep 1");
+    loop();
+  }
+
+  function loop() {
+    if (!running) return;
+    var now = performance.now();
+
+    if (state.kind === "cut") {
+      if (state.goUntil && now < state.goUntil) {
+        var left = state.goUntil - now;
+        $ring.style.setProperty("--p", Math.min(100, (left / 1400) * 100));
+        $clock.textContent = "GO";
+      } else if (state.goUntil && now >= state.goUntil) {
+        state.goUntil = 0;
+        state.next = now + 3000 + Math.random() * 5000;
+        paint("", "Shuffle", "—", "Cuts so far: " + state.count);
+        $ring.style.setProperty("--p", 0);
+      } else if (now >= state.next) {
+        state.count++;
+        state.goUntil = now + 1400;
+        cue("go");
+        paint("go", "Cut", "GO", "Cut " + state.count);
+      } else {
+        var toGo = state.next - now;
+        $clock.textContent = Math.ceil(toGo / 1000) + "s";
+      }
+    }
+
+    if (state.kind === "1515") {
+      var rem = state.until - now;
+      var total = state.phase === "work" ? WORK_1515 : REST_1515;
+      $ring.style.setProperty("--p", Math.max(0, Math.min(100, (rem / total) * 100)));
+      $clock.textContent = fmt(rem);
+      if (rem <= 0) {
+        if (state.phase === "work") {
+          state.phase = "rest"; state.until = now + REST_1515;
+          cue("rest"); paint("rest", "Walk", fmt(REST_1515), "Rep " + state.rep + " of " + REPS_1515);
+        } else if (state.rep >= REPS_1515) {
+          finish("Set complete", "Six reps done");
+          return;
+        } else {
+          state.rep++; state.phase = "work"; state.until = now + WORK_1515;
+          cue("go"); paint("work", "Work", fmt(WORK_1515), "Rep " + state.rep + " of " + REPS_1515);
+        }
+      }
+    }
+
+    if (state.kind === "3015") {
+      var rem2 = state.until - now;
+      var total2 = state.phase === "work" ? WORK_3015 : REST_3015;
+      $ring.style.setProperty("--p", Math.max(0, Math.min(100, (rem2 / total2) * 100)));
+      $clock.textContent = fmt(rem2);
+      if (rem2 <= 0) {
+        if (state.phase === "work") {
+          state.workMs += WORK_3015;
+          state.phase = "rest"; state.until = now + REST_3015;
+          cue("rest"); paint("rest", "Walk", fmt(REST_3015), "Rep " + state.rep + " · " + fmt(state.workMs) + " worked");
+        } else {
+          state.rep++; state.phase = "work"; state.until = now + WORK_3015;
+          cue("go"); paint("work", "Work", fmt(WORK_3015), "Rep " + state.rep + " · " + fmt(state.workMs) + " worked");
+        }
+      }
+    }
+
+    raf = requestAnimationFrame(loop);
+  }
+
+  function finish(label, detail) {
+    running = false;
+    cancelAnimationFrame(raf);
+    cue("finish");
+    paint("done", label, "Done", detail);
+    $ring.style.setProperty("--p", 100);
+    $start.textContent = "Go again";
+    $stop.hidden = true;
+    releaseWake();
+  }
+
+  /* ── start / stop ─────────────────────────────────────────────── */
+  function start() {
+    initAudio();
+    running = true;
+    $stop.hidden = false;
+    $start.disabled = true;
+    requestWake();
+    if (MODE === "cut") beginCut();
+    else if (MODE === "1515") begin1515();
+    else begin3015();
+  }
+  function stop() {
+    running = false;
+    cancelAnimationFrame(raf);
+    reset();
+    releaseWake();
+  }
+
+  /* Screen wake lock: supported on Android Chrome and iOS 16.4+.
+     Silent no-op elsewhere — the note on the page covers it. */
+  function requestWake() {
+    try {
+      if ("wakeLock" in navigator) {
+        navigator.wakeLock.request("screen").then(function (l) {
+          wakeLock = l;
+          l.addEventListener("release", function () { wakeLock = null; });
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function releaseWake() {
+    try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
+  }
+
+  $start.addEventListener("click", start);
+  $stop.addEventListener("click", stop);
+  Array.prototype.forEach.call(document.querySelectorAll(".mode"), function (b) {
+    b.addEventListener("click", function () { setMode(b.dataset.m); });
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && running) requestWake();
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>
