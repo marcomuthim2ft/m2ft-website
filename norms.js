@@ -149,7 +149,7 @@ window.M2FTNORMS = (function () {
   /* what each band's testing day actually measures — shared by quiz and PDF */
   var FIELDS = {
     "8–11":  { test:"m20", sprint:{k:"sprint",l:"20m sprint",u:"s",ph:"3.42"},
-               cmj:{l:"Countermovement jump, no arm swing",u:"cm",ph:"28"}, str:{l:"Relative strength (3RM \u00f7 bodyweight)",u:"\u00d7",ph:"1.65"}, str:{l:"Relative strength (3RM \u00f7 bodyweight)",u:"\u00d7",ph:"1.55"}, str:{l:"Relative strength (3RM \u00f7 bodyweight)",u:"\u00d7",ph:"1.40"},
+               cmj:{l:"Countermovement jump, no arm swing",u:"cm",ph:"28"}, grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"43"}, grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"43"}, grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"42"}, grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"36"}, grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"26"}, grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"20"}, str:{l:"Relative strength (3RM \u00f7 bodyweight)",u:"\u00d7",ph:"1.65"}, str:{l:"Relative strength (3RM \u00f7 bodyweight)",u:"\u00d7",ph:"1.55"}, str:{l:"Relative strength (3RM \u00f7 bodyweight)",u:"\u00d7",ph:"1.40"},
                slj:{l:"Standing long jump",u:"cm",ph:"145"},
                cod:{l:"Modified 5-0-5",u:"s",ph:"2.85"},
                eng:{l:"600m run",u:"min:s",ph:"2:35"} },
@@ -238,9 +238,14 @@ window.M2FTNORMS = (function () {
     }
     if (key === "acc") {
       var a = get("acc"); if (!a) return { score: null };
+      var real = S10[sex === "F" ? "F" : "M"][band];
+      if (real) {
+        var ap = pctFromMean(a, real, 0.06);
+        return { score: ap == null ? null : 100 - ap, note: "academy mean " + real.toFixed(2) + "s over 10m", prov: "norm" };
+      }
       var T = (F.test === "m20" ? S20 : S30)[sex === "F" ? "F" : "M"][band];
       if (!T) return { score: null };
-      var f2 = (F.test === "m20") ? 0.54 : 0.42;   /* 10m share of the full distance */
+      var f2 = (F.test === "m20") ? 0.54 : 0.42;
       var ref = ((T.dev + T.club + T.acad) / 3) * f2;
       var aa = pctFromMean(a, ref, 0.08);
       return { score: aa == null ? null : 100 - aa, note: "first 10m \u00b7 modelled from the sprint band", prov: "model" };
@@ -263,8 +268,14 @@ window.M2FTNORMS = (function () {
       return { score: null, note: c ? "no published youth standard \u2014 your baseline" : "", prov: "base" };
     }
     if (key === "str") {
+      var g = get("grip"), gmean = GRIP[sex === "F" ? "F" : "M"][band];
+      if (g && gmean) {
+        return { score: pctFromMean(g, gmean, 0.18), note: "academy mean " + gmean.toFixed(1) + " kg grip", prov: "norm" };
+      }
+      if (g) return { score: null, note: "no published norm below U12 \u2014 your baseline", prov: "base" };
       var s2 = get("str");
-      return { score: null, note: s2 ? "relative strength \u2014 your baseline" : "", prov: "base" };
+      if (s2) return { score: null, note: "gym 3RM \u2014 your baseline", prov: "base" };
+      return { score: null, note: "grip not measured yet", prov: "none" };
     }
     return { score: null };
   }
@@ -314,5 +325,5 @@ window.M2FTNORMS = (function () {
     return out + '</svg>';
   }
 
-  return { FIELDS: FIELDS, REF: REF, NO_STANDARD: NO_STANDARD, judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS, CMJ: CMJ, AXES: AXES, profile: profile, radarSVG: radarSVG, pctFromMean: pctFromMean };
+  return { GRIP: GRIP, S10: S10, FIELDS: FIELDS, REF: REF, NO_STANDARD: NO_STANDARD, judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS, CMJ: CMJ, AXES: AXES, profile: profile, radarSVG: radarSVG, pctFromMean: pctFromMean };
 })();
