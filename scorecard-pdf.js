@@ -135,15 +135,15 @@ window.M2FTPDF = (function () {
     newPage();
     var NUMS = (p.nums || []), N = window.M2FTNORMS || null;
     kick("Athlete profile   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
-    h1("Six axes. One honest picture.", 17);
+    h1("Seven axes. One honest picture.", 17);
     y += 1.2; rule(ACCENT, 30);
-    wrap("Every number you gave us sits on one of six axes. Where a published band exists it is scored against it; where one doesn't, the axis becomes your own baseline and fills in as you retest.", CW, 7.5, 3.35, MIST);
+    wrap("Every number you gave us sits on one of seven axes. Where a published band exists it is scored against it; where one doesn't, the axis becomes your own baseline and fills in as you retest.", CW, 7.5, 3.35, MIST);
     y += 3;
 
     var PR = N ? N.profile(p.sex, p.band, NUMS) : null;
 
     if (PR) {
-      var nAx = PR.axes.length, R = 34, cx = W / 2, cy = y + 40;
+      var nAx = PR.axes.length, R = 31, cx = W / 2, cy = y + 37;
       var pxy = function (i, f) { var ang = -Math.PI / 2 + i * 2 * Math.PI / nAx; return [cx + Math.cos(ang) * R * f, cy + Math.sin(ang) * R * f]; };
 
       doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.18);
@@ -195,7 +195,7 @@ window.M2FTPDF = (function () {
 
       lbl("Axis by axis");
       PR.axes.forEach(function (ax) {
-        if (y > LIMIT - 6) return;
+        if (y > LIMIT - 4) return;
         var c3 = L.C[ax.marker].hex;
         doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
         doc.text(ax.name.toUpperCase(), M, y + 2);
@@ -209,21 +209,21 @@ window.M2FTPDF = (function () {
         }
         doc.setFont("helvetica", "normal"); doc.setFontSize(5.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text(ax.note || (ax.score == null ? "your own baseline" : ""), M + 32, y + 5.2);
-        y += 8.4;
+        y += 7.4;
       });
     }
 
     if (y < LIMIT - 8) {
       y += 1.5;
-      wrap("How the score works. Speed folds your 30m time and 10m split; power uses arm-swing jump means; strength uses handgrip; conditioning uses published means from 15 up. Deceleration is scored against an adult reference as a guide, not a youth norm \u2014 it shapes the picture without moving the priority order. Agility and anything hollow stay your own baseline until a standard we trust exists, or until you have tested twice.", CW, 5.9, 2.7, MIST);
+      wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses jump means, strength handgrip, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice.", CW, 5.9, 2.6, MIST);
     }
-    anchor("Six axes. Two you can already compare. The rest is what a testing day builds.", [255,196,107]);
+    anchor("Seven axes. Published standards where they exist \u2014 and nothing invented where they don\u2019t.", [255,196,107]);
     foot();
 
-    /* ══ PAGE 3 — THE SIX AXES ══ */
+    /* ══ PAGE 3 — THE SEVEN AXES ══ */
     newPage();
     kick("What we measure");
-    h1("Six axes. Nothing decorative.", 17);
+    h1("Seven axes. Nothing decorative.", 17);
     y += 1.2; rule(ACCENT, 30);
     var bandLines = doc.splitTextToSize("Your band (" + p.band + "): " + p.battery, CW - 12);
     var bh = 8.6 + bandLines.length * 3.5;
@@ -233,37 +233,37 @@ window.M2FTPDF = (function () {
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
     bandLines.forEach(function (l, i) { doc.text(l, M + 6.4, y + 9.4 + i * 3.5); });
     y += bh + 5;
-    wrap("What we don't chase yet: " + p.dont, CW, 7.2, 3.3, MIST, "italic");
+    wrap("What we don't chase yet: " + p.dont, CW, 7.0, 3.1, MIST, "italic");
     y += 5;
 
     var AX = [
-      ["01","SPEED","Getting there first","30m time and the 10m split inside it \u2014 acceleration and top speed on one axis.","Wins the first three steps, still there at 30m.","Second to every loose ball.","SPEED"],
-      ["02","POWER","Force in half a second","Jump height off two feet \u2014 duels, headers, striking, the first step out of a turn.","Holds ground. Doesn't get moved off it.","Bounced in challenges, beaten in the air.","POWER"],
-      ["03","STRENGTH","The general force ceiling","Handgrip dynamometry. Cheap, portable, and the marker that tracks sprint and jump in exactly this age group.","Gets stronger year on year, not just heavier.","Strength plateauing while size climbs.","POWER"],
-      ["04","AGILITY","Turning on a pattern","Planned 5-0-5 and reactive cuts, both sides \u2014 how fast you plant, turn and go again.","Gone before the defender sets his feet.","Beats a man, then needs two touches.","AGILITY"],
-      ["05","DECELERATION","The stop before the turn","Sprint to a dead stop over a measured distance. The braking half of every cut, and where knees get hurt.","Stops in a short, controlled window.","Brakes late, brakes long, lands heavy.","AGILITY"],
-      ["06","CONDITIONING","Repeat, not endure","30-15 IFT or Yo-Yo, plus repeat-sprint drop-off from 15 up.","Twentieth minute looks like the first.","Fine for an hour, invisible for thirty.","ENGINE"]
+      ["01","ACCELERATION","The first three steps","Your 10m split from a standing start \u2014 the part of speed that wins a loose ball and breaks a press.","Gone in two steps. First to the ball.","Beaten to everything short.","SPEED"],
+      ["02","SPEED","Top speed, held","30m time \u2014 how fast you actually get, and whether you can hold it to the line.","Still pulling away at 30m.","Caught from behind.","SPEED"],
+      ["03","POWER","Force in half a second","Jump height off two feet \u2014 duels, headers, striking, the first step out of a turn.","Holds ground. Doesn't get moved off it.","Bounced in challenges, beaten in the air.","POWER"],
+      ["04","STRENGTH","The general force ceiling","Handgrip dynamometry. Cheap, portable, and the marker that tracks sprint and jump in exactly this age group.","Gets stronger year on year, not just heavier.","Strength plateauing while size climbs.","POWER"],
+      ["05","AGILITY","Turning on a pattern","Planned 5-0-5 and reactive cuts, both sides \u2014 how fast you plant, turn and go again.","Gone before the defender sets his feet.","Beats a man, then needs two touches.","AGILITY"],
+      ["06","DECELERATION","The stop before the turn","Sprint to a dead stop over a measured distance. The braking half of every cut, and where knees get hurt.","Stops in a short, controlled window.","Brakes late, brakes long, lands heavy.","AGILITY"],
+      ["07","CONDITIONING","Repeat, not endure","30-15 IFT or Yo-Yo, plus repeat-sprint drop-off from 15 up.","Twentieth minute looks like the first.","Fine for an hour, invisible for thirty.","ENGINE"]
     ];
     AX.forEach(function (a) {
-      if (y > LIMIT - 14) return;
+      if (y > LIMIT - 9) return;
       var c = L.C[a[6]].hex;
       doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(c[0], c[1], c[2]);
-      doc.text(a[0], M, y + 3.2);
+      doc.text(a[0], M, y + 3.0);
       doc.setFontSize(10.4); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-      doc.text(a[1], M + 8, y + 3.4);
+      doc.text(a[1], M + 8, y + 3.1);
       doc.setFont("helvetica", "bold"); doc.setFontSize(5.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text(a[2].toUpperCase(), M + 8, y + 7.4);
-      y += 10;
-      wrap(a[3], CW - 8, 7.5, 3.3, BODY, "normal", 8);
-      y += 1.4;
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
-      wrap(a[4], CW - 13, 7.2, 3.2, [198, 208, 221], "normal", 12);
+      doc.text(a[2].toUpperCase(), M + 8, y + 6.9);
+      y += 8.2;
+      wrap(a[3], CW - 8, 7.0, 2.75, BODY, "normal", 8);
+      y += 0.7;
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
+      wrap(a[4], CW - 13, 6.8, 2.65, [198, 208, 221], "normal", 12);
       doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
-      wrap(a[5], CW - 13, 7.2, 3.2, [198, 208, 221], "normal", 12);
-      y += 2;
-      hr(true);
+      wrap(a[5], CW - 13, 6.8, 2.65, [198, 208, 221], "normal", 12);
+      y += 3.2;
     });
-    anchor("Six axes, one hour, the same way every time. That's what makes a number worth comparing.", ACCENT);
+    anchor("Seven axes, one hour, the same way every time. That's what makes a number worth comparing.", ACCENT);
     foot();
 
     /* ══ PAGE 4 — SCREEN + BRAKING ══ */

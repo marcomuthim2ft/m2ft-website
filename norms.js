@@ -262,8 +262,9 @@ window.M2FTNORMS = (function () {
     return Math.max(2, Math.min(99, pct));
   }
 
-  /* ── THE MODEL: six axes ──────────────────────────────────────── */
+  /* ── THE MODEL: seven axes ──────────────────────────────────────── */
   var AXES = [
+    { k: "acc",    field: "acc",    name: "Acceleration", short: "ACC", marker: "SPEED" },
     { k: "speed",  field: "sprint", name: "Speed",        short: "SPD", marker: "SPEED" },
     { k: "power",  field: "cmj",    name: "Power",        short: "PWR", marker: "POWER" },
     { k: "str",    field: "grip",   name: "Strength",     short: "STR", marker: "POWER" },
@@ -279,21 +280,26 @@ window.M2FTNORMS = (function () {
       return x ? parseFloat(String(x.value).replace(",", ".")) : null;
     };
 
-    if (key === "speed") {
-      var v = get("sprint"); if (!v) return { score: null };
-      var J = judge(F.test || "m30", sex, band, v);
-      var parts = [];
-      if (J) parts.push(J.pos);
+    /* acceleration and top speed are separate qualities: the 10m start is a
+       force problem, the 30m finish a velocity problem. Averaging them made
+       two opposite players score identically. */
+    if (key === "acc") {
       var a = get("acc");
-      if (a) {
-        var r10 = S10[sex === "F" ? "F" : "M"][band];
-        if (r10) { var ap = pctFromMean(a, r10, 0.06); if (ap != null) parts.push(100 - ap); }
-      }
-      if (!parts.length) return { score: null };
-      var sum = 0; parts.forEach(function (q) { sum += q; });
+      if (!a) return { score: null, note: "10m split not measured yet", prov: "none" };
+      var r10 = S10[sex === "F" ? "F" : "M"][band];
+      if (!r10) return { score: null, note: "no published 10m standard for this band \u2014 your baseline", prov: "base" };
+      var ap = pctFromMean(a, r10, 0.06);
+      if (ap == null) return { score: null, note: "10m split unreadable", prov: "none" };
+      return { score: 100 - ap, note: "10m band norm " + r10.toFixed(2) + " s", prov: "norm" };
+    }
+    if (key === "speed") {
+      var v = get("sprint");
+      if (!v) return { score: null, note: "30m not measured yet", prov: "none" };
+      var J = judge(F.test || "m30", sex, band, v);
+      if (!J) return { score: null, note: "no published standard \u2014 your baseline", prov: "base" };
       return {
-        score: sum / parts.length,
-        note: J ? (J.band + " \u00b7 band average " + averageTime(F.test || "m30", sex, band) + "s") : "10m split only",
+        score: J.pos,
+        note: J.band + " \u00b7 band average " + averageTime(F.test || "m30", sex, band) + "s",
         prov: "norm"
       };
     }
@@ -381,6 +387,15 @@ window.M2FTNORMS = (function () {
     }
     return out + '</svg>';
   }
+
+  /* the 10m split is its own measured field now that acceleration is its
+     own axis \u2014 promote it out of the nested sprint object */
+  Object.keys(FIELDS).forEach(function (b) {
+    var sp = FIELDS[b] && FIELDS[b].sprint;
+    if (sp && sp.acc && !FIELDS[b].acc) {
+      FIELDS[b].acc = { k: "acc", l: "10m split", u: sp.acc.u || "s", ph: sp.acc.ph };
+    }
+  });
 
   return { GRIP: GRIP, S10: S10, DECEL: DECEL, FIELDS: FIELDS, REF: REF, NO_STANDARD: NO_STANDARD, judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS, CMJ: CMJ, AXES: AXES, profile: profile, radarSVG: radarSVG, pctFromMean: pctFromMean };
 })();
