@@ -162,8 +162,9 @@ window.M2FTDEMO = (function () {
     var k1x = pose[4], k1y = pose[5], f1x = pose[6], f1y = pose[7];
     var k2x = pose[8], k2y = pose[9], f2x = pose[10], f2y = pose[11];
     var h1x = pose[12], h1y = pose[13], h2x = pose[14], h2y = pose[15];
-    var dx = sx - hx, dy = sy - hy, len = Math.sqrt(dx * dx + dy * dy) || 1;
-    var nx = sx + (dx / len) * 9, ny = sy + (dy / len) * 9;
+    var dx = hx - sx, dy = hy - sy, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ux = dx / len, uy = dy / len;
+    var nx = hx + ux * 4.6, ny = hy + uy * 4.6;
 
     function limb(pts, w, op) {
       g.appendChild(el("polyline", {
@@ -208,8 +209,8 @@ try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motio
         if (p[pi + 1] > maxY) maxY = p[pi + 1];
       }
     }
-    var aw = (maxX - minX) || 1, ah = (maxY - 26) || 1;
-    var sc = Math.min((120 - 24) / aw, (71 - 12) / ah, 3.0);
+    var aw = (maxX - minX) || 1, ah = (maxY - minY) || 1;
+    var sc = Math.min((120 - 22) / aw, (71 - 9) / ah, 3.2);
     var cx = (minX + maxX) / 2;
     gfig.setAttribute("transform", "translate(" + (60 - cx * sc).toFixed(2) + "," + (71 - maxY * sc).toFixed(2) + ") scale(" + sc.toFixed(3) + ")");
     var k = 1 / sc;
