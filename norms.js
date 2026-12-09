@@ -350,10 +350,13 @@ window.M2FTNORMS = (function () {
       return { k: a.k, name: a.name, short: a.short, marker: a.marker,
                value: hit ? hit.value : null, field: a.field || a.k, score: r.score, note: r.note || "", prov: r.prov || "none" };
     });
+    /* the index is an average of comparable axes only: an adult guide
+       reference and a hollow spoke both stay out of it */
     var scored = out.filter(function (a) { return a.score != null; });
+    var counted = scored.filter(function (a) { return a.prov !== "guide" && a.prov !== "none"; });
     return {
-      axes: out, scored: scored.length,
-      index: scored.length ? Math.round(scored.reduce(function (s, a) { return s + a.score; }, 0) / scored.length) : null
+      axes: out, scored: scored.length, counted: counted.length,
+      index: counted.length ? Math.round(counted.reduce(function (s, a) { return s + a.score; }, 0) / counted.length) : null
     };
   }
 
