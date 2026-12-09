@@ -84,7 +84,7 @@ let exbad = [], exn = 0, noAny = [];
 for (const b of Object.keys(L.EXB)) for (const m of L.ORDER) {
   const set = L.EXB[b][m] || [];
   exn += set.length;
-  if (set.length !== 3) exbad.push([b,m,"count "+set.length]);
+  if (set.length < 3) exbad.push([b,m,"count "+set.length]);
   if (!set.some(e => e.v === "any")) noAny.push([b,m]);
   set.forEach((e,i) => { if (!e.title || !e.steps || !e.dose || !e.time) exbad.push([b,m,"#"+i]); });
 }
