@@ -143,7 +143,7 @@ window.M2FTPDF = (function () {
     var PR = N ? N.profile(p.sex, p.band, NUMS) : null;
 
     if (PR) {
-      var nAx = PR.axes.length, R = 31, cx = W / 2, cy = y + 37;
+      var nAx = PR.axes.length, R = 27.5, cx = W / 2, cy = y + 41;
       var pxy = function (i, f) { var ang = -Math.PI / 2 + i * 2 * Math.PI / nAx; return [cx + Math.cos(ang) * R * f, cy + Math.sin(ang) * R * f]; };
 
       doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.18);
