@@ -18,6 +18,7 @@ window.M2FTPDF = (function () {
       doc.setFillColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.rect(0, 0, W, 2.8, "F");
     }
     function newPage() { doc.addPage(); bg(); y = M + 4; }
+    function ord(n) { var v = n % 100, s = ["th","st","nd","rd"]; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
     function foot(n) {
       doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.3);
       doc.line(M, H - 16, W - M, H - 16);
@@ -210,7 +211,7 @@ window.M2FTPDF = (function () {
         doc.text(ax.value ? String(ax.value) : "\u2014", M + 50, y + 1.0);
         if (ax.score != null) {
           doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(c3[0], c3[1], c3[2]);
-          doc.text(Math.round(ax.score) + "th", W - M, y + 1.0, { align: "right" });
+          doc.text(ord(Math.round(ax.score)), W - M, y + 1.0, { align: "right" });
         } else {
           doc.setFont("helvetica", "normal"); doc.setFontSize(6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
           doc.text("baseline", W - M, y + 1.0, { align: "right" });
