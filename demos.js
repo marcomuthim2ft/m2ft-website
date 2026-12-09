@@ -200,12 +200,13 @@ try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motio
     wrap.appendChild(svg);
     var frames = pat.f, n = frames.length, HOLD = 0.9, MOVE = 0.55;
     /* fit every frame of this pattern to the box, feet on the ground line */
-    var minX = 1e9, maxX = -1e9, maxY = -1e9;
+    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
     for (var fi = 0; fi < n; fi++) {
       var p = frames[fi];
       for (var pi = 0; pi < 16; pi += 2) {
         if (p[pi] < minX) minX = p[pi];
         if (p[pi] > maxX) maxX = p[pi];
+        if (p[pi + 1] < minY) minY = p[pi + 1];
         if (p[pi + 1] > maxY) maxY = p[pi + 1];
       }
     }
