@@ -194,8 +194,8 @@
         <h2 class="qhead">Have you ever been timed over a sprint?</h2>
         <p class="qsub">Almost everyone says no. That's the point.</p>
         <div class="opts">
-            <button class="opt" data-k="timed" data-v="yes" data-next="6">Yes, I've been timed<span class="tick">&rarr;</span></button>
-            <button class="opt" data-k="timed" data-v="roughly" data-next="6">Roughly &mdash; someone timed me once<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="timed" data-v="yes" data-next="stay">Yes, I've been timed<span class="tick">&rarr;</span></button>
+            <button class="opt" data-k="timed" data-v="roughly" data-next="stay">Roughly &mdash; someone timed me once<span class="tick">&rarr;</span></button>
             <button class="opt" data-k="timed" data-v="no-want" data-next="6">No, but I'd like to know<span class="tick">&rarr;</span></button>
             <button class="opt" data-k="timed" data-v="no-care" data-next="6">No, and it's never mattered to me<span class="tick">&rarr;</span></button>
         </div>
@@ -423,6 +423,7 @@
     document.querySelectorAll('.opt').forEach(function (b) {
         b.addEventListener('click', function () {
             ans[b.dataset.k] = b.dataset.v;
+            if (b.dataset.next === 'stay') return;   // step 5 reveals its fields in place
             show(b.dataset.next);
         });
     });
@@ -617,8 +618,10 @@
             var lab = f.l + (f.u ? ' (' + f.u + ')' : '');
             h += '<div><label for="q_' + k + '">' + lab + '</label><input id="q_' + k + '" data-k="' + k + '" type="text" inputmode="decimal" placeholder="e.g. ' + f.ph + '"></div>';
         });
-        h += '</div>';
+        h += '</div>'
+            + '<button type="button" id="numNext" style="margin-top:1.1rem;width:100%;background:var(--text);color:var(--ink);border:0;border-radius:12px;padding:1rem;font-family:var(--fd);font-weight:700;font-size:.98rem;cursor:pointer">Continue &rarr;</button>';
         document.getElementById('numStep').innerHTML = h;
+        document.getElementById('numNext').addEventListener('click', function () { show(6); });
     }
 
     document.querySelectorAll('.opt[data-k="timed"]').forEach(function (b) {
@@ -628,6 +631,13 @@
             wrap.hidden = !has;
             if (has) {
                 if (!wrap.innerHTML.trim()) renderNumStep();
+                else if (!document.getElementById('numNext')) {
+                    var nb = document.createElement('button');
+                    nb.type = 'button'; nb.id = 'numNext'; nb.innerHTML = 'Continue &rarr;';
+                    nb.setAttribute('style', 'margin-top:1.1rem;width:100%;background:var(--text);color:var(--ink);border:0;border-radius:12px;padding:1rem;font-family:var(--fd);font-weight:700;font-size:.98rem;cursor:pointer');
+                    nb.addEventListener('click', function () { show(6); });
+                    wrap.appendChild(nb);
+                }
                 setTimeout(function () {
                     var fld = document.getElementById('q_sprint') || wrap;
                     fld.scrollIntoView({ behavior: 'smooth', block: 'center' });
