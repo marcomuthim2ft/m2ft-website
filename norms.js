@@ -392,8 +392,11 @@ window.M2FTNORMS = (function () {
      own axis \u2014 promote it out of the nested sprint object */
   Object.keys(FIELDS).forEach(function (b) {
     var sp = FIELDS[b] && FIELDS[b].sprint;
-    if (sp && sp.acc && !FIELDS[b].acc) {
-      FIELDS[b].acc = { k: "acc", l: "10m split", u: sp.acc.u || "s", ph: sp.acc.ph };
+    if (!FIELDS[b].acc) {
+      FIELDS[b].acc = {
+        k: "acc", l: "10m split", u: "s",
+        ph: (sp && sp.acc && sp.acc.ph) || (S10.M[b] ? S10.M[b].toFixed(2) : "2.10")
+      };
     }
   });
 

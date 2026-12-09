@@ -250,11 +250,12 @@ window.M2FTPDF = (function () {
       var c = L.C[a[6]].hex;
       doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(c[0], c[1], c[2]);
       doc.text(a[0], M, y + 3.0);
-      doc.setFontSize(10.4); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-      doc.text(a[1], M + 8, y + 3.1);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(5.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text(a[2].toUpperCase(), M + 8, y + 6.9);
-      y += 8.2;
+      doc.setFontSize(9.8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text(a[1], M + 8, y + 3.0);
+      var nmW = doc.getTextWidth(a[1]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(5.5); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text("\u00b7  " + a[2].toUpperCase(), M + 8 + nmW + 1.6, y + 2.9);
+      y += 7.4;
       wrap(a[3], CW - 8, 7.0, 2.75, BODY, "normal", 8);
       y += 0.7;
       doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
