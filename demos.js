@@ -162,9 +162,12 @@ window.M2FTDEMO = (function () {
     var k1x = pose[4], k1y = pose[5], f1x = pose[6], f1y = pose[7];
     var k2x = pose[8], k2y = pose[9], f2x = pose[10], f2y = pose[11];
     var h1x = pose[12], h1y = pose[13], h2x = pose[14], h2y = pose[15];
-    var dx = hx - sx, dy = hy - sy, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    /* pose[0..1] is the PELVIS, pose[2..3] the SHOULDER — the head ring
+       sits just beyond the shoulder, in line with the spine */
+    var dx = sx - hx, dy = sy - hy, len = Math.sqrt(dx * dx + dy * dy) || 1;
     var ux = dx / len, uy = dy / len;
-    var nx = hx + ux * 4.6, ny = hy + uy * 4.6;
+    var hr = 5.4 * k;
+    var nx = sx + ux * (hr + 0.9), ny = sy + uy * (hr + 0.9);
 
     function limb(pts, w, op) {
       g.appendChild(el("polyline", {
@@ -177,7 +180,7 @@ window.M2FTDEMO = (function () {
     limb([sx, sy, (sx + h1x) / 2, (sy + h1y) / 2 + 1.4, h1x, h1y], 2.2, 0.55);
     limb([hx, hy, k1x, k1y, f1x, f1y], 2.8, 0.55);
     g.appendChild(el("line", { x1: hx, y1: hy, x2: sx, y2: sy, stroke: st, "stroke-width": (3.6 * k).toFixed(2), "stroke-linecap": "round" }));
-    g.appendChild(el("circle", { cx: nx.toFixed(1), cy: ny.toFixed(1), r: (4.4 * k).toFixed(2), fill: "none", stroke: st, "stroke-width": (2.5 * k).toFixed(2) }));
+    g.appendChild(el("circle", { cx: nx.toFixed(1), cy: ny.toFixed(1), r: hr.toFixed(2), fill: "none", stroke: st, "stroke-width": (2.5 * k).toFixed(2) }));
     limb([sx, sy, (sx + h2x) / 2, (sy + h2y) / 2 - 1.4, h2x, h2y], 2.4, 1);
     limb([hx, hy, k2x, k2y, f2x, f2y], 3.1, 1);
   }
@@ -211,7 +214,7 @@ try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motio
       }
     }
     var aw = (maxX - minX) || 1, ah = (maxY - minY) || 1;
-    var sc = Math.min((120 - 22) / aw, (71 - 9) / ah, 3.2);
+    var sc = Math.min((120 - 22) / aw, (71 - 6) / (ah + 7), 3.2);
     var cx = (minX + maxX) / 2;
     gfig.setAttribute("transform", "translate(" + (60 - cx * sc).toFixed(2) + "," + (71 - maxY * sc).toFixed(2) + ") scale(" + sc.toFixed(3) + ")");
     var k = 1 / sc;
