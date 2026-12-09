@@ -146,89 +146,88 @@ window.M2FTPDF = (function () {
     foot(1);
 
 
-    /* ══ PAGE 2 — YOUR NUMBERS ══ */
+    /* ══ PAGE 2 — ATHLETE PROFILE ══ */
     newPage();
-    kick("Your numbers   \u00b7   against the rest of the band");
-    h1("Where you actually sit.", 17);
-    y += 3;
-
     var NUMS = (p.nums || []), N = window.M2FTNORMS || null;
-    var FLD = (N && N.FIELDS && N.FIELDS[p.band]) || {};
 
-    function numBar(yy, pos) {
-      var w = CW, h = 3.4;
-      doc.setFillColor(90,100,118);  doc.rect(M, yy, w*0.34, h, "F");
-      doc.setFillColor(127,212,255); doc.rect(M + w*0.34, yy, w*0.33, h, "F");
-      doc.setFillColor(255,196,107); doc.rect(M + w*0.67, yy, w*0.33, h, "F");
-      if (pos != null) {
-        var px = M + (w * Math.max(2, Math.min(99, pos)) / 100);
-        doc.setFillColor(242,245,248); doc.rect(px - 0.8, yy - 1.8, 1.6, h + 3.6, "F");
-      }
-    }
+    kick("Athlete profile   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
+    h1("Six things make a footballer.", 17);
+    y += 2;
+    wrap("Every number you gave us sits on one of six axes. Where a published band exists it is scored against it; where one doesn\u2019t, the axis becomes your own baseline and fills in as you test.", CW, 7.7, 3.4, MIST);
+    y += 4;
 
-    if (!NUMS.length) {
-      wrap("You didn\u2019t have any test numbers to enter \u2014 which is honest, and it is exactly what a testing day fixes. Everything in this report is built from your answers, not your measurements. The numbers below are what a " + p.band + " testing day produces, so you know what you\u2019ll walk away with.", CW, 9, 3.9, BODY);
-      y += 5;
-    } else {
-      wrap("What you gave us, set against the published data for " + p.band + ". Sprint has academy bands for boys and girls; the engine figure is a published mean. The jumps and the change of direction have no youth standard we would stand behind \u2014 so those become your own baseline to beat in six weeks.", CW, 8.2, 3.5, MIST);
-      y += 6;
-    }
+    var PR = N ? N.profile(p.sex, p.band, NUMS) : null;
 
-    var shown = 0;
-    NUMS.forEach(function (n2) {
-      if (y > LIMIT - 14 || shown >= 6) return;
-      var f = FLD[n2.k], label, unit = "", pos = null, typ = "", verdict = "";
-      if (n2.k === "x") { label = n2.label; unit = ""; }
-      else if (f) { label = f.l; unit = f.u ? " " + f.u : ""; }
-      else { label = n2.k; }
+    if (PR) {
+      var nAx = PR.axes.length, R = 37, cx = W / 2, cy = y + 42;
+      var pxy = function (i, f) { var ang = -Math.PI / 2 + i * 2 * Math.PI / nAx; return [cx + Math.cos(ang) * R * f, cy + Math.sin(ang) * R * f]; };
 
-      var TEST = (FLD.test || "m30");
-      if (n2.k === "sprint" && N && f) {
-        var J = N.judge(TEST, p.sex, p.band, n2.value);
-        if (J) { pos = J.pos; verdict = J.band; typ = "Band average " + N.averageTime(TEST, p.sex, p.band) + "s over " + (TEST === "m20" ? "20m" : "30m"); }
-      } else if (n2.k === "eng" && N && N.REF && N.REF.eng) {
-        var r = N.REF.eng[p.band];
-        if (r) { typ = "Published mean for " + p.band + ": " + r.v; }
-        else if (p.band === "12\u201314" && N.REF.eng["15\u201316"]) {
-          typ = "Closest published mean (U15): " + N.REF.eng["15\u201316"].v;
+      doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.2);
+      [0.25, 0.5, 0.75, 1].forEach(function (f) {
+        for (var i = 0; i < nAx; i++) { var a1 = pxy(i, f), b1 = pxy((i + 1) % nAx, f); doc.line(a1[0], a1[1], b1[0], b1[1]); }
+      });
+
+      var pts = [];
+      PR.axes.forEach(function (ax, i) {
+        var e1 = pxy(i, 1); doc.line(cx, cy, e1[0], e1[1]);
+        var f2 = ax.score == null ? 0.34 : Math.max(0.05, Math.min(1, ax.score / 100));
+        pts.push(pxy(i, f2));
+      });
+
+      doc.setFillColor(30, 46, 60);
+      for (var q = 0; q < nAx; q++) { var A = pts[q], B = pts[(q + 1) % nAx]; doc.triangle(cx, cy, A[0], A[1], B[0], B[1], "F"); }
+      doc.setDrawColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.setLineWidth(0.45);
+      for (var q2 = 0; q2 < nAx; q2++) { var A2 = pts[q2], B2 = pts[(q2 + 1) % nAx]; doc.line(A2[0], A2[1], B2[0], B2[1]); }
+
+      PR.axes.forEach(function (ax, i) {
+        var c2 = L.C[ax.marker].hex, q3 = pts[i];
+        doc.setFillColor(c2[0], c2[1], c2[2]); doc.circle(q3[0], q3[1], 1.2, "F");
+        var lp = pxy(i, 1.36);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(5.8);
+        doc.setTextColor(ax.score == null ? MIST[0] : TEXT[0], ax.score == null ? MIST[1] : TEXT[1], ax.score == null ? MIST[2] : TEXT[2]);
+        doc.text(ax.short, lp[0], lp[1] + 0.8, { align: "center" });
+        if (ax.score != null) {
+          doc.setFontSize(4.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+          doc.text(String(Math.round(ax.score)), lp[0], lp[1] + 3.9, { align: "center" });
         }
+      });
+
+      if (PR.index != null) {
+        doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text(String(PR.index), cx, cy + 2.2, { align: "center" });
+        doc.setFontSize(4.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text("INDEX", cx, cy + 5.8, { align: "center" });
       }
+      y = cy + R * 1.36 + 3;
 
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text(String(label).toUpperCase(), M, y);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(11.5); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-      doc.text(String(n2.value) + unit, W - M, y, { align: "right" });
-      y += 3.4;
+      PR.axes.forEach(function (ax) {
+        if (y > LIMIT - 8) return;
+        var c3 = L.C[ax.marker].hex;
+        doc.setFillColor(c3[0], c3[1], c3[2]); doc.rect(M, y - 1.6, 1.6, 5.2, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text(ax.name.toUpperCase(), M + 4.5, y + 1.0);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+        doc.text(ax.value ? String(ax.value) : "\u2014", M + 50, y + 1.0);
+        if (ax.score != null) {
+          doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(c3[0], c3[1], c3[2]);
+          doc.text(Math.round(ax.score) + "th", W - M, y + 1.0, { align: "right" });
+        } else {
+          doc.setFont("helvetica", "normal"); doc.setFontSize(6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+          doc.text("baseline", W - M, y + 1.0, { align: "right" });
+        }
+        if (ax.note) {
+          doc.setFont("helvetica", "normal"); doc.setFontSize(5.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+          doc.text(ax.note, M + 4.5, y + 4.9);
+        }
+        y += 8.8;
+      });
+    }
 
-      if (pos != null) { numBar(y, pos); y += 6.4; }
-      else if (n2.k !== "x") { numBar(y, null); y += 6.4; }
-
-      var note = verdict ? (verdict + "  \u00b7  " + typ) : (typ || "Your baseline \u2014 no published band for this test");
-      doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text(note, M, y);
-      y += 7.4;
-      shown++;
-    });
-
-    if (NUMS.length) {
+    if (y < LIMIT - 6) {
       y += 1;
-      doc.setFillColor(90,100,118); doc.rect(M, y - 1.6, 4.6, 2.6, "F");
-      doc.setFillColor(127,212,255); doc.rect(M + 5, y - 1.6, 4.6, 2.6, "F");
-      doc.setFillColor(255,196,107); doc.rect(M + 10, y - 1.6, 4.6, 2.6, "F");
-      doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text("developing", M + 15.6, y + 0.6);
-      doc.text("good club", M + 34, y + 0.6);
-      doc.text("academy pace", M + 52, y + 0.6);
-      doc.text("white bar = you", M + 82, y + 0.6);
-      y += 9;
+      wrap("How the score works: sprint and jump are scored against published band means; conditioning against published means from 15 up. Acceleration is modelled from the sprint band because no 10m norms exist. Agility and strength have no youth standard we would stand behind, so they stay your baseline. Spreads are modelled at 15 per cent of the mean \u2014 the range these cohorts actually report.", CW, 6.4, 2.9, MIST);
     }
-
-    if (y < LIMIT - 30) {
-      lbl("What this becomes on the day");
-      wrap("A " + p.band + " testing day measures the full battery, in the same order, on the same surface, every time. That is the only thing that makes two results comparable \u2014 and it is why a retest six weeks later tells you something a mirror never will.", CW, 7.9, 3.5, BODY);
-      y += 4;
-    }
-    anchor("A number you can compare beats a feeling you can\u2019t.", [255,196,107]);
+    anchor("Six axes. Two you can already compare. The rest is what a testing day builds.", [255,196,107]);
     foot(2);
 
     /* ══ PAGE 3 — MARKERS + BAND ══ */

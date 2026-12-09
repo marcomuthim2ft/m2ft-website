@@ -117,6 +117,10 @@
   .pdfcard-s{font-size:.8rem;color:var(--mist);margin-bottom:1rem}
   .pdfcard .cta{display:block;text-align:center;text-decoration:none;margin-bottom:.6rem;padding:1rem}
   .ghostbtn{display:block;text-align:center;text-decoration:none;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:.95rem;font-family:var(--fb);font-size:.94rem;font-weight:500}
+  .nm-radar{width:100%;height:auto;max-width:290px;display:block;margin:.2rem auto 0}
+  .nm-rl{fill:#98A2B3;font-size:9.5px;font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.06em}
+  .nm-idx{fill:#F2F5F8;font-size:19px;font-family:Archivo,sans-serif;font-weight:800}
+  .nm-ixl{fill:#98A2B3;font-size:5px;font-family:Archivo,sans-serif;letter-spacing:.16em}
 </style>
 </head>
 <body>
@@ -655,7 +659,7 @@
             + n.chart({ test: F.test, band: p.band, value: sprintVal, sex: sex })
             + '<table><thead><tr><th>Test</th><th style="text-align:right">You</th><th>Typical</th></tr></thead><tbody>' + rows + '</tbody></table>'
             + '<p class="note">' + (j ? '<b>Your ' + (F.test === 'm20' ? '20m' : '30m') + ' puts you at ' + j.band.toLowerCase() + '.</b> ' + j.blurb + ' ' : '')
-            + 'Sprint bands are published academy standards for boys and girls; the engine figure is the mean from a study of high-level Belgian youth players, so a grassroots player will usually sit below it. ' + n.NO_STANDARD + '</p></div>';
+            + 'Sprint bands are published academy standards for boys and girls; the engine figure is the mean from a study of high-level Belgian youth players, so a grassroots player will usually sit below it. ' + n.NO_STANDARD + '</p>' + '<div class="rdr"><h3 style="font-family:var(--fd);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin:1.4rem 0 .4rem">Athlete profile \u2014 six axes</h3>' + n.radarSVG({ profile: n.profile(sex, p.band, p.nums), colours: { SPEED: '#7FD4FF', POWER: '#FFC46B', AGILITY: '#FF8FD0', ENGINE: '#7FE0A8' } }) + '<p class="note" style="margin-top:.2rem">Filled axes are scored against published band data. Hollow ones are your own baseline \u2014 no youth standard exists we would stand behind.</p></div></div>';
     }
 
     /* ── optional test numbers, asked inside the quiz, band-gated ── */

@@ -149,40 +149,170 @@ window.M2FTNORMS = (function () {
   /* what each band's testing day actually measures — shared by quiz and PDF */
   var FIELDS = {
     "8–11":  { test:"m20", sprint:{k:"sprint",l:"20m sprint",u:"s",ph:"3.42"},
-               cmj:{l:"Countermovement jump, no arm swing",u:"cm",ph:"28"},
+               cmj:{l:"Countermovement jump, no arm swing",u:"cm",ph:"28"}, str:{l:"Relative strength (3RM \u00f7 bodyweight)",u:"\u00d7",ph:"1.65"}, str:{l:"Relative strength (3RM \u00f7 bodyweight)",u:"\u00d7",ph:"1.55"}, str:{l:"Relative strength (3RM \u00f7 bodyweight)",u:"\u00d7",ph:"1.40"},
                slj:{l:"Standing long jump",u:"cm",ph:"145"},
                cod:{l:"Modified 5-0-5",u:"s",ph:"2.85"},
                eng:{l:"600m run",u:"min:s",ph:"2:35"} },
-    "12–14": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.62"},
+    "12–14": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.62", acc:{l:"10m split",u:"s",ph:"1.78"}},
                cmj:{l:"Countermovement jump, arm swing",u:"cm",ph:"34"},
                slj:{l:"Standing long jump",u:"cm",ph:"185"},
                cod:{l:"5-0-5, best side",u:"s",ph:"2.62"},
                eng:{l:"Yo-Yo IR1 distance",u:"m",ph:"1600"} },
-    "15–16": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.36"},
+    "15–16": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.36", acc:{l:"10m split",u:"s",ph:"1.72"}},
                cmj:{l:"Countermovement jump",u:"cm",ph:"42"},
                slj:{l:"Standing long jump",u:"cm",ph:"205"},
                cod:{l:"5-0-5, best side",u:"s",ph:"2.48"},
                eng:{l:"30-15 IFT final speed",u:"km/h",ph:"19.1"},
                rsa:{l:"6\u00d730m drop-off",u:"%",ph:"4.2"} },
-    "17–18": { test:"m30", sprint:{k:"sprint",l:"30m split of your 40m",u:"s",ph:"4.28"},
+    "17–18": { test:"m30", sprint:{k:"sprint",l:"30m split of your 40m",u:"s",ph:"4.28", acc:{l:"10m split",u:"s",ph:"1.68"}},
                cmj:{l:"Countermovement jump",u:"cm",ph:"47"},
                rsi:{l:"Drop jump RSI",u:"",ph:"2.10"},
                cod:{l:"Reactive 5-0-5",u:"s",ph:"2.40"},
                eng:{l:"30-15 IFT final speed",u:"km/h",ph:"20.2"},
                rsa:{l:"6\u00d730m drop-off",u:"%",ph:"3.6"} },
-    "19–23": { test:"m30", sprint:{k:"sprint",l:"30m split of your 40m",u:"s",ph:"4.24"},
+    "19–23": { test:"m30", sprint:{k:"sprint",l:"30m split of your 40m",u:"s",ph:"4.24", acc:{l:"10m split",u:"s",ph:"1.66"}},
                cmj:{l:"Countermovement jump",u:"cm",ph:"50"},
                slj:{l:"Standing long jump",u:"cm",ph:"225"},
                rsi:{l:"Drop jump RSI",u:"",ph:"2.30"},
                cod:{l:"Reactive 5-0-5",u:"s",ph:"2.36"},
                eng:{l:"30-15 IFT final speed",u:"km/h",ph:"20.8"},
                rsa:{l:"6\u00d730m drop-off",u:"%",ph:"3.4"} },
-    "Adult": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.42"},
+    "Adult": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.42", acc:{l:"10m split",u:"s",ph:"1.74"}},
                cmj:{l:"Countermovement jump",u:"cm",ph:"40"},
                slj:{l:"Standing long jump",u:"cm",ph:"190"},
                cod:{l:"5-0-5, best side",u:"s",ph:"2.70"},
                eng:{l:"30-15 IFT final speed",u:"km/h",ph:"18.4"} }
   };
 
-  return { FIELDS: FIELDS, REF: REF, NO_STANDARD: NO_STANDARD, judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS };
+  /* ── POWER: countermovement jump band means ─────────────────────
+     Nikolaidis et al. (2014), Am J Sports Sci Med 2(2):60-64 — 275 male
+     soccer players, arm-swing CMJ, Optojump. Cross-checked against
+     Keiner et al. (2013) U11-U19 and Castagna & Castellini (2013)
+     Italian U17/U20/U21 squads. Male data only: no equivalent female
+     youth series was found, so POWER stays a personal baseline for
+     girls rather than being guessed at. Nikolaidis used an arm-swing
+     jump, so 8-11 (no-arm-swing protocol) is excluded rather than
+     under-scored. */
+  var CMJ = {
+    M: { "12\u201314": 30.0, "15\u201316": 36.1, "17\u201318": 40.8, "19\u201323": 41.0, "Adult": 40.8 },
+    F: {}
+  };
+
+  /* normal CDF — Abramowitz & Stegun 7.1.26 */
+  function ncdf(z) {
+    var t = 1 / (1 + 0.2316419 * Math.abs(z));
+    var d = 0.3989423 * Math.exp(-z * z / 2);
+    var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - p : p;
+  }
+  /* percentile from a published mean; SD modelled at a stated fraction
+     of the mean and disclosed in the report rather than hidden. */
+  function pctFromMean(v, mean, sdFrac) {
+    if (!mean || !isFinite(v) || v <= 0) return null;
+    var sd = mean * (sdFrac || 0.15);
+    var pct = ncdf((v - mean) / sd) * 100;
+    return Math.max(2, Math.min(99, pct));
+  }
+
+  /* ── THE MODEL: six axes ──────────────────────────────────────── */
+  var AXES = [
+    { k: "acc",    field: "acc",    name: "Acceleration", short: "ACC", marker: "SPEED" },
+    { k: "sprint", field: "sprint", name: "Speed",        short: "SPD", marker: "SPEED" },
+    { k: "power",  field: "cmj",    name: "Power",        short: "PWR", marker: "POWER" },
+    { k: "str",    field: "str",    name: "Strength",     short: "STR", marker: "POWER" },
+    { k: "cod",    field: "cod",    name: "Agility",      short: "AGI", marker: "AGILITY" },
+    { k: "eng",    field: "eng",    name: "Conditioning", short: "CND", marker: "ENGINE" }
+  ];
+
+  function axisScore(key, sex, band, nums) {
+    var F = FIELDS[band] || {};
+    var get = function (k) {
+      var x = (nums || []).filter(function (q) { return q.k === k; })[0];
+      return x ? parseFloat(String(x.value).replace(",", ".")) : null;
+    };
+
+    if (key === "sprint") {
+      var v = get("sprint"); if (!v) return { score: null };
+      var J = judge(F.test || "m30", sex, band, v);
+      return J ? { score: J.pos, note: J.band + " \u00b7 band average " + averageTime(F.test || "m30", sex, band) + "s", prov: "norm" } : { score: null };
+    }
+    if (key === "acc") {
+      var a = get("acc"); if (!a) return { score: null };
+      var T = (F.test === "m20" ? S20 : S30)[sex === "F" ? "F" : "M"][band];
+      if (!T) return { score: null };
+      var f2 = (F.test === "m20") ? 0.54 : 0.42;   /* 10m share of the full distance */
+      var ref = ((T.dev + T.club + T.acad) / 3) * f2;
+      var aa = pctFromMean(a, ref, 0.08);
+      return { score: aa == null ? null : 100 - aa, note: "first 10m \u00b7 modelled from the sprint band", prov: "model" };
+    }
+    if (key === "power") {
+      var cm = get("cmj"); if (!cm) return { score: null };
+      var mean = CMJ[sex === "F" ? "F" : "M"][band];
+      if (!mean) return { score: null, note: "no published female youth norm \u2014 your baseline", prov: "base" };
+      return { score: pctFromMean(cm, mean, 0.15), note: "band mean " + mean.toFixed(0) + " cm", prov: "norm" };
+    }
+    if (key === "eng") {
+      var e = get("eng"); if (!e) return { score: null };
+      var r = REF.eng[band];
+      if (!r) return { score: null, note: "no published band mean", prov: "base" };
+      var mv = parseFloat(String(r.v).replace(/[^0-9.]/g, ""));
+      return { score: pctFromMean(e, mv, 0.18), note: "published mean " + r.v, prov: "norm" };
+    }
+    if (key === "cod") {
+      var c = get("cod");
+      return { score: null, note: c ? "no published youth standard \u2014 your baseline" : "", prov: "base" };
+    }
+    if (key === "str") {
+      var s2 = get("str");
+      return { score: null, note: s2 ? "relative strength \u2014 your baseline" : "", prov: "base" };
+    }
+    return { score: null };
+  }
+
+  function profile(sex, band, nums) {
+    var out = AXES.map(function (a) {
+      var r = axisScore(a.k, sex, band, nums);
+      var hit = (nums || []).filter(function (q) { return q.k === (a.field || a.k); })[0];
+      return { k: a.k, name: a.name, short: a.short, marker: a.marker,
+               value: hit ? hit.value : null, field: a.field || a.k, score: r.score, note: r.note || "", prov: r.prov || "none" };
+    });
+    var scored = out.filter(function (a) { return a.score != null; });
+    return {
+      axes: out, scored: scored.length,
+      index: scored.length ? Math.round(scored.reduce(function (s, a) { return s + a.score; }, 0) / scored.length) : null
+    };
+  }
+
+  function radarSVG(opts) {
+    var P = opts.profile, C = opts.colours || {};
+    var w = 230, h = 214, cx = w / 2, cy = h / 2 + 2, R = 72, n = P.axes.length;
+    var out = '<svg viewBox="0 0 ' + w + ' ' + h + '" class="nm-radar" role="img" aria-label="Athlete profile">';
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      var pts = [];
+      for (var i = 0; i < n; i++) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+        pts.push((cx + Math.cos(ang) * R * f).toFixed(1) + ',' + (cy + Math.sin(ang) * R * f).toFixed(1));
+      }
+      out += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="#242A36" stroke-width="' + (f === 1 ? 0.7 : 0.4) + '"/>';
+    });
+    var poly = [], dots = '', lbls = '';
+    P.axes.forEach(function (a, i) {
+      var ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+      out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(ang) * R).toFixed(1) + '" y2="' + (cy + Math.sin(ang) * R).toFixed(1) + '" stroke="#242A36" stroke-width="0.4"/>';
+      var fpos = a.score == null ? 0.34 : Math.max(0.04, Math.min(1, a.score / 100));
+      var px = cx + Math.cos(ang) * R * fpos, py = cy + Math.sin(ang) * R * fpos;
+      poly.push(px.toFixed(1) + ',' + py.toFixed(1));
+      var lx = cx + Math.cos(ang) * (R + 17), ly = cy + Math.sin(ang) * (R + 17);
+      lbls += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" class="nm-rl"' + (a.score == null ? ' opacity="0.45"' : '') + '>' + a.short + '</text>';
+      dots += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.4" fill="' + (C[a.marker] || '#7FD4FF') + '"' + (a.score == null ? ' opacity="0.3"' : '') + '/>';
+    });
+    out += '<polygon points="' + poly.join(' ') + '" fill="rgba(127,212,255,0.13)" stroke="#7FD4FF" stroke-width="1.2"/>' + dots + lbls;
+    if (P.index != null) {
+      out += '<text x="' + cx + '" y="' + (cy + 2) + '" text-anchor="middle" class="nm-idx">' + P.index + '</text>';
+      out += '<text x="' + cx + '" y="' + (cy + 10) + '" text-anchor="middle" class="nm-ixl">INDEX</text>';
+    }
+    return out + '</svg>';
+  }
+
+  return { FIELDS: FIELDS, REF: REF, NO_STANDARD: NO_STANDARD, judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS, CMJ: CMJ, AXES: AXES, profile: profile, radarSVG: radarSVG, pctFromMean: pctFromMean };
 })();
