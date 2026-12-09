@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Beep Timer · M2FT Performance</title>
-<meta name="description" content="A free interval timer for football conditioning and reactive agility. Random cut cues, 15-15 repeat sprints and 30-15 intermittent runs. No app, no ads.">
+<meta name="description" content="A free interval timer for football conditioning and reactive agility, including the full Yo-Yo IR1 shuttle test. No app, no ads.">
 <meta name="theme-color" content="#090B10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
     --ink:#090B10; --panel:#10131A; --panel2:#151923;
     --text:#F2F5F8; --mist:#98A2B3; --hair:#242A36;
     --accent:#7FD4FF; --amber:#FFC46B; --magenta:#FF8FD0; --green:#7FE0A8;
-    --cyan:127,212,255;
+    --cyan:127,212,255; --amber-rgb:255,196,107;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -40,7 +40,7 @@
 
   .modes{width:100%;max-width:460px;display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:26px}
   .mode{
-    display:flex;align-items:flex-start;align-items:flex-start;gap:12px;text-align:left;
+    display:flex;align-items:flex-start;gap:12px;text-align:left;
     background:var(--panel);border:1px solid var(--hair);border-radius:14px;
     padding:13px 15px;cursor:pointer;transition:border-color .16s,background .16s;
     font-family:inherit;color:inherit;width:100%;
@@ -50,10 +50,17 @@
   .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:0 0 auto;background:var(--hair)}
   .mode > span:last-child{min-width:0;flex:1 1 auto}
   .mode[data-m="cut"][aria-pressed="true"] .dot{background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
-  .mode[data-m="1515"][aria-pressed="true"] .dot{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .mode[data-m="1515"][aria-pressed="true"] .dot{background:var(--accent);box-shadow:0 0 10px var(--accent)}
   .mode[data-m="3015"][aria-pressed="true"] .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+  .mode[data-m="yoyo"][aria-pressed="true"] .dot{background:var(--amber);box-shadow:0 0 10px var(--amber)}
   .mt{display:block;font-family:Archivo,sans-serif;font-weight:700;font-size:.94rem;letter-spacing:-.01em;margin-bottom:3px;line-height:1.25}
   .md{display:block;font-size:.76rem;color:var(--mist);line-height:1.45}
+  .tag{
+    display:inline-block;font-family:Archivo,sans-serif;font-size:.58rem;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--amber);
+    border:1px solid rgba(var(--amber-rgb),.42);border-radius:5px;
+    padding:1px 5px;margin-left:6px;vertical-align:1px;
+  }
 
   .stage{position:relative;width:min(78vw,300px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:22px}
   .ring{
@@ -66,24 +73,23 @@
   .stage-inner{
     position:absolute;inset:0;border-radius:50%;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:24px;
+    text-align:center;padding:22px;
   }
   #phase{
     font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.14em;
-    text-transform:uppercase;font-size:.74rem;color:var(--mist);margin-bottom:6px;
+    text-transform:uppercase;font-size:.72rem;color:var(--mist);margin-bottom:6px;
     transition:color .15s;
   }
   #clock{
     font-family:Archivo,sans-serif;font-weight:800;font-size:3.4rem;line-height:1;
     letter-spacing:-.045em;font-variant-numeric:tabular-nums;
   }
-  #rep{font-size:.74rem;color:var(--mist);margin-top:10px;letter-spacing:.05em;min-height:1em}
-  body.go #clock{color:var(--magenta)}
-  body.go #phase{color:var(--magenta)}
-  body.work #clock{color:var(--accent)}
-  body.work #phase{color:var(--accent)}
-  body.rest #clock{color:var(--green)}
-  body.rest #phase{color:var(--green)}
+  #clock.small{font-size:2.5rem}
+  #rep{font-size:.72rem;color:var(--mist);margin-top:9px;letter-spacing:.04em;min-height:1em;line-height:1.4}
+  body.go #clock,body.go #phase{color:var(--magenta)}
+  body.work #clock,body.work #phase{color:var(--accent)}
+  body.rest #clock,body.rest #phase{color:var(--green)}
+  body.yoyo #clock,body.yoyo #phase{color:var(--amber)}
   body.done #clock{color:var(--amber);font-size:2.2rem}
   body.done #phase{color:var(--amber)}
 
@@ -110,7 +116,6 @@
   .note b{color:#C6D0DC;font-weight:600}
   .note a{text-decoration:underline;text-underline-offset:2px}
   .foot{margin-top:18px;font-size:.7rem;color:#5F6A7C;letter-spacing:.03em;text-align:center}
-  @media (min-width:520px){ .modes{grid-template-columns:1fr} }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -126,7 +131,11 @@
   <div class="modes" role="group" aria-label="Timer mode">
     <button class="mode" data-m="cut" aria-pressed="true">
       <span class="dot"></span>
-      <span><span class="mt">Random cuts</span><span class="md">A beep every 3–8 seconds, at random. Shuffle in a box — on the beep, plant and sprint 5m out.</span></span>
+      <span><span class="mt">Random cuts</span><span class="md">A beep every 3–8 seconds, at random. Shuffle in a box &mdash; on the beep, plant and sprint 5m out.</span></span>
+    </button>
+    <button class="mode" data-m="yoyo" aria-pressed="false">
+      <span class="dot"></span>
+      <span><span class="mt">Yo-Yo IR1<span class="tag">The test</span></span><span class="md">The full recovery test: 2&times;20m shuttles, 10s jog, speed rising from 10 km/h. 91 shuttles.</span></span>
     </button>
     <button class="mode" data-m="1515" aria-pressed="false">
       <span class="dot"></span>
@@ -152,9 +161,15 @@
     <button class="ghost" id="stop" hidden>Stop</button>
   </div>
 
-  <p class="note">
-    <b>Sound on, screen on.</b> The cue is audio, so make sure your phone isn't on silent — and keep the set short enough that you don't need to pick the phone up mid-drill. Screen wake is requested automatically where the browser allows it.
+  <p class="note" id="noteCut">
+    <b>Sound on, screen on.</b> The cue is audio, so make sure your phone isn't on silent. Screen wake is requested automatically where the browser allows it.
   </p>
+
+  <p class="note" id="noteYoyo" hidden style="margin-top:24px">
+    <b>Set up properly.</b> Two lines 20 metres apart, plus a third mark 5 metres behind the start for the recovery jog. Stand at the middle line. Run out and back before each beep, then jog to the far mark and back within 10 seconds. <b>Two consecutive misses and you're out</b> — that's the score.<br><br>
+    Speeds follow the Bangsbo (2008) IR1 table: 10 km/h rising to 19 km/h across 91 shuttles. Every 40 metres adds 40 to your distance, so the number on screen is your score.
+  </p>
+
   <p class="note" style="border-top:0;padding-top:0;margin-top:14px">
     Needs a bigger challenge? <a href="/scorecard">Run the scorecard</a> and your weekly plan will tell you which of these to do and when.
   </p>
@@ -165,7 +180,7 @@
   "use strict";
 
   var MODE = "cut";
-  var ac = null, ring = null, wakeLock = null;
+  var ac = null, master = null, wakeLock = null;
   var raf = 0, running = false, state = null;
 
   var $phase = document.getElementById("phase");
@@ -174,35 +189,43 @@
   var $ring = document.getElementById("ring");
   var $start = document.getElementById("start");
   var $stop = document.getElementById("stop");
+  var $noteCut = document.getElementById("noteCut");
+  var $noteYoyo = document.getElementById("noteYoyo");
 
   /* ── audio ─────────────────────────────────────────────────────
-     Built on first tap: browsers refuse to start audio without a
-     gesture, and a silent context is worse than none. */
+     One context, one master gain. The Yo-Yo track schedules every
+     beep up front for sample-accurate timing; Stop just drops the
+     master gain, which kills everything instantly. */
   function initAudio() {
     if (ac) { if (ac.state === "suspended") ac.resume(); return; }
     var Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
     ac = new Ctx();
+    master = ac.createGain();
+    master.gain.value = 1;
+    master.connect(ac.destination);
   }
-  function tone(freq, dur, delay, vol) {
-    if (!ac) return;
-    var t0 = ac.currentTime + (delay || 0);
+  function beepAt(t0, freq, dur, vol) {
     var osc = ac.createOscillator();
     var g = ac.createGain();
     osc.type = "sine";
-    osc.frequency.setValueAtTime(freq || 880, t0);
+    osc.frequency.setValueAtTime(freq, t0);
     g.gain.setValueAtTime(0, t0);
-    g.gain.linearRampToValueAtTime(vol || 0.22, t0 + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.16));
-    osc.connect(g); g.connect(ac.destination);
-    osc.start(t0); osc.stop(t0 + (dur || 0.16) + 0.03);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(master);
+    osc.start(t0); osc.stop(t0 + dur + 0.02);
+  }
+  function tone(freq, dur, delay, vol) {
+    if (!ac || !master) return;
+    beepAt(ac.currentTime + (delay || 0), freq || 880, dur || 0.16, vol || 0.22);
   }
   function cue(kind) {
-    if (kind === "go")      { tone(1180, 0.14, 0); }
-    if (kind === "go3")     { tone(1180, 0.12, 0); tone(1180, 0.12, 0.2); tone(1180, 0.18, 0.4); }
-    if (kind === "rest")    { tone(520, 0.26, 0); }
-    if (kind === "tick")    { tone(760, 0.07, 0, 0.12); }
-    if (kind === "finish")  { tone(660, 0.2, 0); tone(880, 0.2, 0.22); tone(1320, 0.34, 0.44); }
+    if (kind === "go")     tone(1180, 0.14, 0, 0.26);
+    if (kind === "go3")    { tone(1180, 0.12, 0, 0.26); tone(1180, 0.12, 0.2, 0.26); tone(1180, 0.2, 0.4, 0.26); }
+    if (kind === "rest")   tone(520, 0.26, 0, 0.2);
+    if (kind === "turn")   tone(940, 0.09, 0, 0.2);
+    if (kind === "finish") { tone(660, 0.2, 0, 0.24); tone(880, 0.2, 0.22, 0.24); tone(1320, 0.34, 0.44, 0.24); }
   }
 
   /* ── clock helpers ─────────────────────────────────────────────── */
@@ -217,45 +240,91 @@
       b.setAttribute("aria-pressed", String(b.dataset.m === m));
     });
     if (running) stop();
+    $noteCut.hidden = (m === "yoyo");
+    $noteYoyo.hidden = (m !== "yoyo");
     reset();
   }
   function paint(cls, phase, clock, rep) {
     document.body.className = cls || "";
     $phase.textContent = phase;
     $clock.textContent = clock;
+    $clock.className = clock.length > 5 ? "small" : "";
     $rep.textContent = rep || "";
   }
   function reset() {
-    paint("", "Ready", MODE === "cut" ? "0:00" : (MODE === "1515" ? "6 × 15s" : "0:00"), "Tap start");
+    if (MODE === "cut")        paint("", "Ready", "0:00", "Tap start");
+    if (MODE === "1515")       paint("", "Ready", "6 × 15s", "Tap start");
+    if (MODE === "3015")       paint("", "Ready", "0:00", "Tap start");
+    if (MODE === "yoyo")       paint("", "Ready", "0 m", "91 shuttles · 10 km/h start");
     $ring.style.setProperty("--p", 0);
     $start.textContent = "Start";
     $start.disabled = false;
     $stop.hidden = true;
   }
 
-  /* ── the three modes ─────────────────────────────────────────────
-     One loop drives all of them: each tick asks the current state
-     what phase we are in, then renders. No nested timers, so nothing
-     drifts and nothing keeps firing after Stop. */
+  /* ── Yo-Yo IR1 ───────────────────────────────────────────────────
+     Bangsbo, Iaia & Krustrup (2008) IR1 table: 91 shuttles of 2×20m
+     with a 10-second active recovery between each, speed starting at
+     10 km/h and rising to 19 km/h. Shuttle duration = 40m ÷ speed. */
+  var YOYO_SPEEDS = (function () {
+    var s = [10, 12, 13, 13, 13.5, 13.5, 13.5, 14, 14, 14, 14];     // levels 1–11
+    [14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19].forEach(function (v) {
+      for (var i = 0; i < 8; i++) s.push(v);                        // levels 12–91, eight each
+    });
+    return s;
+  })();
+  var RECOVERY = 10000, SHUTTLE_M = 40, COUNT_IN = 5000;
+
+  function buildYoyo() {
+    var events = [], t = COUNT_IN, marks = [];
+    // count-in: three ticks then a long go
+    events.push({ t: COUNT_IN - 3000, f: 760, d: 0.09, v: 0.16 });
+    events.push({ t: COUNT_IN - 2000, f: 760, d: 0.09, v: 0.16 });
+    events.push({ t: COUNT_IN - 1000, f: 760, d: 0.09, v: 0.16 });
+    events.push({ t: COUNT_IN - 120,  f: 1240, d: 0.26, v: 0.3 });
+
+    for (var i = 0; i < YOYO_SPEEDS.length; i++) {
+      var speed = YOYO_SPEEDS[i];
+      var runMs = (SHUTTLE_M / (speed * 1000 / 3600)) * 1000; // 40m at this speed
+      marks.push({ start: t, mid: t + runMs / 2, end: t + runMs, recover: t + runMs + RECOVERY, speed: speed, n: i + 1 });
+      events.push({ t: t, f: 1180, d: 0.13, v: 0.28 });                    // go
+      events.push({ t: t + runMs / 2, f: 940, d: 0.09, v: 0.2 });           // turn
+      events.push({ t: t + runMs, f: 1180, d: 0.13, v: 0.28 });             // back — start of recovery
+      t = t + runMs + RECOVERY;
+    }
+    events.push({ t: t - RECOVERY + 200, f: 660, d: 0.2, v: 0.24 });
+    return { events: events, marks: marks, total: t };
+  }
+
+  function beginYoyo() {
+    var plan = buildYoyo();
+    var base = ac.currentTime + 0.15;
+    plan.events.forEach(function (e) { beepAt(base + e.t / 1000, e.f, e.d, e.v); });
+    state = { kind: "yoyo", plan: plan, t0: performance.now() + 150, countIn: COUNT_IN };
+    paint("yoyo", "Get set", "5", "91 shuttles · 10 km/h start");
+    loop();
+  }
+
+  /* ── the interval modes ────────────────────────────────────────── */
   var WORK_1515 = 15000, REST_1515 = 15000, REPS_1515 = 6;
   var WORK_3015 = 30000, REST_3015 = 15000;
 
   function beginCut() {
-    state = { kind: "cut", next: 0, t0: 0, goUntil: 0, count: 0 };
+    state = { kind: "cut", next: 0, goUntil: 0, count: 0 };
     state.next = performance.now() + 1200 + Math.random() * 2000;
     paint("", "Get set", "—", "Beeps at random · 3–8s");
     loop();
   }
   function begin1515() {
-    state = { kind: "1515", phase: "work", until: 0, rep: 1, t0: performance.now() };
-    state.until = state.t0 + WORK_1515;
+    state = { kind: "1515", phase: "work", until: 0, rep: 1 };
+    state.until = performance.now() + WORK_1515;
     cue("go3");
     paint("work", "Work", "0:15", "Rep 1 of " + REPS_1515);
     loop();
   }
   function begin3015() {
-    state = { kind: "3015", phase: "work", until: 0, rep: 1, workMs: 0, t0: performance.now() };
-    state.until = state.t0 + WORK_3015;
+    state = { kind: "3015", phase: "work", until: 0, rep: 1, workMs: 0 };
+    state.until = performance.now() + WORK_3015;
     cue("go");
     paint("work", "Work", "0:30", "Rep 1");
     loop();
@@ -267,10 +336,9 @@
 
     if (state.kind === "cut") {
       if (state.goUntil && now < state.goUntil) {
-        var left = state.goUntil - now;
-        $ring.style.setProperty("--p", Math.min(100, (left / 1400) * 100));
+        $ring.style.setProperty("--p", Math.min(100, ((state.goUntil - now) / 1400) * 100));
         $clock.textContent = "GO";
-      } else if (state.goUntil && now >= state.goUntil) {
+      } else if (state.goUntil) {
         state.goUntil = 0;
         state.next = now + 3000 + Math.random() * 5000;
         paint("", "Shuffle", "—", "Cuts so far: " + state.count);
@@ -281,8 +349,40 @@
         cue("go");
         paint("go", "Cut", "GO", "Cut " + state.count);
       } else {
-        var toGo = state.next - now;
-        $clock.textContent = Math.ceil(toGo / 1000) + "s";
+        $clock.textContent = Math.ceil((state.next - now) / 1000) + "s";
+      }
+    }
+
+    if (state.kind === "yoyo") {
+      var el = now - state.t0;
+      if (el < state.countIn) {
+        var left = state.countIn - el;
+        $clock.textContent = String(Math.ceil(left / 1000));
+        if (left <= 3000) paint("go", "Get set", String(Math.ceil(left / 1000)), "Starting…");
+        return (raf = requestAnimationFrame(loop));
+      }
+      var marks = state.plan.marks, cur = null;
+      for (var i = 0; i < marks.length; i++) {
+        if (el >= marks[i].start && el < marks[i].recover) { cur = marks[i]; break; }
+      }
+      var last = marks[marks.length - 1];
+      if (!cur && el >= last.recover) { finishYoyo(last); return; }
+      if (cur) {
+        var dist = cur.n * SHUTTLE_M;
+        var kmh = cur.speed.toFixed(1);
+        if (el < cur.mid) {
+          var pct = ((el - cur.start) / (cur.mid - cur.start)) * 100;
+          $ring.style.setProperty("--p", Math.max(0, Math.min(100, pct)));
+          paint("yoyo", "Run out", dist + " m", "Shuttle " + cur.n + "/91 · " + kmh + " km/h");
+        } else if (el < cur.end) {
+          var pct2 = ((el - cur.mid) / (cur.end - cur.mid)) * 100;
+          $ring.style.setProperty("--p", Math.max(0, Math.min(100, pct2)));
+          paint("yoyo", "Run back", dist + " m", "Shuttle " + cur.n + "/91 · " + kmh + " km/h");
+        } else {
+          var leftR = cur.recover - el;
+          $ring.style.setProperty("--p", Math.max(0, Math.min(100, (leftR / RECOVERY) * 100)));
+          paint("rest", "Recover", fmt(leftR), dist + " m · jog to the far mark and back");
+        }
       }
     }
 
@@ -296,8 +396,7 @@
           state.phase = "rest"; state.until = now + REST_1515;
           cue("rest"); paint("rest", "Walk", fmt(REST_1515), "Rep " + state.rep + " of " + REPS_1515);
         } else if (state.rep >= REPS_1515) {
-          finish("Set complete", "Six reps done");
-          return;
+          finish("Set complete", "Six reps done"); return;
         } else {
           state.rep++; state.phase = "work"; state.until = now + WORK_1515;
           cue("go"); paint("work", "Work", fmt(WORK_1515), "Rep " + state.rep + " of " + REPS_1515);
@@ -325,6 +424,16 @@
     raf = requestAnimationFrame(loop);
   }
 
+  function finishYoyo(last) {
+    running = false;
+    cancelAnimationFrame(raf);
+    $ring.style.setProperty("--p", 100);
+    paint("done", "Full test", (last.n * SHUTTLE_M) + " m", "All 91 shuttles — that is the ceiling");
+    $start.textContent = "Go again";
+    $stop.hidden = true;
+    releaseWake();
+  }
+
   function finish(label, detail) {
     running = false;
     cancelAnimationFrame(raf);
@@ -339,23 +448,26 @@
   /* ── start / stop ─────────────────────────────────────────────── */
   function start() {
     initAudio();
+    if (!ac) { $rep.textContent = "This browser can't play audio"; return; }
+    if (ac.state === "suspended") ac.resume();
     running = true;
     $stop.hidden = false;
     $start.disabled = true;
     requestWake();
     if (MODE === "cut") beginCut();
+    else if (MODE === "yoyo") beginYoyo();
     else if (MODE === "1515") begin1515();
     else begin3015();
   }
   function stop() {
     running = false;
     cancelAnimationFrame(raf);
+    if (master) { try { master.disconnect(); } catch (e) {} }
+    if (ac) { master = ac.createGain(); master.gain.value = 1; master.connect(ac.destination); }
     reset();
     releaseWake();
   }
 
-  /* Screen wake lock: supported on Android Chrome and iOS 16.4+.
-     Silent no-op elsewhere — the note on the page covers it. */
   function requestWake() {
     try {
       if ("wakeLock" in navigator) {
