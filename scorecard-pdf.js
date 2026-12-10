@@ -41,22 +41,22 @@ window.M2FTPDF = (function () {
     function ord(n) { var v = n % 100, s = ["th","st","nd","rd"]; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
     function foot() {
       doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.25);
-      doc.line(M, H - 15, W - M, H - 15);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(5.8); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
-      doc.text("MARCO MUTHI PERFORMANCE", M, H - 10.6);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(5.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text("Epsom, Surrey   \u00b7   marco@officialm2ft.com   \u00b7   +44 7852 710207", M + 44, H - 10.6);
+      doc.line(M, H - 18.4, W - M, H - 18.4);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.7); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+      doc.text("MARCO MUTHI PERFORMANCE", M, H - 13.8);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.7); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text("Epsom, Surrey   \u00b7   marco@officialm2ft.com   \u00b7   +44 7852 710207", M + 44, H - 13.8);
       doc.setTextColor(HAIR[0] + 60, HAIR[1] + 66, HAIR[2] + 76);
-      doc.text(String(PAGE) + " \u00b7 " + TOT, W - M, H - 10.6, { align: "right" });
-      doc.setFont("helvetica", "bold"); doc.setFontSize(5.2);
+      doc.text(String(PAGE) + " \u00b7 " + TOT, W - M, H - 13.8, { align: "right" });
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.1);
       doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
-      doc.textWithLink("@m2football", M, H - 6.4, { url: "https://www.instagram.com/m2football" });
+      doc.textWithLink("@m2football", M, H - 9.4, { url: "https://www.instagram.com/m2football" });
       doc.setFont("helvetica", "normal"); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.textWithLink("m2performancetraining", M + 18, H - 6.4, { url: "https://www.instagram.com/m2performancetraining" });
-      doc.text("\u00b7", M + 46, H - 6.4);
-      doc.textWithLink("TikTok @m2football_", M + 50, H - 6.4, { url: "https://www.tiktok.com/@m2football_" });
-      doc.text("\u00b7", M + 82, H - 6.4);
-      doc.textWithLink("YouTube M2 Performance Training", M + 86, H - 6.4, { url: "https://www.youtube.com/@M2PerformanceTraining" });
+      doc.textWithLink("m2performancetraining", M + 18, H - 9.4, { url: "https://www.instagram.com/m2performancetraining" });
+      doc.text("\u00b7", M + 46, H - 9.4);
+      doc.textWithLink("TikTok @m2football_", M + 50, H - 9.4, { url: "https://www.tiktok.com/@m2football_" });
+      doc.text("\u00b7", M + 82, H - 9.4);
+      doc.textWithLink("YouTube M2 Performance Training", M + 86, H - 9.4, { url: "https://www.youtube.com/@M2PerformanceTraining" });
     }
     function wrap(str, w, size, lh, colour, style, indent) {
       doc.setFont("helvetica", style || "normal"); doc.setFontSize(size);
@@ -66,7 +66,7 @@ window.M2FTPDF = (function () {
       return lines.length;
     }
     function kick(str) {
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.2);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.0);
       doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
       doc.text(String(str).toUpperCase(), M, y); y += 9;
     }
@@ -83,7 +83,7 @@ window.M2FTPDF = (function () {
     }
     function lbl(str) {
       y += 2.6;
-      doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text(String(str).toUpperCase(), M, y); y += 5.2;
     }
     function hr(light) {
@@ -122,32 +122,32 @@ window.M2FTPDF = (function () {
     var BARS = [[127,212,255],[255,196,107],[255,143,208],[127,224,168]];
     BARS.forEach(function (b, i) {
       doc.setFillColor(b[0], b[1], b[2]);
-      doc.rect(W - 9, 58 + i * 46, 2.6, 34, "F");
+      doc.rect(W - 13.5, 58 + i * 46, 2.8, 34, "F");
     });
 
-    doc.setFont("helvetica", "bold"); doc.setFontSize(7.2);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.9);
     doc.setTextColor(127, 212, 255);
     doc.text("M2FT   \u00b7   MARCO MUTHI PERFORMANCE", M, 42);
 
     doc.setDrawColor(127, 212, 255); doc.setLineWidth(0.5);
     doc.line(M, 48, M + 26, 48);
 
-    doc.setFontSize(40); doc.setTextColor(242, 245, 248);
+    doc.setFontSize(40.0); doc.setTextColor(242, 245, 248);
     doc.text("THE MUTHI", M, 92);
     doc.text("ATHLETE", M, 112);
     doc.text("PROFILE", M, 132);
 
-    doc.setFont("helvetica", "normal"); doc.setFontSize(13);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(13.0);
     doc.setTextColor(170, 182, 198);
     doc.text("Seven measured, four coached.", M, 148);
 
     doc.setDrawColor(42, 49, 64); doc.setLineWidth(0.16);
     doc.line(M, 163, W - M, 163);
 
-    doc.setFont("helvetica", "bold"); doc.setFontSize(17);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(17.0);
     doc.setTextColor(242, 245, 248);
     doc.text(doc.splitTextToSize(p.head, CW - 14)[0], M, 178);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.4);
     doc.setTextColor(170, 182, 198);
     doc.text(FN + "   \u00b7   " + p.band + "   \u00b7   " + p.bandName, M, 190);
 
@@ -156,14 +156,14 @@ window.M2FTPDF = (function () {
     var bx = M;
     BARS.forEach(function (b, i) {
       doc.setFillColor(b[0], b[1], b[2]); doc.rect(bx, 208, 2.2, 17, "F");
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(b[0], b[1], b[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(b[0], b[1], b[2]);
       doc.text(NAMED[i][0], bx + 5.4, 213);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(5.8); doc.setTextColor(150, 162, 178);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.7); doc.setTextColor(150, 162, 178);
       doc.text(NAMED[i][1], bx + 5.4, 218);
       bx += (CW / 4);
     });
 
-    doc.setFont("helvetica", "normal"); doc.setFontSize(6.4);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.2);
     doc.setTextColor(140, 152, 168);
     var cov = doc.splitTextToSize("Every session in this plan is three exercises. Not four. Not five. The Key 3.", CW);
     cov.forEach(function (l, i) { doc.text(l, M, 231 + i * 3.4); });
@@ -173,21 +173,21 @@ window.M2FTPDF = (function () {
     doc.rect(M, 240, CW, 18.5, "F");
     doc.setFillColor(127, 212, 255);
     doc.rect(M, 240, 1.8, 18.5, "F");
-    doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.setTextColor(242, 245, 248);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.9); doc.setTextColor(242, 245, 248);
     doc.text("THE BEEP TIMER \u2014 FREE, NO APP NEEDED", M + 5.4, 246.4);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(170, 182, 198);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(170, 182, 198);
     doc.text("Your plan uses it for the timed runs and the reaction drills. Open it on your phone before you start.", M + 5.4, 251.4);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(127, 212, 255);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.1); doc.setTextColor(127, 212, 255);
     doc.textWithLink("m2ftperformance.com/beep", M + 5.4, 256.6, { url: BEEP });
 
     doc.setDrawColor(42, 49, 64); doc.line(M, H - 34, W - M, H - 34);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(170, 182, 198);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.3); doc.setTextColor(170, 182, 198);
     doc.text("MARCO MUTHI   \u00b7   EPSOM, SURREY   \u00b7   +44 7852 710207", M, H - 28.4);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(6.2); doc.setTextColor(120, 132, 150);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.0); doc.setTextColor(120, 132, 150);
     doc.text("marco@officialm2ft.com   \u00b7   Enhanced DBS   \u00b7   Public liability insured", M, H - 24.4);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(127, 212, 255);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.7); doc.setTextColor(127, 212, 255);
     doc.text("m" + "2ftperformance.com", W - M, H - 24.4, { align: "right" });
-    doc.setFont("helvetica", "bold"); doc.setFontSize(6); doc.setTextColor(127, 212, 255);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(127, 212, 255);
     doc.textWithLink("@m2football", M, H - 18.2, { url: "https://www.instagram.com/m2football" });
     doc.setFont("helvetica", "normal"); doc.setTextColor(168, 181, 199);
     doc.textWithLink("Instagram", M + 18, H - 18.2, { url: "https://www.instagram.com/m2football" });
@@ -213,12 +213,12 @@ window.M2FTPDF = (function () {
       "Where a published youth standard exists, it is named on the page and you are scored against it. Where it does not \u2014 the turn, and most girls' bands \u2014 the axis becomes your own baseline instead of an invented number. Every row tells you which one it is."]
     ].forEach(function (w) {
       if (y > LIMIT - 46) return;
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.3); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
       doc.text(w[0], M, y + 1.4);
       doc.setFontSize(9.8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
       doc.text(w[1], M + 10, y + 1.4);
       y += 6.4;
-      wrap(w[2], CW - 10, 7.9, 3.55, BODY, "normal", 10);
+      wrap(w[2], CW - 10, 8.4, 3.77, BODY, "normal", 10);
       y += 5.4;
     });
 
@@ -229,9 +229,9 @@ window.M2FTPDF = (function () {
        ["It is not a verdict.", "It measures four physical qualities. Not talent, not attitude, not coachability \u2014 and nobody should read it as any of those."],
        ["It is not a promise.", "Nothing here is guaranteed. The numbers move when the sessions happen, and only then."]
       ].forEach(function (r) {
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.1); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
         doc.text(r[0], M, y); y += 4.1;
-        wrap(r[1], CW - 8, 7.3, 3.25, MIST, "normal", 8);
+        wrap(r[1], CW - 8, 7.8, 3.47, MIST, "normal", 8);
         y += 2;
       });
     }
@@ -245,18 +245,18 @@ window.M2FTPDF = (function () {
     y += 1.6; rule(ACCENT, 34);
 
     lbl("What we read from your answers");
-    wrap(p.body, CW, 8.7, 3.85, BODY);
+    wrap(p.body, CW, 9.1, 4.03, BODY);
     lbl("What it's costing you");
     y += 0.6;
     wrap(p.cost, CW, 10.6, 4.5, TEXT, "bold");
     y += 1.2;
     lbl("What a questionnaire cannot tell you");
-    wrap(p.cant, CW, 8.7, 3.85, BODY);
+    wrap(p.cant, CW, 9.1, 4.03, BODY);
 
     y += 4;
     var nb = doc.splitTextToSize("Everything on this page is a prediction, not a measurement. It is built from what you told us \u2014 your age band, your position, your answers. The only way to know where you actually sit is to time you.", CW - 12);
     card(8.4 + nb.length * 3.6, ACCENT);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.1); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
     nb.forEach(function (l, i) { doc.text(l, M + 6.4, y + 5.6 + i * 3.6); });
     y += 10.6 + nb.length * 3.6;
 
@@ -271,9 +271,9 @@ window.M2FTPDF = (function () {
         ["Club training", p.trainLabel || "\u2014"]
       ];
       rows.forEach(function (r) {
-        doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text(String(r[0]).toUpperCase(), M, y + 2.2);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(8.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8.6); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
         doc.text(String(r[1]), M + 42, y + 2.2);
         y += 7.6;
         doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.12); doc.line(M, y - 1.4, W - M, y - 1.4);
@@ -318,7 +318,7 @@ window.M2FTPDF = (function () {
         var c2 = L.C[ax.marker].hex, q3 = pts[i];
         doc.setFillColor(c2[0], c2[1], c2[2]); doc.circle(q3[0], q3[1], 1.15, "F");
         var lp = pxy(i, 1.34);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(6.2);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.0);
         doc.setTextColor(ax.score == null ? MIST[0] : TEXT[0], ax.score == null ? MIST[1] : TEXT[1], ax.score == null ? MIST[2] : TEXT[2]);
         doc.text(ax.short, lp[0], lp[1] + 0.6, { align: "center" });
       });
@@ -326,16 +326,16 @@ window.M2FTPDF = (function () {
 
       /* marker key — the four colours the radar dots use, one line */
       var KEY = [["SPEED","cyan","10m + 30m"],["POWER","amber","jump + grip"],["AGILITY","magenta","turn + braking"],["ENGINE","green","repeat sprint"]];
-      doc.setFont("helvetica", "bold"); doc.setFontSize(5.1); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.0); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text("THE FOUR MARKERS", M, y + 1.4);
       var kx0 = M + 30;
       KEY.forEach(function (k) {
         var ck = L.C[k[0]].hex;
         doc.setFillColor(ck[0], ck[1], ck[2]); doc.rect(kx0, y - 0.2, 1.3, 3.0, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(5.6); doc.setTextColor(ck[0], ck[1], ck[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.5); doc.setTextColor(ck[0], ck[1], ck[2]);
         doc.text(k[0], kx0 + 3.2, y + 1.9);
         var w1 = doc.getTextWidth(k[0]);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(4.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(5.7); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text(k[2], kx0 + 3.2 + w1 + 2.0, y + 1.9);
         kx0 += 3.2 + w1 + 2.0 + doc.getTextWidth(k[2]) + 6.5;
       });
@@ -347,7 +347,7 @@ window.M2FTPDF = (function () {
       var rank = scoredA.slice().sort(function (a, b) { return a.score - b.score; }).slice(0, 2);
       if (rank.length) {
         var chipW = (CW - 5) / Math.max(2, rank.length), ch = 16.4;
-        doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text("YOUR TWO LIMITERS", M, y); y += 4.2;
         rank.forEach(function (ax, i) {
           var x0 = M + i * (chipW + 5), c = L.C[ax.marker].hex;
@@ -355,7 +355,7 @@ window.M2FTPDF = (function () {
           doc.setFillColor(c[0], c[1], c[2]); doc.rect(x0, y, 1.6, ch, "F");
           doc.setFont("helvetica", "bold"); doc.setFontSize(10.2); doc.setTextColor(c[0], c[1], c[2]);
           doc.text(ax.name.toUpperCase(), x0 + 5, y + 6.6);
-          doc.setFont("helvetica", "normal"); doc.setFontSize(6.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+          doc.setFont("helvetica", "normal"); doc.setFontSize(7.0); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
           doc.text(ord(Math.round(ax.score)) + " for age \u00b7 " + (ax.prov === "guide" ? "guide reference" : "published band"), x0 + 5, y + 11.2);
           doc.text("Priority for the next block.", x0 + 5, y + 14.6);
         });
@@ -366,17 +366,17 @@ window.M2FTPDF = (function () {
       PR.axes.forEach(function (ax) {
         if (y > LIMIT - 4) return;
         var c3 = L.C[ax.marker].hex;
-        doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
         doc.text(ax.name.toUpperCase(), M, y + 2);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text(ax.value ? String(ax.value) : "\u2014", M + 32, y + 2);
         var bx = M + 58, bw = 62;
         bar(bx, bw, ax.score == null ? 0 : ax.score / 100, c3);
         if (ax.score != null) {
-          doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(c3[0], c3[1], c3[2]);
+          doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(c3[0], c3[1], c3[2]);
           doc.text(String(Math.round(ax.score)), bx + bw + 4, y + 2.2);
         }
-        doc.setFont("helvetica", "normal"); doc.setFontSize(5.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(6.5); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text(ax.note || (ax.score == null ? "your own baseline" : ""), M + 32, y + 5.2);
         y += 7.4;
       });
@@ -420,27 +420,28 @@ window.M2FTPDF = (function () {
           : "Against the published figures for " + p.band + ", you sit ahead of the band average in " + ahead + " of the seven axes, level with it on " + even + ", and behind on " + behind + ". " + (behind ? "The ones behind are where the next block earns its money." : "Nothing here is a limitation \u2014 it just tells us what to protect."))
       : "";
 
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.2);
     var l1 = doc.splitTextToSize(line1, CW - 12);
     card(7.6 + l1.length * 3.5, ACCENT);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.7); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
     l1.forEach(function (l, i) { doc.text(l, M + 6.4, y + 5.4 + i * 3.5); });
     y += 9.6 + l1.length * 3.5;
 
     AXS.forEach(function (a) {
       if (y > LIMIT - 14) return;
       var c4 = L.C[a.marker].hex;
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.9); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
       doc.text(a.name.toUpperCase(), M, y + 2);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(6.6); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.3); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
       var mine = a.value ? String(a.value) : "\u2014";
       doc.text(mine, M + 34, y + 2);
-      doc.setFontSize(6.0); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.setFontSize(6.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text(TYP[a.k] ? ("band avg " + TYP[a.k]) : "no published standard", M + 50, y + 2);
       var bx2 = M + 84, bw2 = 52;
       bar(bx2, bw2, a.score == null ? 0 : a.score / 100, c4);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(c4[0], c4[1], c4[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.3); doc.setTextColor(c4[0], c4[1], c4[2]);
       doc.text(a.score == null ? "\u2014" : ("~" + Math.round(a.score) + "th"), bx2 + bw2 + 3, y + 2.2);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(5.7); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text(a.score == null ? "aim for the band average above" :
         (a.score >= 62 ? "ahead of the band average" : a.score < 38 ? "behind the band average" : "inside the normal spread"),
         M + 34, y + 5.4);
@@ -449,9 +450,10 @@ window.M2FTPDF = (function () {
     });
 
     y += 2;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.4);
     var dis = doc.splitTextToSize("How the estimates are made. Every published figure is a band average, not a percentile table. We turn your number into a position by assuming a spread around that average \u2014 15% for jumps and grip, 6% for the 10m split, 18% for the engine \u2014 and we tell you that rather than hiding it. A grassroots player will usually sit below an academy average, so being below it is normal and not a judgement. Your own retest in six weeks is worth more than any row on this page.", CW - 11);
     card(7.4 + dis.length * 3.3, [255,196,107]);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(6.3); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.1); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
     dis.forEach(function (l, i) { doc.text(l, M + 5.8, y + 5.2 + i * 3.3); });
     y += 9 + dis.length * 3.3;
 
@@ -466,12 +468,12 @@ window.M2FTPDF = (function () {
     var bandLines = doc.splitTextToSize("Your band (" + p.band + "): " + p.battery, CW - 12);
     var bh = 8.6 + bandLines.length * 3.5;
     card(bh, ACCENT);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
     doc.text("YOUR AGE BAND BATTERY", M + 6.4, y + 5.2);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
     bandLines.forEach(function (l, i) { doc.text(l, M + 6.4, y + 9.4 + i * 3.5); });
     y += bh + 5;
-    wrap("What we don't chase yet: " + p.dont, CW, 7.0, 3.1, MIST, "italic");
+    wrap("What we don't chase yet: " + p.dont, CW, 7.7, 3.41, MIST, "italic");
     y += 5;
 
     var AX = [
@@ -486,20 +488,20 @@ window.M2FTPDF = (function () {
     AX.forEach(function (a) {
       if (y > LIMIT - 9) return;
       var c = L.C[a[6]].hex;
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(c[0], c[1], c[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(c[0], c[1], c[2]);
       doc.text(a[0], M, y + 3.0);
       doc.setFontSize(9.8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
       doc.text(a[1], M + 8, y + 3.0);
       var nmW = doc.getTextWidth(a[1]);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(5.5); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text("\u00b7  " + a[2].toUpperCase(), M + 8 + nmW + 1.6, y + 2.9);
       y += 7.4;
-      wrap(a[3], CW - 8, 7.0, 2.75, BODY, "normal", 8);
+      wrap(a[3], CW - 8, 7.7, 3.02, BODY, "normal", 8);
       y += 0.7;
-      doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
-      wrap(a[4], CW - 13, 6.8, 2.65, [198, 208, 221], "normal", 12);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
+      wrap(a[4], CW - 13, 7.5, 2.92, [198, 208, 221], "normal", 12);
       doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
-      wrap(a[5], CW - 13, 6.8, 2.65, [198, 208, 221], "normal", 12);
+      wrap(a[5], CW - 13, 7.5, 2.92, [198, 208, 221], "normal", 12);
       y += 3.2;
     });
     anchor("Seven axes, one hour, the same way every time. That's what makes a number worth comparing.", ACCENT);
@@ -520,32 +522,32 @@ window.M2FTPDF = (function () {
       var bandLab = !isFinite(lessV) ? "recorded" :
         (lessV < 4 ? "Excellent" : lessV <= 5 ? "Good" : lessV <= 6 ? "Moderate" : "Poor");
       card(15, [255,143,208]);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text("YOUR SCORE", M + 6.4, y + 5.6);
-      doc.setFontSize(17); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.setFontSize(17.0); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
       doc.text(String(SCR.less), M + 6.4, y + 13.2);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(7.8); doc.setTextColor([255,143,208][0], [255,143,208][1], [255,143,208][2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.3); doc.setTextColor([255,143,208][0], [255,143,208][1], [255,143,208][2]);
       doc.text(bandLab.toUpperCase(), M + 30, y + 7.4);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
       doc.text("Padua scale \u00b7 under 4 excellent \u00b7 4\u20135 good \u00b7 5\u20136 moderate \u00b7 over 6 poor", M + 30, y + 11.4);
       doc.text("5 or more is the common flag to work on \u2014 a pattern to coach, not a verdict.", M + 30, y + 14.6);
       y += 18;
       if (SCR.faults && SCR.faults.length) {
-        doc.setFont("helvetica", "bold"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text("WHAT WE'D COACH FIRST", M, y); y += 4.4;
         SCR.faults.forEach(function (f) {
           if (y > LIMIT - 8) return;
           doc.setFillColor([255,143,208][0], [255,143,208][1], [255,143,208][2]);
           doc.circle(M + 1.2, y - 1.1, 0.85, "F");
-          wrap(f, CW - 6, 7.4, 3.25, BODY, "normal", 5);
+          wrap(f, CW - 6, 7.9, 3.47, BODY, "normal", 5);
           y += 0.8;
         });
       }
     } else {
       card(19, [255,143,208]);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
       doc.text("Not measured yet \u2014 and it is the first thing we do on the day.", M + 6.4, y + 7.2);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(6.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.3); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text("Stand on a 30cm box, jump forward half your height, land on both feet, then jump", M + 6.4, y + 11.8);
       doc.text("straight up. Three trials, filmed side-on. Count the errors.", M + 6.4, y + 15.2);
       y += 22;
@@ -556,22 +558,22 @@ window.M2FTPDF = (function () {
     var DEC = (N && N.DECEL && N.DECEL[p.band]) ? N.DECEL[p.band] : { approach: 20, mean: 7.93 };
     var decV = (NUMS.filter(function (q) { return q.k === "decel"; })[0] || {}).value;
     card(16, [255,143,208]);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.3); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
     doc.text("PROTOCOL FOR YOUR BAND", M + 6.4, y + 5.4);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
     doc.text("Sprint maximally through the gate, brake to a standstill. Measure gate to heel.", M + 6.4, y + 9.6);
     doc.text("Three trials, two minutes apart, shortest counts. " + DEC.approach + "m approach for your band.", M + 6.4, y + 13);
     y += 19;
 
     if (decV) {
       var dv = parseFloat(String(decV).replace(",", "."));
-      doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.7); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
       doc.text("You: " + decV + " m", M, y + 2);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text("Adult reference " + DEC.mean.toFixed(2) + " m \u00b7 shorter is better \u00b7 guide only", M + 40, y + 2);
       y += 7;
     } else {
-      doc.setFont("helvetica", "italic"); doc.setFontSize(6.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.setFont("helvetica", "italic"); doc.setFontSize(7.5); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text("Not measured yet. Adult reference for this distance is " + DEC.mean.toFixed(2) + " m \u2014 recorded as a guide.", M, y + 2);
       y += 7;
     }
@@ -589,11 +591,11 @@ window.M2FTPDF = (function () {
        ["Trunk folds forward", "The stop becomes a collapse. Braking distance grows and the turn gets slower the harder you arrive.", "Sprint to stop, chest up for two counts."]
       ].forEach(function (f, fi) {
         if (y > LIMIT - 24) return;
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8.0); doc.setTextColor(255, 143, 208);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(255, 143, 208);
         doc.text(f[0], M, y + 2.4);
         y += 5.6;
-        wrap(f[1], CW - 4, 7.0, 2.95, BODY);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(6.3); doc.setTextColor(127, 224, 168);
+        wrap(f[1], CW - 4, 7.7, 3.25, BODY);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.1); doc.setTextColor(127, 224, 168);
         doc.text("FIRST FIX  " + f[2].toUpperCase(), M, y + 1.2);
         y += 5.4;
         if (fi < 2) { y += 1.6; }
@@ -607,16 +609,16 @@ window.M2FTPDF = (function () {
     kick("Your week   \u00b7   colour = the marker");
     h1("One week, colour-coded.", 17);
     y += 1.2; rule(ACCENT, 30);
-    wrap("Built around your match on " + (p.matchLabel || "match day") + ". The colour tells you which marker that session trains. The day is placed so you're fresh for the one that matters \u2014 never a hard sprint the day before a game.", CW, 7.6, 3.4, MIST);
+    wrap("Built around your match on " + (p.matchLabel || "match day") + ". The colour tells you which marker that session trains. The day is placed so you're fresh for the one that matters \u2014 never a hard sprint the day before a game.", CW, 8.1, 3.62, MIST);
     y += 3.4;
 
     var keyW = CW / 4;
     L.ORDER.forEach(function (k, i) {
       var c = L.C[k].hex, x = M + i * keyW;
       doc.setFillColor(c[0], c[1], c[2]); doc.rect(x, y, keyW - 2, 8.2, "F");
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(INK[0], INK[1], INK[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(INK[0], INK[1], INK[2]);
       doc.text(L.C[k].colour.toUpperCase(), x + 2.4, y + 3.6);
-      doc.setFontSize(5.2);
+      doc.setFontSize(6.1);
       doc.text(L.C[k].name.toUpperCase(), x + 2.4, y + 6.6);
     });
     y += 11.6;
@@ -625,34 +627,34 @@ window.M2FTPDF = (function () {
       var rowH = 7.4;
       if (d.kind === "match") {
         doc.setFillColor(238, 245, 252); doc.rect(M, y, CW, rowH, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(INK[0], INK[1], INK[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.1); doc.setTextColor(INK[0], INK[1], INK[2]);
         doc.text(d.dayName.toUpperCase(), M + 3.2, y + 5.2);
-        doc.setFontSize(7.8);
+        doc.setFontSize(8.3);
         doc.text("MATCH DAY" + (p.kickOff ? "  \u00b7  " + p.kickOff : ""), M + 28, y + 5.2);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(6.6); doc.setTextColor(60, 72, 90);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.3); doc.setTextColor(60, 72, 90);
         doc.text("No training. Eat, hydrate, play.", W - M - 3.2, y + 5.2, { align: "right" });
       } else if (d.kind === "session") {
         var c = d.s.hex;
         doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]); doc.rect(M, y, CW, rowH, "F");
         doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y, 2.4, rowH, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.1); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
         doc.text(d.dayName.toUpperCase(), M + 4.6, y + 5.2);
         doc.setTextColor(c[0], c[1], c[2]);
         doc.text(d.s.colour.toUpperCase() + " \u00b7 " + L.C[d.s.marker].name.toUpperCase(), M + 28, y + 5.2);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
         doc.text(d.s.time + "  \u00b7  " + d.s.dose, W - M - 3.2, y + 5.2, { align: "right" });
       } else if (d.kind === "club") {
         doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.16);
         doc.rect(M, y, CW, rowH);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.1); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text(d.dayName.toUpperCase(), M + 4.6, y + 5.2);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(6.8);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.5);
         doc.text("Club training \u2014 it counts as load, we don't add on top", M + 28, y + 5.2);
       } else {
         doc.setFillColor(12, 14, 20); doc.rect(M, y, CW, rowH, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(HAIR[0] + 40, HAIR[1] + 46, HAIR[2] + 56);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.1); doc.setTextColor(HAIR[0] + 40, HAIR[1] + 46, HAIR[2] + 56);
         doc.text(d.dayName.toUpperCase(), M + 4.6, y + 5.2);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(6.8);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.5);
         doc.text("Rest \u2014 or light movement", M + 28, y + 5.2);
       }
       y += rowH + 1.1;
@@ -695,20 +697,20 @@ window.M2FTPDF = (function () {
       doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]);
       doc.rect(M, y, CW, hN, "F");
       doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y, 2, hN, "F");
-      doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(c[0], c[1], c[2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.7); doc.setTextColor(c[0], c[1], c[2]);
       doc.text(s.dayName.toUpperCase() + "  \u00b7  " + L.C[s.marker].name.toUpperCase() + "  \u00b7  THE KEY 3", M + 5.4, y + 5.4);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text(items.length + " EXERCISES  \u00b7  ABOUT " + (s.mins || "") + " MIN", W - M - 3.4, y + 5.4, { align: "right" });
       var IMW = 62, IMH = 25.2, IMX = M + CW - IMW - 5.2;
       var yy = y + 11.2;
       lines.forEach(function (L2, i) {
-        doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(c[0], c[1], c[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(c[0], c[1], c[2]);
         doc.text(String(i + 1), M + 5.6, yy);
-        doc.setFontSize(8.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.setFontSize(8.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
         doc.text(doc.splitTextToSize(L2.it.title, L2.img ? inner - IMW - 12 : inner - 8)[0], M + 10.4, yy);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(5.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(6.5); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text((L2.it.dose + "  \u00b7  " + L2.it.time + "  \u00b7  " + L2.it.kit).toUpperCase(), M + 10.4, yy + 3.4);
-        doc.setFontSize(6.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+        doc.setFontSize(7.6); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
         var ty = yy + 7.2;
         L2.sl.forEach(function (l) { doc.text(l, M + 10.4, ty); ty += 3.0; });
         if (L2.img) {
@@ -718,12 +720,12 @@ window.M2FTPDF = (function () {
           doc.addImage(p.img[L2.it.title], "PNG", IMX, yy, IMW, IMH);
         }
         if (L2.nl.length) {
-          doc.setFont("helvetica", "italic"); doc.setFontSize(6.2);
+          doc.setFont("helvetica", "italic"); doc.setFontSize(7.0);
           doc.setTextColor(255, 196, 107);
           L2.nl.forEach(function (l) { doc.text(l, M + 10.4, ty); ty += 2.8; });
         }
         if (/beep/i.test(L2.it.kit + " " + L2.it.steps)) {
-          doc.setFont("helvetica", "bold"); doc.setFontSize(6.1);
+          doc.setFont("helvetica", "bold"); doc.setFontSize(6.9);
           doc.setTextColor(127, 212, 255);
           doc.textWithLink("Open the timer \u2192 m2ftperformance.com/beep", M + 10.4, ty, { url: BEEP });
           ty += 2.9;
@@ -740,9 +742,9 @@ window.M2FTPDF = (function () {
        ["Two sessions done beats four planned.", "Miss one? Do the next in order. The order is the programme."],
        ["Pain is not a training variable.", "Anything sharp, tell us and the session changes."]]
       .forEach(function (r) {
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.9); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
         doc.text("\u2014  " + r[0], M, y); y += 4;
-        wrap(r[1], CW - 6, 6.9, 3.1, MIST, "normal", 6);
+        wrap(r[1], CW - 6, 7.6, 3.41, MIST, "normal", 6);
         y += 1;
       });
     }
