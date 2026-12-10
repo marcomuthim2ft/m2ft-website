@@ -494,13 +494,15 @@ window.M2FTPDF = (function () {
       [["Same surface, same shoes.", "A 30m on grass in trainers and a 30m on a 4G pitch in boots are not the same test."],
        ["Same time of day, same warm-up.", "Late afternoon is when most players are at their best. Do not retest at 8am after a match."],
        ["Best of three, always.", "One sprint is a rumour. Three is a number."],
-       ["Never the day after a match.", "Forty-eight hours clear, minimum. Tired legs is the most common reason a retest looks like a decline."]
+       ["Never the day after a match.", "Forty-eight hours clear, minimum. Tired legs is the most common reason a retest looks like a decline."],
+       ["Same person counting.", "If Marco timed you the first time, Marco times you the second. A different hand on the stopwatch is a different test."],
+       ["Log it the same day, not the same week.", "Memory edits itself towards the story you want. Write the number down on the day."]
       ].forEach(function (r) {
         if (y > LIMIT - 10) return;
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-        doc.text("\u2014  " + r[0], M, y); y += 3.9;
-        wrap(r[1], CW - 8, 7.2, 3.2, MIST, "normal", 7);
-        y += 1.5;
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.0); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text("\u2014  " + r[0], M, y); y += 4.4;
+        wrap(r[1], CW - 8, 7.9, 3.5, MIST, "normal", 7);
+        y += 2.2;
       });
       y += 2;
     }
@@ -803,6 +805,8 @@ window.M2FTPDF = (function () {
         lines.push({ it: it, sl: sl, nl: nl, img: hasImg, h: ih });
         hN += ih;
       });
+      var free = (LIMIT - 2) - y;
+      if (hN < free - 14) y += Math.min(38, (free - hN) / 2);
       doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]);
       doc.rect(M, y, CW, hN, "F");
       doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y, 2, hN, "F");
@@ -810,7 +814,7 @@ window.M2FTPDF = (function () {
       doc.text(s.dayName.toUpperCase() + "  \u00b7  " + L.C[s.marker].name.toUpperCase() + "  \u00b7  THE KEY 3", M + 5.4, y + 5.4);
       doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text(items.length + " EXERCISES  \u00b7  ABOUT " + (s.mins || "") + " MIN", W - M - 3.4, y + 5.4, { align: "right" });
-      var IMW = 62, IMH = 25.2, IMX = M + CW - IMW - 5.2;
+      var IMW = 68, IMH = 27.6, IMX = M + CW - IMW - 5.2;
       var yy = y + 11.2;
       lines.forEach(function (L2, i) {
         doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(c[0], c[1], c[2]);
