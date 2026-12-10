@@ -136,6 +136,20 @@
     .sesscard .snote{font-size:.76rem;font-style:italic;color:rgb(255,196,107);margin-top:.5rem;line-height:1.5}
     .sesscard .srole{font-size:.72rem;color:var(--mist);margin-top:.45rem;font-style:italic}
 </style>
+<style id="k3css">
+.sesshead{margin-bottom:0}
+.k3lede{color:var(--mist);font-size:.92rem;line-height:1.55;margin:.2rem 0 1.1rem;max-width:46ch}
+.k3tag{font-family:var(--font-body);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);border:1px solid var(--line);border-radius:100px;padding:.2rem .5rem;vertical-align:middle;margin-left:.45rem;font-weight:600}
+.k3list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.15rem}
+.k3item{display:grid;grid-template-columns:26px 1fr;gap:.7rem;padding:.95rem 0;border-top:1px solid var(--line)}
+.k3item:first-child{border-top:0;padding-top:.5rem}
+.k3n{font-family:var(--font-display);font-size:.72rem;letter-spacing:.06em;color:var(--mist);padding-top:.15rem}
+.k3body p{margin:.4rem 0 0;color:var(--text);font-size:.9rem;line-height:1.6;opacity:.86}
+.k3t{font-family:var(--font-display);font-size:1rem;letter-spacing:-.01em;color:var(--text);line-height:1.25}
+.k3meta{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-top:.32rem}
+.k3note{font-size:.8rem;line-height:1.5;color:var(--accent);opacity:.8;margin-top:.45rem}
+@media(max-width:430px){.k3item{grid-template-columns:20px 1fr;gap:.55rem}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -664,15 +678,30 @@
             else return;
         }
         if (!plan || !plan.plan || !plan.plan.length) { host.innerHTML = ''; return; }
-        var out = '<h3>Your sessions \u2014 what to actually do</h3>';
+        var out = '<h3>Your sessions \u2014 The Key 3</h3>'
+            + '<p class="k3lede">Every session is three exercises. Not four, not five. Do them in order, then stop \u2014 the third one is the one that makes the other two count.</p>';
         plan.plan.forEach(function (s) {
+            var items = s.items || [];
+            if (!items.length) items = [{ title: s.title, dose: s.dose, time: s.time, kit: s.kit, steps: s.steps, note: s.bandNote }];
+            var list = '';
+            items.forEach(function (it, i) {
+                list += '<li class="k3item">'
+                    + '<div class="k3n">' + (i + 1) + '</div>'
+                    + '<div class="k3body">'
+                    + '<div class="k3t">' + it.title + '</div>'
+                    + '<div class="k3meta">' + it.dose + ' &middot; ' + it.time + ' &middot; ' + it.kit + '</div>'
+                    + '<p>' + it.steps + '</p>'
+                    + (it.note ? '<div class="k3note">' + it.note + '</div>' : '')
+                    + '</div></li>';
+            });
             out += '<div class="sesscard">'
-                + '<div><div class="sday" style="color:rgb(' + s.hex.join(',') + ')">' + s.dayName + ' \u00b7 ' + s.colour + '</div>'
-                + '<h4>' + s.title + '</h4>'
-                + '<div class="smeta">' + s.dose + ' &middot; ' + s.time + ' &middot; ' + s.kit + '</div>'
-                + '<p>' + s.steps + '</p>'
-                + (s.bandNote ? '<div class="snote">' + s.bandNote + '</div>' : '')
-                + '<div class="srole">' + s.role + '</div></div></div>';
+                + '<div class="sesshead">'
+                + '<div class="sday" style="color:rgb(' + s.hex.join(',') + ')">' + s.dayName + ' \u00b7 ' + s.colour + '</div>'
+                + '<h4>' + (s.markerName || s.marker) + ' <span class="k3tag">The Key 3</span></h4>'
+                + '<div class="smeta">Three exercises &middot; about ' + (s.mins || '') + ' min</div>'
+                + '</div>'
+                + '<ol class="k3list">' + list + '</ol>'
+                + '<div class="srole">' + s.role + '</div></div>';
         });
         host.innerHTML = out;
     }

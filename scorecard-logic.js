@@ -2,7 +2,7 @@
    Used by scorecard.html AND by audit.mjs so the audit tests the real thing. */
 (function (root) {
   var C = {
-    SPEED:   { name: "Sprint",  colour: "Cyan",    hex: [127, 212, 255] },
+    SPEED:   { name: "Speed",  colour: "Cyan",    hex: [127, 212, 255] },
     POWER:   { name: "Power",   colour: "Amber",   hex: [255, 196, 107] },
     AGILITY: { name: "Agility", colour: "Magenta", hex: [255, 143, 208] },
     ENGINE:  { name: "Engine",  colour: "Green",   hex: [127, 224, 168] },
@@ -251,6 +251,24 @@
   }
   var NEED = { SPEED: 4, ENGINE: 3, AGILITY: 2, POWER: 1 };
 
+  /* ---------- THE KEY 3 ----------
+     Every training session is exactly three exercises, never more.
+     A marker's pool is 3-4 drills; we take three of them, in the
+     order the library was written (which is a progression), and
+     slide the window weekly so a 4-deep pool gives three different
+     sessions across three weeks. A 3-deep pool is the session. */
+  function key3(band, marker, venue, rot) {
+    var pool = (EXB[band] || EXB.Adult)[marker] || EXB.Adult[marker];
+    var elig = pool.filter(function (d) { return d.v === "any" || d.v === venue; });
+    if (elig.length < 3) elig = pool.slice();
+    if (elig.length <= 3) return elig.slice();
+    var n = elig.length;
+    var start = ((rot || 0) % n + n) % n;
+    var out = [];
+    for (var i = 0; i < 3; i++) out.push(elig[(start + i) % n]);
+    return out;
+  }
+
   function planWeek(ans) {
     var md = (typeof ans.matchDay === "number") ? ans.matchDay : 5;
     var free = (ans.freeDays && ans.freeDays.length) ? ans.freeDays.slice() : [1, 3, 6];
@@ -303,9 +321,16 @@
         text = { v: text.v, title: text.title + " (keeper)", kit: text.kit,
                  steps: text.steps, dose: text.dose, time: text.time, note: text.note };
       }
+      var trio = key3(ans.band, marker, venue, rot).map(function (d) {
+        return { v: d.v, title: isGK ? d.title + " (keeper)" : d.title, kit: d.kit,
+                 steps: d.steps, dose: d.dose, time: d.time, note: d.note || "" };
+      });
+      var mins = 0;
+      trio.forEach(function (it) { mins += parseInt(it.time, 10) || 0; });
       plan.push({
         day: slot.day, dayName: DAYS[slot.day], off: slot.off, q: slot.q,
-        marker: marker, colour: C[marker].colour, hex: C[marker].hex,
+        marker: marker, markerName: C[marker].name, colour: C[marker].colour, hex: C[marker].hex,
+        items: trio, mins: mins, count: trio.length,
         title: text.title, steps: text.steps, dose: text.dose, time: text.time, kit: text.kit, bandNote: text.note || "",
         role: slot.off === -1 ? "Sharp and short — the day before" : slot.off === 1 ? "Flush the legs — the day after" : slot.off === -2 || slot.off === -3 ? "Freshest legs of the week — the session that matters" : "Away from the match — full effort"
       });
@@ -348,7 +373,7 @@
   }
 
   var api = { C: C, ORDER: ORDER, BAND: BAND, HEAD: HEAD, BODY: BODY, COST: COST, CANT: CANT,
-              EX: EXB, EXB: EXB, DAYS: DAYS, diagnose: diagnose, planWeek: planWeek, UNK: UNK, NEED: NEED };
+              EX: EXB, EXB: EXB, DAYS: DAYS, key3: key3, diagnose: diagnose, planWeek: planWeek, UNK: UNK, NEED: NEED };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.M2FTLogic = api;
 })(typeof window !== "undefined" ? window : globalThis);

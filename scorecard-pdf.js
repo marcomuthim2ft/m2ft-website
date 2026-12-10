@@ -10,6 +10,7 @@ window.M2FTPDF = (function () {
 
   function build(p) {
     var L = window.M2FTLogic;
+    TOT = (p && p.plan && p.plan.length > 2) ? 7 : 6;
     var jsPDF = window.jspdf.jsPDF;
     var doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
     var W = 210, H = 297, M = 16, CW = W - M * 2, y = 0;
@@ -453,30 +454,45 @@ window.M2FTPDF = (function () {
     y += 1.2; rule(ACCENT, 30);
     y += 1;
 
-    p.plan.forEach(function (s) {
-      if (y > LIMIT - 30) return;
+    p.plan.forEach(function (s, si) {
+      if (si === 2) { foot(); newPage(); kick("The sessions themselves"); h1("The Key 3, continued.", 15); y += 1.2; rule(ACCENT, 26); y += 1; }
       var c = s.hex;
+      var items = s.items || [{ title: s.title, dose: s.dose, time: s.time, kit: s.kit, steps: s.steps, note: s.bandNote }];
+      var inner = CW - 13;
+      var hN = 15.5;
+      var lines = [];
+      items.forEach(function (it) {
+        var sl = doc.splitTextToSize(it.steps, inner - 4);
+        var nl = it.note ? doc.splitTextToSize(it.note, inner - 4) : [];
+        lines.push({ it: it, sl: sl, nl: nl, h: 12 + sl.length * 3.0 + nl.length * 2.8 });
+        hN += 12 + sl.length * 3.0 + nl.length * 2.8;
+      });
       doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]);
-      var stepsN = doc.splitTextToSize(s.steps, CW - 12).length;
-      var noteN = s.bandNote ? doc.splitTextToSize(s.bandNote, CW - 12).length : 0;
-      var boxH = 21 + stepsN * 3.15 + noteN * 2.9;
-      doc.rect(M, y, CW, boxH, "F");
-      doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y, 2, boxH, "F");
+      doc.rect(M, y, CW, hN, "F");
+      doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y, 2, hN, "F");
       doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(c[0], c[1], c[2]);
-      doc.text(s.dayName.toUpperCase() + "  \u00b7  " + L.C[s.marker].name.toUpperCase(), M + 5.4, y + 5.6);
-      doc.setFontSize(9); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-      doc.text(doc.splitTextToSize(s.title, CW - 12)[0], M + 5.4, y + 10.6);
+      doc.text(s.dayName.toUpperCase() + "  \u00b7  " + L.C[s.marker].name.toUpperCase() + "  \u00b7  THE KEY 3", M + 5.4, y + 5.4);
       doc.setFont("helvetica", "normal"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text((s.dose + "  \u00b7  " + s.time + "  \u00b7  " + s.kit).toUpperCase(), M + 5.4, y + 14.6);
-      doc.setFontSize(7.1); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-      var sl = doc.splitTextToSize(s.steps, CW - 12);
-      sl.forEach(function (l, i) { doc.text(l, M + 5.4, y + 19.4 + i * 3.15); });
-      var yy = y + 19.4 + sl.length * 3.15;
-      if (s.bandNote) {
-        doc.setFont("helvetica", "italic"); doc.setFontSize(6.4); doc.setTextColor([255,196,107][0], [255,196,107][1], [255,196,107][2]);
-        doc.splitTextToSize(s.bandNote, CW - 12).forEach(function (l, i) { doc.text(l, M + 5.4, yy + i * 2.9); });
-      }
-      y += boxH + 3;
+      doc.text(items.length + " EXERCISES  \u00b7  ABOUT " + (s.mins || "") + " MIN", W - M - 3.4, y + 5.4, { align: "right" });
+      var yy = y + 11.2;
+      lines.forEach(function (L2, i) {
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(c[0], c[1], c[2]);
+        doc.text(String(i + 1), M + 5.6, yy);
+        doc.setFontSize(8.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text(doc.splitTextToSize(L2.it.title, inner - 8)[0], M + 10.4, yy);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(5.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text((L2.it.dose + "  \u00b7  " + L2.it.time + "  \u00b7  " + L2.it.kit).toUpperCase(), M + 10.4, yy + 3.4);
+        doc.setFontSize(6.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+        var ty = yy + 7.2;
+        L2.sl.forEach(function (l) { doc.text(l, M + 10.4, ty); ty += 3.0; });
+        if (L2.nl.length) {
+          doc.setFont("helvetica", "italic"); doc.setFontSize(6.2);
+          doc.setTextColor(255, 196, 107);
+          L2.nl.forEach(function (l) { doc.text(l, M + 10.4, ty); ty += 2.8; });
+        }
+        yy += L2.h;
+      });
+      y += hN + 2.6;
     });
 
     if (y < LIMIT - 26) {
