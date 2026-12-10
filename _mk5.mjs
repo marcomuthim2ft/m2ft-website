@@ -19,7 +19,15 @@ const doc = ctx.window.M2FTPDF.build({
   head: dx.head, body: dx.body, cost: dx.cost, cant: dx.cant,
   bandName: dx.bandName, posName: dx.posName, level:'Academy',
   plan: plan.plan, week: plan.week, dropped: plan.dropped, nums:[],
-  img:{ 'Drop jump from a low box': 'data:image/png;base64,' + fs.readFileSync('img/drills/drop-jump.png').toString('base64') },
+  img: (() => {
+    const man = JSON.parse(fs.readFileSync('/home/user/workspace/stick/out2/manifest.json','utf8'));
+    const o = {};
+    for (const [title, info] of Object.entries(man)) {
+      const fp = `img/drills/${info.file}.png`;
+      if (fs.existsSync(fp)) o[title] = 'data:image/png;base64,' + fs.readFileSync(fp).toString('base64');
+    }
+    return o;
+  })(),
   profile:{ axes:[], scored:0, counted:0, index:null }
 });
 const out = doc.output('arraybuffer');
