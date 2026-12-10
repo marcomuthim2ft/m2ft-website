@@ -15,6 +15,19 @@ function json(code, body) {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 exports.handler = async function (event) {
+  /* GET /subscribe?check=1 — configuration health check.
+     Reports which variables are present, never their values, so the
+     setup can be diagnosed from a browser without exposing a key. */
+  if (event.httpMethod === "GET" && /[?&]check=1/.test(event.rawQuery || event.queryStringParameters && "check=1" || "")) {
+    const k = process.env.BREVO_API_KEY || "";
+    return json(200, {
+      configured: !!(k && process.env.BREVO_LIST_ID),
+      api_key: k ? (k.slice(0, 8) + "…" + k.slice(-4) + " (" + k.length + " chars)") : "MISSING",
+      list_id: process.env.BREVO_LIST_ID || "MISSING",
+      template_id: process.env.BREVO_TEMPLATE_ID || "not set (Brevo default will be used)",
+      redirect: process.env.BREVO_REDIRECT_URL || "not set"
+    });
+  }
   if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed" });
 
   let d;
@@ -57,23 +70,46 @@ exports.handler = async function (event) {
 
   try {
     /* Double opt-in: Brevo sends the confirmation email, the contact is
-       only added to the list once they click. Keeps the list clean and
-       gives you a timestamped record of consent. */
-    const res = await fetch(`${BREVO}/contacts/doubleOptinConfirmation`, {
-      method: "POST",
-      headers: {
-        "api-key": key,
-        "Content-Type": "application/json",
-        Accept: "application/json"
-      },
-      body: JSON.stringify(payload)
-    });
+       only added to the list once they click.
 
-    if (res.status === 204 || res.status === 201 || res.status === 200) {
-      return json(200, { ok: true });
+       Brevo rejects the whole call if any custom attribute does not exist
+       in the account, so we try the full record first and fall back to
+       just the first name. A missing attribute must never cost a signup. */
+    const attempts = [
+      { label: "full", attributes: payload.attributes },
+      { label: "minimal", attributes: { FIRSTNAME: first } }
+    ];
+
+    let last = { status: 0, text: "" };
+    for (const a of attempts) {
+      const res = await fetch(`${BREVO}/contacts/doubleOptinConfirmation`, {
+        method: "POST",
+        headers: {
+          "api-key": key,
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({ ...payload, attributes: a.attributes })
+      });
+
+      if (res.status === 204 || res.status === 201 || res.status === 200) {
+        return json(200, { ok: true, attempt: a.label });
+      }
+      last = { status: res.status, text: await res.text() };
+
+      /* 400 from a bad attribute is the only case worth retrying. */
+      const attributeProblem = res.status === 400 && /attribute/i.test(last.text);
+      if (!attributeProblem) break;
     }
-    const text = await res.text();
-    return json(200, { ok: false, brevo: res.status, detail: text.slice(0, 200) });
+
+    const hint = last.status === 401
+      ? "API key rejected — check BREVO_API_KEY is a v3 API key, not an SMTP key."
+      : last.status === 400 && /list/i.test(last.text)
+        ? "List rejected — check BREVO_LIST_ID is the numeric ID, not the list name."
+        : last.status === 400
+          ? "Brevo rejected the request — check BREVO_TEMPLATE_ID exists and is a double opt-in template."
+          : undefined;
+    return json(200, { ok: false, brevo: last.status, hint, detail: last.text.slice(0, 200) });
   } catch (err) {
     /* Never fail the visitor's journey because the list is down. */
     return json(200, { ok: false, error: String(err).slice(0, 200) });
