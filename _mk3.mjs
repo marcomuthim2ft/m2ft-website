@@ -11,9 +11,13 @@ vm.runInContext(fs.readFileSync('norms.js','utf8'), ctx);
 const L = ctx.window.M2FTLogic;
 ctx.window.M2FTLogic = L;
 vm.runInContext(fs.readFileSync('scorecard-pdf.js','utf8'), ctx);
-const plan = L.planWeek({ band:'15–16', matchDay:5, freeDays:[1,3,6], venue:'pitch', weak:'SPEED', pos:'WIDE', rotation:0 });
+const ans = { band:'15–16', matchDay:5, freeDays:[1,3,6], venue:'pitch', weak:'SPEED', pos:'WIDE', rotation:0 };
+const plan = L.planWeek(ans);
+const dx = L.diagnose(ans);
 const doc = ctx.window.M2FTPDF.build({
-  band:'15–16', sex:'M', pos:'WIDE', weak:'SPEED',
+  band:'15–16', sex:'M', pos:'WIDE', weak:'SPEED', first:'Sam',
+  head: dx.head, body: dx.body, cost: dx.cost, cant: dx.cant,
+  bandName: dx.bandName, posName: dx.posName, level:'Academy',
   plan: plan.plan, week: plan.week, dropped: plan.dropped, nums:[],
   profile:{ axes:[], scored:0, counted:0, index:null }
 });

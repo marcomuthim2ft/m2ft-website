@@ -10,7 +10,7 @@ window.M2FTPDF = (function () {
 
   function build(p) {
     var L = window.M2FTLogic;
-    TOT = (p && p.plan && p.plan.length > 2) ? 7 : 6;
+    TOT = (p && p.plan && p.plan.length > 2) ? 8 : 7;
     var jsPDF = window.jspdf.jsPDF;
     var doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
     var W = 210, H = 297, M = 16, CW = W - M * 2, y = 0;
@@ -88,8 +88,73 @@ window.M2FTPDF = (function () {
       }
     }
 
-    /* ══ PAGE 1 — DIAGNOSIS ══ */
-    PAGE = 1; bg(); y = M + 8;
+
+    /* ══ COVER ══ */
+    PAGE = 1; bg();
+    doc.setFillColor(INK[0], INK[1], INK[2]); doc.rect(0, 0, W, H, "F");
+
+    /* four marker bars down the right edge */
+    var BARS = [[127,212,255],[255,196,107],[255,143,208],[127,224,168]];
+    BARS.forEach(function (b, i) {
+      doc.setFillColor(b[0], b[1], b[2]);
+      doc.rect(W - 9, 58 + i * 46, 2.6, 34, "F");
+    });
+
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.2);
+    doc.setTextColor(127, 212, 255);
+    doc.text("M2FT   \u00b7   MARCO MUTHI PERFORMANCE", M, 42);
+
+    doc.setDrawColor(127, 212, 255); doc.setLineWidth(0.5);
+    doc.line(M, 48, M + 26, 48);
+
+    doc.setFontSize(40); doc.setTextColor(242, 245, 248);
+    doc.text("THE MUTHI", M, 92);
+    doc.text("ATHLETE", M, 112);
+    doc.text("PROFILE", M, 132);
+
+    doc.setFont("helvetica", "normal"); doc.setFontSize(13);
+    doc.setTextColor(170, 182, 198);
+    doc.text("Seven measured, four coached.", M, 148);
+
+    doc.setDrawColor(42, 49, 64); doc.setLineWidth(0.16);
+    doc.line(M, 163, W - M, 163);
+
+    doc.setFont("helvetica", "bold"); doc.setFontSize(17);
+    doc.setTextColor(242, 245, 248);
+    doc.text(doc.splitTextToSize(p.head, CW - 14)[0], M, 178);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+    doc.setTextColor(170, 182, 198);
+    doc.text((p.first || "Player") + "   \u00b7   " + p.band + "   \u00b7   " + p.bandName, M, 190);
+
+    /* the four colours, named */
+    var NAMED = [["SPEED","10m + 30m"],["POWER","jump + grip"],["AGILITY","turn + braking"],["ENGINE","repeat sprint"]];
+    var bx = M;
+    BARS.forEach(function (b, i) {
+      doc.setFillColor(b[0], b[1], b[2]); doc.rect(bx, 208, 2.2, 17, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(b[0], b[1], b[2]);
+      doc.text(NAMED[i][0], bx + 5.4, 213);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(5.8); doc.setTextColor(150, 162, 178);
+      doc.text(NAMED[i][1], bx + 5.4, 218);
+      bx += (CW / 4);
+    });
+
+    doc.setFont("helvetica", "normal"); doc.setFontSize(6.4);
+    doc.setTextColor(140, 152, 168);
+    var cov = doc.splitTextToSize("Every session in this plan is three exercises. Not four. Not five. The Key 3.", CW);
+    cov.forEach(function (l, i) { doc.text(l, M, 238 + i * 3.4); });
+
+    doc.setDrawColor(42, 49, 64); doc.line(M, H - 40, W - M, H - 40);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(170, 182, 198);
+    doc.text("MARCO MUTHI   \u00b7   EPSOM, SURREY   \u00b7   +44 7852 710207", M, H - 33);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(6.2); doc.setTextColor(120, 132, 150);
+    doc.text("marco@officialm2ft.com   \u00b7   Enhanced DBS   \u00b7   Public liability insured", M, H - 28.4);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(127, 212, 255);
+    doc.text("m" + "2ftperformance.com", W - M, H - 28.4, { align: "right" });
+
+    doc.addPage();
+
+    /* ══ PAGE 2 — DIAGNOSIS ══ */
+    PAGE = 2; bg(); y = M + 8;
     kick("Player profile   \u00b7   " + (p.first || "Player") + "   \u00b7   " + p.band + "   \u00b7   " + p.bandName);
     h1(p.head, 19);
     y += 1.6; rule(ACCENT, 34);
