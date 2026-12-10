@@ -202,7 +202,7 @@ window.M2FTPDF = (function () {
     kick("Before the numbers");
     h1("Why a profile. Not an opinion.", 19);
     y += 1.2; rule(ACCENT, 30);
-    wrap("Every coach who watches a player forms a view inside ninety seconds. That view is worth something \u2014 but it cannot be compared with another player, and it cannot be repeated in six weeks to see whether the training worked. This is that view, made measurable.", CW, 8.4, 3.7, BODY);
+    wrap("Every coach who watches a player forms a view inside ninety seconds. That view is worth something \u2014 but it cannot be compared with another player, and it cannot be repeated in six weeks to see whether the training worked. This is that view, made measurable.", CW, 9.2, 4.05, BODY);
     y += 5.5;
 
     [["01", "WHAT A CLUB IS ACTUALLY WATCHING",
@@ -218,7 +218,7 @@ window.M2FTPDF = (function () {
       doc.setFontSize(9.8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
       doc.text(w[1], M + 10, y + 1.4);
       y += 6.4;
-      wrap(w[2], CW - 10, 8.4, 3.77, BODY, "normal", 10);
+      wrap(w[2], CW - 10, 9.2, 4.13, BODY, "normal", 10);
       y += 5.4;
     });
 
@@ -231,9 +231,28 @@ window.M2FTPDF = (function () {
       ].forEach(function (r) {
         doc.setFont("helvetica", "bold"); doc.setFontSize(8.1); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
         doc.text(r[0], M, y); y += 4.1;
-        wrap(r[1], CW - 8, 7.8, 3.47, MIST, "normal", 8);
+        wrap(r[1], CW - 8, 8.5, 3.78, MIST, "normal", 8);
         y += 2;
       });
+    }
+    if (y < 218) {
+      lbl("What is in this book");
+      [["1", "Your profile", "Seven axes scored against published band data, page 4."],
+       ["2", "Where you sit", "A percentile estimate for each axis, page 5."],
+       ["3", "How you land and stop", "The two things only a testing day can measure, page 7."],
+       ["4", "Your week", "Four weeks of it, colour-coded to the marker that needs it, page 8."],
+       ["5", "The sessions", "Three exercises each. Exactly what to do, and in what order."]
+      ].forEach(function (r) {
+        if (y > LIMIT - 12) return;
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.4); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+        doc.text(r[0], M, y + 1.2);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text(r[1], M + 7.4, y + 1.2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text(r[2], M + 44, y + 1.2);
+        y += 6.2;
+      });
+      y += 2;
     }
     anchor("A club doesn't need another opinion. It needs a number it can check.", ACCENT);
     foot();
@@ -245,13 +264,13 @@ window.M2FTPDF = (function () {
     y += 1.6; rule(ACCENT, 34);
 
     lbl("What we read from your answers");
-    wrap(p.body, CW, 9.1, 4.03, BODY);
+    wrap(p.body, CW, 9.9, 4.38, BODY);
     lbl("What it's costing you");
     y += 0.6;
-    wrap(p.cost, CW, 10.6, 4.5, TEXT, "bold");
+    wrap(p.cost, CW, 11.6, 4.92, TEXT, "bold");
     y += 1.2;
     lbl("What a questionnaire cannot tell you");
-    wrap(p.cant, CW, 9.1, 4.03, BODY);
+    wrap(p.cant, CW, 9.9, 4.38, BODY);
 
     y += 4;
     var nb = doc.splitTextToSize("Everything on this page is a prediction, not a measurement. It is built from what you told us \u2014 your age band, your position, your answers. The only way to know where you actually sit is to time you.", CW - 12);
@@ -279,6 +298,19 @@ window.M2FTPDF = (function () {
         doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.12); doc.line(M, y - 1.4, W - M, y - 1.4);
       });
     }
+    if (y < 218) {
+      lbl("Before the first session");
+      [["Film two of the three drills.", "Phone propped against a bag, side-on, whole body in frame. You cannot correct a knee you cannot see."],
+       ["Put the sessions in the diary now.", "Two fixed days beat two planned ones. They are on page 8 with the rest of your week."],
+       ["Book the retest before you start.", "Six weeks out, in the diary, paid or promised. A retest nobody booked does not happen."]
+      ].forEach(function (r) {
+        if (y > LIMIT - 10) return;
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text("\u2014  " + r[0], M, y); y += 4.1;
+        wrap(r[1], CW - 8, 7.4, 3.3, MIST, "normal", 7);
+        y += 1.8;
+      });
+    }
     anchor("The gap you can't see is the one you keep training around.", [127,224,168]);
     foot();
 
@@ -288,7 +320,7 @@ window.M2FTPDF = (function () {
     kick("The Muthi Athlete Profile   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
     h1("The Muthi Athlete Profile", 19);
     y += 1.2; rule(ACCENT, 30);
-    wrap("Seven measured, four coached. Every number you gave us sits on one of seven axes, and those seven resolve into four colour-coded markers. Where a published band exists you are scored against it; where one doesn't, the axis becomes your own baseline and fills in as you retest.", CW, 7.5, 3.35, MIST);
+    wrap("Seven measured, four coached. Every number you gave us sits on one of seven axes, and those seven resolve into four colour-coded markers. Where a published band exists you are scored against it; where one doesn't, the axis becomes your own baseline and fills in as you retest.", CW, 8.2, 3.66, MIST);
     y += 3;
 
     var PR = N ? N.profile(p.sex, p.band, NUMS) : null;
@@ -384,7 +416,7 @@ window.M2FTPDF = (function () {
 
     if (y < LIMIT - 8) {
       y += 1.5;
-      wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses jump means, strength handgrip, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice.", CW, 6.5, 2.86, MIST);
+      wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses jump means, strength handgrip, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice.", CW, 7.0, 3.08, MIST);
     }
     anchor("Seven axes. Published standards where they exist \u2014 and nothing invented where they don\u2019t.", [255,196,107]);
     foot();
@@ -394,7 +426,7 @@ window.M2FTPDF = (function () {
     kick("Where you sit   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
     h1("At " + p.band + ", this is roughly where you rank.", 17);
     y += 1.2; rule(ACCENT, 30);
-    wrap("Each row compares your number with the published figure for players your age, then puts an estimate on where that leaves you. Read the last column as a direction, not a league position.", CW, 7.4, 3.3, MIST);
+    wrap("Each row compares your number with the published figure for players your age, then puts an estimate on where that leaves you. Read the last column as a direction, not a league position.", CW, 8.1, 3.61, MIST);
     y += 3.5;
 
     var TYP = {}, SX = (p.sex === "F") ? "F" : "M";
@@ -457,6 +489,21 @@ window.M2FTPDF = (function () {
     dis.forEach(function (l, i) { doc.text(l, M + 5.8, y + 5.2 + i * 3.3); });
     y += 9 + dis.length * 3.3;
 
+    if (y < 214) {
+      lbl("Making the retest fair");
+      [["Same surface, same shoes.", "A 30m on grass in trainers and a 30m on a 4G pitch in boots are not the same test."],
+       ["Same time of day, same warm-up.", "Late afternoon is when most players are at their best. Do not retest at 8am after a match."],
+       ["Best of three, always.", "One sprint is a rumour. Three is a number."],
+       ["Never the day after a match.", "Forty-eight hours clear, minimum. Tired legs is the most common reason a retest looks like a decline."]
+      ].forEach(function (r) {
+        if (y > LIMIT - 10) return;
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text("\u2014  " + r[0], M, y); y += 3.9;
+        wrap(r[1], CW - 8, 7.2, 3.2, MIST, "normal", 7);
+        y += 1.5;
+      });
+      y += 2;
+    }
     anchor("Roughly where you sit now. Exactly where you could be in six weeks is the question worth paying for.", ACCENT);
     foot();
 
@@ -473,7 +520,7 @@ window.M2FTPDF = (function () {
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
     bandLines.forEach(function (l, i) { doc.text(l, M + 6.4, y + 9.4 + i * 3.5); });
     y += bh + 5;
-    wrap("What we don't chase yet: " + p.dont, CW, 7.7, 3.41, MIST, "italic");
+    wrap("What we don't chase yet: " + p.dont, CW, 8.4, 3.72, MIST, "italic");
     y += 5;
 
     var AX = [
@@ -496,12 +543,12 @@ window.M2FTPDF = (function () {
       doc.setFont("helvetica", "bold"); doc.setFontSize(7.0); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text("\u00b7  " + a[2].toUpperCase(), M + 8 + nmW + 1.6, y + 2.9);
       y += 7.4;
-      wrap(a[3], CW - 8, 7.7, 3.02, BODY, "normal", 8);
+      wrap(a[3], CW - 8, 8.4, 3.29, BODY, "normal", 8);
       y += 0.7;
       doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
-      wrap(a[4], CW - 13, 7.5, 2.92, [198, 208, 221], "normal", 12);
+      wrap(a[4], CW - 13, 8.2, 3.19, [198, 208, 221], "normal", 12);
       doc.setTextColor(c[0], c[1], c[2]); doc.text("\u2022", M + 8, y);
-      wrap(a[5], CW - 13, 7.5, 2.92, [198, 208, 221], "normal", 12);
+      wrap(a[5], CW - 13, 8.2, 3.19, [198, 208, 221], "normal", 12);
       y += 3.2;
     });
     anchor("Seven axes, one hour, the same way every time. That's what makes a number worth comparing.", ACCENT);
@@ -512,7 +559,7 @@ window.M2FTPDF = (function () {
     kick("Two things no questionnaire reaches");
     h1("How you land. How you stop.", 17);
     y += 1.2; rule([255,143,208], 30);
-    wrap("These two are why the testing day exists. Neither can be guessed from an answer, both predict what happens to a player over a season, and both are trainable from the first session.", CW, 7.6, 3.4, MIST);
+    wrap("These two are why the testing day exists. Neither can be guessed from an answer, both predict what happens to a player over a season, and both are trainable from the first session.", CW, 8.3, 3.71, MIST);
     y += 4;
 
     var SCR = p.screen || null;
@@ -539,7 +586,7 @@ window.M2FTPDF = (function () {
           if (y > LIMIT - 8) return;
           doc.setFillColor([255,143,208][0], [255,143,208][1], [255,143,208][2]);
           doc.circle(M + 1.2, y - 1.1, 0.85, "F");
-          wrap(f, CW - 6, 7.9, 3.47, BODY, "normal", 5);
+          wrap(f, CW - 6, 8.6, 3.78, BODY, "normal", 5);
           y += 0.8;
         });
       }
@@ -553,6 +600,33 @@ window.M2FTPDF = (function () {
       y += 22;
     }
     y += 2;
+
+    lbl("The timers and protocols you need");
+    var PROTO = [
+      ["The beep timer \u2014 free, no app", "m2ftperformance.com/beep", BEEP,
+       "Random cuts, Yo-Yo IR1, 15-15 repeat sprints and 30-15 intermittent. Works offline once loaded."],
+      ["Testing day \u2014 what happens", "m2ftperformance.com/testing-day", "https://m2ftperformance.com/testing-day",
+       "The full battery, station by station, and how to prepare the week before."],
+      ["Book the retest", "m2ftperformance.com/#contact", "https://m2ftperformance.com/#contact",
+       "Week five or six. Same battery, same surface, same time of day if you can manage it."]
+    ];
+    PROTO.forEach(function (r) {
+      if (y > LIMIT - 20) return;
+      doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]); doc.rect(M, y, CW, 13.4, "F");
+      doc.setFillColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.rect(M, y, 1.6, 13.4, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text(r[0], M + 5.2, y + 5.0);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.9); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+      doc.textWithLink(r[1], M + 5.2, y + 9.4, { url: r[2] });
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.1); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text(doc.splitTextToSize(r[3], CW - 62)[0] || "", M + 56, y + 5.4);
+      y += 14.6;
+    });
+    y += 2.4;
+
+    lbl("Filming a test on your own");
+    wrap("Phone on a bag or a wall, side-on, five metres back, whole body and both feet in frame from the first step. Frame it before you sprint, not after. Three attempts, keep the best, and check the footage straight away \u2014 a foot out of frame is a wasted attempt.", CW, 7.6, 3.4, BODY);
+    y += 2.4;
 
     lbl("Braking \u2014 the sprint to stop");
     var DEC = (N && N.DECEL && N.DECEL[p.band]) ? N.DECEL[p.band] : { approach: 20, mean: 7.93 };
@@ -580,7 +654,7 @@ window.M2FTPDF = (function () {
 
     if (y < LIMIT - 34) {
       lbl("Why these two, and not just more sprinting");
-      wrap("Braking generates the highest forces of the day \u2014 up to six times body weight in under fifty milliseconds \u2014 and it happens more often than hard acceleration in a match. A player can post a quick 5-0-5 and still brake badly, because the turn only shows the outcome. The landing screen catches the other half: knees collapsing inward, stiff ankles, a trunk that folds. Both are patterns, both are coachable, and neither is a label on a child.", CW, 7.4, 3.35, BODY);
+      wrap("Braking generates the highest forces of the day \u2014 up to six times body weight in under fifty milliseconds \u2014 and it happens more often than hard acceleration in a match. A player can post a quick 5-0-5 and still brake badly, because the turn only shows the outcome. The landing screen catches the other half: knees collapsing inward, stiff ankles, a trunk that folds. Both are patterns, both are coachable, and neither is a label on a child.", CW, 8.1, 3.67, BODY);
     }
     /* fill the lower half with the fault reference \u2014 the page was half empty */
     if (y < LIMIT - 50) {
@@ -594,7 +668,7 @@ window.M2FTPDF = (function () {
         doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(255, 143, 208);
         doc.text(f[0], M, y + 2.4);
         y += 5.6;
-        wrap(f[1], CW - 4, 7.7, 3.25, BODY);
+        wrap(f[1], CW - 4, 8.4, 3.55, BODY);
         doc.setFont("helvetica", "bold"); doc.setFontSize(7.1); doc.setTextColor(127, 224, 168);
         doc.text("FIRST FIX  " + f[2].toUpperCase(), M, y + 1.2);
         y += 5.4;
@@ -606,10 +680,10 @@ window.M2FTPDF = (function () {
 
     /* ══ PAGE 5 — THE WEEK ══ */
     newPage();
-    kick("Your week   \u00b7   colour = the marker");
-    h1("One week, colour-coded.", 17);
+    kick("Your next four weeks   \u00b7   colour = the marker");
+    h1("Run this week four times.", 18);
     y += 1.2; rule(ACCENT, 30);
-    wrap("Built around your match on " + (p.matchLabel || "match day") + ". The colour tells you which marker that session trains. The day is placed so you're fresh for the one that matters \u2014 never a hard sprint the day before a game.", CW, 8.1, 3.62, MIST);
+    wrap("Built around your match on " + (p.matchLabel || "match day") + ". The colour tells you which marker that session trains. The day is placed so you're fresh for the one that matters \u2014 never a hard sprint the day before a game.", CW, 8.8, 3.93, MIST);
     y += 3.4;
 
     var keyW = CW / 4;
@@ -663,8 +737,43 @@ window.M2FTPDF = (function () {
     y += 3.4;
     if (p.dropped && p.dropped.length && y < LIMIT - 20) {
       lbl("What didn't fit \u2014 and that's fine");
-      wrap("There wasn't room in your week for: " + p.dropped.map(function (k) { return L.C[k].name; }).join(", ") + ". That's a scheduling answer, not a training one. Two honest sessions beat four crammed ones \u2014 and once your numbers are measured, we know exactly which two to keep.", CW, 7.4, 3.35, MIST);
+      wrap("There wasn't room in your week for: " + p.dropped.map(function (k) { return L.C[k].name; }).join(", ") + ". That's a scheduling answer, not a training one. Two honest sessions beat four crammed ones \u2014 and once your numbers are measured, we know exactly which two to keep.", CW, 8.1, 3.67, MIST);
     }
+    /* the four-week instruction — the most important paragraph in the book */
+    var fw = doc.splitTextToSize("Repeat the week on the previous page for four weeks running, same days, same order. Change nothing unless something hurts. Then retest in week five or six \u2014 the same battery, the same way \u2014 and the numbers on page four get a second reading. That comparison is the entire point of testing twice.", CW - 12);
+    var fh = 15.5 + fw.length * 3.6;
+    if (y + fh < LIMIT) {
+      doc.setFillColor(PANEL2[0], PANEL2[1], PANEL2[2]);
+      doc.rect(M, y, CW, fh, "F");
+      doc.setFillColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.rect(M, y, 2.2, fh, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.9); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+      doc.text("THE NEXT FOUR WEEKS \u2014 DO THIS, NOT SOMETHING ELSE", M + 6.6, y + 5.6);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(11.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text("Four weeks of this. Then we measure again.", M + 6.6, y + 11.6);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+      fw.forEach(function (l, i) { doc.text(l, M + 6.6, y + 16.4 + i * 3.6); });
+      y += fh + 4.4;
+    }
+
+    /* what actually changes, and when — honest version */
+    if (y < LIMIT - 46) {
+      lbl("What changes, and roughly when");
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      var ww = doc.splitTextToSize("Structured training produces measurable gains in sprint speed, jump height and strength from as little as four weeks \u2014 the six-week retest window is chosen so those changes have time to show clearly rather than sit inside the noise of the test. Your own numbers matter more than any average here, which is why the retest is the date that counts.", CW);
+      ww.forEach(function (l, i) { doc.text(l, M, y + i * 3.4); });
+      y += ww.length * 3.4 + 3.2;
+      [["Weeks 1\u20132", "Coordination first. The drill gets tidier before the stopwatch moves \u2014 that is normal, not a plateau."],
+       ["Weeks 3\u20134", "The first real numbers. Most players feel this before they can measure it."],
+       ["Weeks 5\u20136", "Retest window. Two to three per cent is a real change on these tests; anything less is usually the test moving, not you."]
+      ].forEach(function (r) {
+        if (y > LIMIT - 8) return;
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+        doc.text(r[0], M, y); y += 3.9;
+        wrap(r[1], CW - 6, 7.6, 3.3, MIST, "normal", 6);
+        y += 1.6;
+      });
+    }
+
     anchor("Freshest legs to the weakest marker. Everything else waits its turn.", [255,143,208]);
     foot();
 
@@ -733,6 +842,23 @@ window.M2FTPDF = (function () {
         yy += L2.h;
       });
       y += hN + 2.6;
+      if (s.role && y < LIMIT - 26) {
+        doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]); doc.rect(M, y, CW, 13.2, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.2); doc.setTextColor(c[0], c[1], c[2]);
+        doc.text("WHY THIS ONE", M + 4.6, y + 4.2);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+        doc.text(doc.splitTextToSize(s.role, CW - 34)[0] || "", M + 26, y + 4.2);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.0); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text("DATE", M + 4.6, y + 10.2);
+        doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.15);
+        doc.line(M + 13, y + 10.6, M + 40, y + 10.6);
+        doc.text("FELT", M + 44, y + 10.2);
+        doc.line(M + 52, y + 10.6, M + 62, y + 10.6);
+        doc.text("/10", M + 63.4, y + 10.2);
+        doc.text("NOTES", M + 74, y + 10.2);
+        doc.line(M + 86, y + 10.6, W - M - 5, y + 10.6);
+        y += 15.2;
+      }
     });
 
     if (y < LIMIT - 26) {
@@ -744,7 +870,7 @@ window.M2FTPDF = (function () {
       .forEach(function (r) {
         doc.setFont("helvetica", "bold"); doc.setFontSize(7.9); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
         doc.text("\u2014  " + r[0], M, y); y += 4;
-        wrap(r[1], CW - 6, 7.6, 3.41, MIST, "normal", 6);
+        wrap(r[1], CW - 6, 8.3, 3.72, MIST, "normal", 6);
         y += 1;
       });
     }
