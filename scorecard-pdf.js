@@ -805,8 +805,8 @@ window.M2FTPDF = (function () {
         lines.push({ it: it, sl: sl, nl: nl, img: hasImg, h: ih });
         hN += ih;
       });
-      var free = (LIMIT - 2) - y;
-      if (hN < free - 14) y += Math.min(38, (free - hN) / 2);
+      var free = (LIMIT + 26) - y;
+      if (hN < free - 30) y += Math.min(20, (free - hN) / 3);
       doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]);
       doc.rect(M, y, CW, hN, "F");
       doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y, 2, hN, "F");
