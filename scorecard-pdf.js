@@ -3,22 +3,38 @@
    v3: premium pass — limiter readout replaces the averaged INDEX,
    landing screen and braking get their own page, tighter type scale. */
 window.M2FTPDF = (function () {
-  var INK = [9,11,16], PANEL = [16,19,26], PANEL2 = [22,27,36];
-  var TEXT = [242,245,248], BODY = [214,222,232], MIST = [170,182,198];
-  var ACCENT = [127,212,255], HAIR = [42,49,64];
+  var INK = [7,10,17], PANEL = [17,25,40], PANEL2 = [23,33,51];
+  var TOP = [21,33,54], BOT = [6,9,15];
+  var TEXT = [242,245,248], BODY = [212,221,233], MIST = [168,181,199];
+  var ACCENT = [127,212,255], HAIR = [44,58,84];
   var LIMIT = 232; var TOT = 6;
   var BEEP = "https://m2ftperformance.com/beep";
 
   function build(p) {
     var L = window.M2FTLogic;
-    TOT = (p && p.plan && p.plan.length > 2) ? 8 : 7;
+    var FN = (p && p.first && String(p.first).trim()) ? String(p.first).trim() : "Your player";
+    TOT = 8 + ((p && p.plan) ? p.plan.length : 3);
     var jsPDF = window.jspdf.jsPDF;
     var doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
     var W = 210, H = 297, M = 16, CW = W - M * 2, y = 0;
     var PAGE = 0;
 
     function bg() {
-      doc.setFillColor(INK[0], INK[1], INK[2]); doc.rect(0, 0, W, H, "F");
+      var ST = 150, hh = H / ST;
+      for (var i = 0; i < ST; i++) {
+        var t = i / (ST - 1);
+        doc.setFillColor(
+          Math.round(TOP[0] + (BOT[0] - TOP[0]) * t),
+          Math.round(TOP[1] + (BOT[1] - TOP[1]) * t),
+          Math.round(TOP[2] + (BOT[2] - TOP[2]) * t));
+        doc.rect(0, i * hh, W, hh + 0.4, "F");
+      }
+      try {
+        doc.setGState(new doc.GState({ opacity: 0.10 }));
+        doc.setFillColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+        doc.circle(W * 0.52, -26, 118, "F");
+        doc.setGState(new doc.GState({ opacity: 1 }));
+      } catch (e) {}
       doc.setFillColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.rect(0, 0, W, 2.4, "F");
     }
     function newPage() { doc.addPage(); PAGE++; bg(); y = M + 6; }
@@ -32,6 +48,15 @@ window.M2FTPDF = (function () {
       doc.text("Epsom, Surrey   \u00b7   marco@officialm2ft.com   \u00b7   +44 7852 710207", M + 44, H - 10.6);
       doc.setTextColor(HAIR[0] + 60, HAIR[1] + 66, HAIR[2] + 76);
       doc.text(String(PAGE) + " \u00b7 " + TOT, W - M, H - 10.6, { align: "right" });
+      doc.setFont("helvetica", "bold"); doc.setFontSize(5.2);
+      doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+      doc.textWithLink("@m2football", M, H - 6.4, { url: "https://www.instagram.com/m2football" });
+      doc.setFont("helvetica", "normal"); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.textWithLink("m2performancetraining", M + 18, H - 6.4, { url: "https://www.instagram.com/m2performancetraining" });
+      doc.text("\u00b7", M + 46, H - 6.4);
+      doc.textWithLink("TikTok @m2football_", M + 50, H - 6.4, { url: "https://www.tiktok.com/@m2football_" });
+      doc.text("\u00b7", M + 82, H - 6.4);
+      doc.textWithLink("YouTube M2 Performance Training", M + 86, H - 6.4, { url: "https://www.youtube.com/@M2PerformanceTraining" });
     }
     function wrap(str, w, size, lh, colour, style, indent) {
       doc.setFont("helvetica", style || "normal"); doc.setFontSize(size);
@@ -92,7 +117,6 @@ window.M2FTPDF = (function () {
 
     /* ══ COVER ══ */
     PAGE = 1; bg();
-    doc.setFillColor(INK[0], INK[1], INK[2]); doc.rect(0, 0, W, H, "F");
 
     /* four marker bars down the right edge */
     var BARS = [[127,212,255],[255,196,107],[255,143,208],[127,224,168]];
@@ -125,7 +149,7 @@ window.M2FTPDF = (function () {
     doc.text(doc.splitTextToSize(p.head, CW - 14)[0], M, 178);
     doc.setFont("helvetica", "normal"); doc.setFontSize(9);
     doc.setTextColor(170, 182, 198);
-    doc.text((p.first || "Player") + "   \u00b7   " + p.band + "   \u00b7   " + p.bandName, M, 190);
+    doc.text(FN + "   \u00b7   " + p.band + "   \u00b7   " + p.bandName, M, 190);
 
     /* the four colours, named */
     var NAMED = [["SPEED","10m + 30m"],["POWER","jump + grip"],["AGILITY","turn + braking"],["ENGINE","repeat sprint"]];
@@ -142,33 +166,81 @@ window.M2FTPDF = (function () {
     doc.setFont("helvetica", "normal"); doc.setFontSize(6.4);
     doc.setTextColor(140, 152, 168);
     var cov = doc.splitTextToSize("Every session in this plan is three exercises. Not four. Not five. The Key 3.", CW);
-    cov.forEach(function (l, i) { doc.text(l, M, 238 + i * 3.4); });
+    cov.forEach(function (l, i) { doc.text(l, M, 231 + i * 3.4); });
 
     /* the timer they need for the timed sessions */
     doc.setFillColor(24, 28, 37);
-    doc.rect(M, 252, CW, 20, "F");
+    doc.rect(M, 240, CW, 18.5, "F");
     doc.setFillColor(127, 212, 255);
-    doc.rect(M, 252, 1.8, 20, "F");
+    doc.rect(M, 240, 1.8, 18.5, "F");
     doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.setTextColor(242, 245, 248);
-    doc.text("THE BEEP TIMER \u2014 FREE, NO APP NEEDED", M + 5.4, 258.2);
+    doc.text("THE BEEP TIMER \u2014 FREE, NO APP NEEDED", M + 5.4, 246.4);
     doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(170, 182, 198);
-    doc.text("Your plan uses it for the timed runs and the reaction drills. Open it on your phone before you start.", M + 5.4, 263.2);
+    doc.text("Your plan uses it for the timed runs and the reaction drills. Open it on your phone before you start.", M + 5.4, 251.4);
     doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(127, 212, 255);
-    doc.textWithLink("m2ftperformance.com/beep", M + 5.4, 268.6, { url: BEEP });
+    doc.textWithLink("m2ftperformance.com/beep", M + 5.4, 256.6, { url: BEEP });
 
-    doc.setDrawColor(42, 49, 64); doc.line(M, H - 40, W - M, H - 40);
+    doc.setDrawColor(42, 49, 64); doc.line(M, H - 34, W - M, H - 34);
     doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(170, 182, 198);
-    doc.text("MARCO MUTHI   \u00b7   EPSOM, SURREY   \u00b7   +44 7852 710207", M, H - 33);
+    doc.text("MARCO MUTHI   \u00b7   EPSOM, SURREY   \u00b7   +44 7852 710207", M, H - 28.4);
     doc.setFont("helvetica", "normal"); doc.setFontSize(6.2); doc.setTextColor(120, 132, 150);
-    doc.text("marco@officialm2ft.com   \u00b7   Enhanced DBS   \u00b7   Public liability insured", M, H - 28.4);
+    doc.text("marco@officialm2ft.com   \u00b7   Enhanced DBS   \u00b7   Public liability insured", M, H - 24.4);
     doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(127, 212, 255);
-    doc.text("m" + "2ftperformance.com", W - M, H - 28.4, { align: "right" });
+    doc.text("m" + "2ftperformance.com", W - M, H - 24.4, { align: "right" });
+    doc.setFont("helvetica", "bold"); doc.setFontSize(6); doc.setTextColor(127, 212, 255);
+    doc.textWithLink("@m2football", M, H - 18.2, { url: "https://www.instagram.com/m2football" });
+    doc.setFont("helvetica", "normal"); doc.setTextColor(168, 181, 199);
+    doc.textWithLink("Instagram", M + 18, H - 18.2, { url: "https://www.instagram.com/m2football" });
+    doc.text("\u00b7", M + 34, H - 18.2);
+    doc.textWithLink("TikTok @m2football_", M + 38, H - 18.2, { url: "https://www.tiktok.com/@m2football_" });
+    doc.text("\u00b7", M + 70, H - 18.2);
+    doc.textWithLink("YouTube M2 Performance Training", M + 74, H - 18.2, { url: "https://www.youtube.com/@M2PerformanceTraining" });
 
-    doc.addPage();
+    newPage();
+    /* ══ PAGE 2 — WHY A PROFILE ══ */
+    y = M + 8;
+    kick("Before the numbers");
+    h1("Why a profile. Not an opinion.", 19);
+    y += 1.2; rule(ACCENT, 30);
+    wrap("Every coach who watches a player forms a view inside ninety seconds. That view is worth something \u2014 but it cannot be compared with another player, and it cannot be repeated in six weeks to see whether the training worked. This is that view, made measurable.", CW, 8.4, 3.7, BODY);
+    y += 5.5;
 
-    /* ══ PAGE 2 — DIAGNOSIS ══ */
-    PAGE = 2; bg(); y = M + 8;
-    kick("Player profile   \u00b7   " + (p.first || "Player") + "   \u00b7   " + p.band + "   \u00b7   " + p.bandName);
+    [["01", "WHAT A CLUB IS ACTUALLY WATCHING",
+      "Three windows, in every trial and every match. The first five metres of a loose ball. The duel or the second ball, where contact happens. The last twenty minutes, when work rate shows. Sprint, power and engine sit behind those three windows. Agility is what joins them together."],
+     ["02", "WHY SEVEN AXES, AND FOUR MARKERS",
+      "Seven things can be measured in an hour with a phone, a tape and a wall. Four of them are coached together. Splitting acceleration from top speed \u2014 and power from strength \u2014 is what stops two completely different players being handed the same programme."],
+     ["03", "WHY THE STANDARDS ARE PRINTED",
+      "Where a published youth standard exists, it is named on the page and you are scored against it. Where it does not \u2014 the turn, and most girls' bands \u2014 the axis becomes your own baseline instead of an invented number. Every row tells you which one it is."]
+    ].forEach(function (w) {
+      if (y > LIMIT - 46) return;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+      doc.text(w[0], M, y + 1.4);
+      doc.setFontSize(9.8); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text(w[1], M + 10, y + 1.4);
+      y += 6.4;
+      wrap(w[2], CW - 10, 7.9, 3.55, BODY, "normal", 10);
+      y += 5.4;
+    });
+
+    if (y < LIMIT - 42) {
+      lbl("What this is, and what it is not");
+      [["It is repeatable.", "The same battery, run the same way, so the comparison in six weeks is real."],
+       ["It is comparable.", "Two players tested this way produce numbers that mean the same thing."],
+       ["It is not a verdict.", "It measures four physical qualities. Not talent, not attitude, not coachability \u2014 and nobody should read it as any of those."],
+       ["It is not a promise.", "Nothing here is guaranteed. The numbers move when the sessions happen, and only then."]
+      ].forEach(function (r) {
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+        doc.text(r[0], M, y); y += 4.1;
+        wrap(r[1], CW - 8, 7.3, 3.25, MIST, "normal", 8);
+        y += 2;
+      });
+    }
+    anchor("A club doesn't need another opinion. It needs a number it can check.", ACCENT);
+    foot();
+
+    /* ══ PAGE 3 — DIAGNOSIS ══ */
+    newPage(); y = M + 8;
+    kick("Player profile   \u00b7   " + FN + "   \u00b7   " + p.band + "   \u00b7   " + p.bandName);
     h1(p.head, 19);
     y += 1.6; rule(ACCENT, 34);
 
@@ -317,7 +389,76 @@ window.M2FTPDF = (function () {
     anchor("Seven axes. Published standards where they exist \u2014 and nothing invented where they don\u2019t.", [255,196,107]);
     foot();
 
-    /* ══ PAGE 3 — THE SEVEN AXES ══ */
+    /* ══ PAGE 5 — WHERE YOU SIT ══ */
+    newPage();
+    kick("Where you sit   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
+    h1("At " + p.band + ", this is roughly where you rank.", 17);
+    y += 1.2; rule(ACCENT, 30);
+    wrap("Each row compares your number with the published figure for players your age, then puts an estimate on where that leaves you. Read the last column as a direction, not a league position.", CW, 7.4, 3.3, MIST);
+    y += 3.5;
+
+    var TYP = {}, SX = (p.sex === "F") ? "F" : "M";
+    if (N) {
+      var FT0 = ((N.FIELDS[p.band] || {}).test) || "m30";
+      if (N.S10[SX] && N.S10[SX][p.band]) TYP.acc = N.S10[SX][p.band].toFixed(2) + " s";
+      if (N.averageTime(FT0, p.sex, p.band)) TYP.speed = N.averageTime(FT0, p.sex, p.band) + " s";
+      if (N.CMJ[SX] && N.CMJ[SX][p.band]) TYP.power = N.CMJ[SX][p.band].toFixed(0) + " cm";
+      if (N.GRIP[SX] && N.GRIP[SX][p.band]) TYP.str = N.GRIP[SX][p.band].toFixed(1) + " kg";
+      if (N.REF && N.REF.eng && N.REF.eng[p.band]) TYP.eng = N.REF.eng[p.band].v;
+      if (N.DECEL && N.DECEL[p.band]) TYP.dec = N.DECEL[p.band].mean.toFixed(2) + " m";
+    }
+
+    var AXS = PR ? PR.axes : [], ahead = 0, even = 0, behind = 0, unknown = 0;
+    AXS.forEach(function (a) {
+      if (a.score == null) { unknown++; return; }
+      if (a.score >= 62) ahead++; else if (a.score < 38) behind++; else even++;
+    });
+
+    var line1 = AXS.length
+      ? (unknown === AXS.length
+          ? "You haven't given us any numbers yet \u2014 so here is what the band average looks like, and what to aim at on testing day."
+          : "Against the published figures for " + p.band + ", you sit ahead of the band average in " + ahead + " of the seven axes, level with it on " + even + ", and behind on " + behind + ". " + (behind ? "The ones behind are where the next block earns its money." : "Nothing here is a limitation \u2014 it just tells us what to protect."))
+      : "";
+
+    var l1 = doc.splitTextToSize(line1, CW - 12);
+    card(7.6 + l1.length * 3.5, ACCENT);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.7); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+    l1.forEach(function (l, i) { doc.text(l, M + 6.4, y + 5.4 + i * 3.5); });
+    y += 9.6 + l1.length * 3.5;
+
+    AXS.forEach(function (a) {
+      if (y > LIMIT - 14) return;
+      var c4 = L.C[a.marker].hex;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.9); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text(a.name.toUpperCase(), M, y + 2);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.6); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+      var mine = a.value ? String(a.value) : "\u2014";
+      doc.text(mine, M + 34, y + 2);
+      doc.setFontSize(6.0); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text(TYP[a.k] ? ("band avg " + TYP[a.k]) : "no published standard", M + 50, y + 2);
+      var bx2 = M + 84, bw2 = 52;
+      bar(bx2, bw2, a.score == null ? 0 : a.score / 100, c4);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(c4[0], c4[1], c4[2]);
+      doc.text(a.score == null ? "\u2014" : ("~" + Math.round(a.score) + "th"), bx2 + bw2 + 3, y + 2.2);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(5.7); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text(a.score == null ? "aim for the band average above" :
+        (a.score >= 62 ? "ahead of the band average" : a.score < 38 ? "behind the band average" : "inside the normal spread"),
+        M + 34, y + 5.4);
+      y += 8.6;
+      doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.1); doc.line(M, y - 2.4, W - M, y - 2.4);
+    });
+
+    y += 2;
+    var dis = doc.splitTextToSize("How the estimates are made. Every published figure is a band average, not a percentile table. We turn your number into a position by assuming a spread around that average \u2014 15% for jumps and grip, 6% for the 10m split, 18% for the engine \u2014 and we tell you that rather than hiding it. A grassroots player will usually sit below an academy average, so being below it is normal and not a judgement. Your own retest in six weeks is worth more than any row on this page.", CW - 11);
+    card(7.4 + dis.length * 3.3, [255,196,107]);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(6.3); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+    dis.forEach(function (l, i) { doc.text(l, M + 5.8, y + 5.2 + i * 3.3); });
+    y += 9 + dis.length * 3.3;
+
+    anchor("Roughly where you sit now. Exactly where you could be in six weeks is the question worth paying for.", ACCENT);
+    foot();
+
+    /* ══ PAGE 6 — THE SEVEN AXES ══ */
     newPage();
     kick("What we measure");
     h1("Seven axes. Nothing decorative.", 17);
@@ -528,25 +669,28 @@ window.M2FTPDF = (function () {
     /* ══ PAGE 6 — SESSIONS + NEXT ══ */
     newPage();
     kick("The sessions themselves");
-    h1("Exactly what you do.", 17);
+    h1("Exactly what " + FN + " does.", 17);
     y += 1.2; rule(ACCENT, 30);
     y += 1;
 
     p.plan.forEach(function (s, si) {
-      if (si === 2 || y > LIMIT - 40) { foot(); newPage(); kick("The sessions themselves"); h1("The Key 3, continued.", 15); y += 1.2; rule(ACCENT, 26); y += 1; }
+      if (si > 0) { foot(); newPage(); kick("The sessions themselves"); h1(FN + "\u2019s Key 3, continued.", 15); y += 1.2; rule(ACCENT, 26); y += 1; }
       var c = s.hex;
       var items = s.items || [{ title: s.title, dose: s.dose, time: s.time, kit: s.kit, steps: s.steps, note: s.bandNote }];
       var inner = CW - 13;
       var hN = 15.5;
       var lines = [];
       items.forEach(function (it) {
-        var sl = doc.splitTextToSize(it.steps, inner - 4);
-        var nl = it.note ? doc.splitTextToSize(it.note, inner - 4) : [];
+        var hasImg0 = !!(p.img && p.img[it.title]);
+        var sl = doc.splitTextToSize(it.steps, hasImg0 ? inner - 72 : inner - 4);
+        var nl = it.note ? doc.splitTextToSize(it.note, hasImg0 ? inner - 72 : inner - 4) : [];
         var hasImg = !!(p.img && p.img[it.title]);
         var needsLink = /beep/i.test(it.kit + " " + it.steps) ? 2.9 : 0;
-        var imgH = hasImg ? (112 * 0.52) + 3.2 : 0;
-        lines.push({ it: it, sl: sl, nl: nl, img: hasImg, h: 12 + sl.length * 3.0 + nl.length * 2.8 + needsLink + imgH });
-        hN += 12 + sl.length * 3.0 + nl.length * 2.8 + needsLink + imgH;
+        var txtH = 7.4 + sl.length * 3.0;
+        var vis = hasImg ? Math.max(txtH, 28.6) : txtH;
+        var ih = 8.6 + vis + nl.length * 2.8 + needsLink;
+        lines.push({ it: it, sl: sl, nl: nl, img: hasImg, h: ih });
+        hN += ih;
       });
       doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]);
       doc.rect(M, y, CW, hN, "F");
@@ -555,21 +699,23 @@ window.M2FTPDF = (function () {
       doc.text(s.dayName.toUpperCase() + "  \u00b7  " + L.C[s.marker].name.toUpperCase() + "  \u00b7  THE KEY 3", M + 5.4, y + 5.4);
       doc.setFont("helvetica", "normal"); doc.setFontSize(5.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text(items.length + " EXERCISES  \u00b7  ABOUT " + (s.mins || "") + " MIN", W - M - 3.4, y + 5.4, { align: "right" });
+      var IMW = 62, IMH = 25.2, IMX = M + CW - IMW - 5.2;
       var yy = y + 11.2;
       lines.forEach(function (L2, i) {
         doc.setFont("helvetica", "bold"); doc.setFontSize(6.4); doc.setTextColor(c[0], c[1], c[2]);
         doc.text(String(i + 1), M + 5.6, yy);
         doc.setFontSize(8.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-        doc.text(doc.splitTextToSize(L2.it.title, inner - 8)[0], M + 10.4, yy);
+        doc.text(doc.splitTextToSize(L2.it.title, L2.img ? inner - IMW - 12 : inner - 8)[0], M + 10.4, yy);
         doc.setFont("helvetica", "normal"); doc.setFontSize(5.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text((L2.it.dose + "  \u00b7  " + L2.it.time + "  \u00b7  " + L2.it.kit).toUpperCase(), M + 10.4, yy + 3.4);
         doc.setFontSize(6.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
         var ty = yy + 7.2;
         L2.sl.forEach(function (l) { doc.text(l, M + 10.4, ty); ty += 3.0; });
         if (L2.img) {
+          doc.setFillColor(11, 16, 27); doc.rect(IMX - 1.2, yy - 1.2, IMW + 2.4, IMH + 2.4, "F");
           doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.12);
-          doc.addImage(p.img[L2.it.title], "PNG", M + 10.4, ty, 112, 112 * 0.52);
-          ty += (112 * 0.52) + 3.2;
+          doc.rect(IMX - 1.2, yy - 1.2, IMW + 2.4, IMH + 2.4);
+          doc.addImage(p.img[L2.it.title], "PNG", IMX, yy, IMW, IMH);
         }
         if (L2.nl.length) {
           doc.setFont("helvetica", "italic"); doc.setFontSize(6.2);

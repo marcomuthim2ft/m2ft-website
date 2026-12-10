@@ -15,9 +15,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-    :root{--ink:#090B10;--panel:#10131A;--panel2:#151923;--text:#F2F5F8;--mist:#98A2B3;--accent:#7FD4FF;--line:rgba(255,255,255,.08);--fd:'Archivo','Helvetica Neue',sans-serif;--fb:'Space Grotesk','Segoe UI',sans-serif}
+    :root{--ink:#090B10;--navy:#0B1220;--navy-2:#17263F;--panel:#10131A;--panel2:#151923;--text:#F2F5F8;--mist:#98A2B3;--accent:#7FD4FF;--line:rgba(255,255,255,.08);--fd:'Archivo','Helvetica Neue',sans-serif;--fb:'Space Grotesk','Segoe UI',sans-serif}
     *{margin:0;padding:0;box-sizing:border-box}
-    body{background:var(--ink);color:var(--text);font-family:var(--fb);font-weight:300;min-height:100vh;-webkit-font-smoothing:antialiased}
+    body{background:radial-gradient(1100px 640px at 50% -10%,var(--navy-2) 0%,var(--navy) 44%,#060A11 100%) fixed;color:var(--text);font-family:var(--fb);font-weight:300;min-height:100vh;-webkit-font-smoothing:antialiased}
     a{color:inherit}
     .shell{max-width:860px;margin:0 auto;padding:0 1.25rem 4rem}
     .top{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0 0}
@@ -37,7 +37,7 @@
     .qhead{font-family:var(--fd);font-weight:800;font-size:clamp(1.35rem,3.4vw,2rem);text-transform:uppercase;line-height:1.12;margin-bottom:.5rem}
     .qsub{color:var(--mist);font-size:.92rem;margin-bottom:1.6rem}
     .opts{display:grid;gap:.7rem}
-    .opt{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:var(--fb);font-weight:400;font-size:1rem;padding:1.05rem 1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:border-color .15s,background .15s,transform .1s}
+    .opt{text-align:left;background:linear-gradient(180deg,#141D2D,#0D1420);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:var(--fb);font-weight:400;font-size:1rem;padding:1.05rem 1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:border-color .15s,background .15s,transform .1s}
     .opt:hover{border-color:var(--accent);background:var(--panel2)}
     .opt:active{transform:scale(.99)}
     .opt small{display:block;color:var(--mist);font-size:.8rem;margin-top:.2rem}
@@ -55,7 +55,7 @@
     .block h2{font-family:var(--fd);font-weight:700;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);margin-bottom:.7rem}
     .block p{font-size:1rem;line-height:1.65}
     .block p+p{margin-top:.9rem}
-    .callout{background:var(--panel);border-left:2px solid var(--accent);padding:1.1rem 1.2rem;border-radius:0 8px 8px 0;margin-top:1.5rem;font-size:.88rem;line-height:1.6;color:#C9D3DF}
+    .callout{background:linear-gradient(180deg,#141D2D,#0D1420);border-left:2px solid var(--accent);padding:1.1rem 1.2rem;border-radius:0 8px 8px 0;margin-top:1.5rem;font-size:.88rem;line-height:1.6;color:#C9D3DF}
     .callout b{color:var(--text)}
     .gate{margin-top:2rem}
     .gate label{display:block;font-family:var(--fd);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-bottom:.5rem}
@@ -148,6 +148,7 @@
 .k3t{font-family:var(--font-display);font-size:1rem;letter-spacing:-.01em;color:var(--text);line-height:1.25}
 .k3meta{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-top:.32rem}
 .k3note{font-size:.8rem;line-height:1.5;color:var(--accent);opacity:.8;margin-top:.45rem}
+.k3img{width:100%;max-width:430px;height:auto;display:block;margin:.6rem 0 .15rem;border-radius:6px;border:1px solid var(--line);background:#0B1018}
 @media(max-width:430px){.k3item{grid-template-columns:20px 1fr;gap:.55rem}}
 </style>
 <style id="consentcss">
@@ -408,6 +409,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <script src="/norms.js" defer></script>
 <script src="/scorecard-logic.js" defer></script>
+<script src="/drills-map.js" defer></script>
 <script src="/scorecard-pdf.js" defer></script>
 <script>
 (function () {
@@ -704,10 +706,42 @@
                 });
             }
 
+            function toDataURL(url) {
+                return fetch(url).then(function (r) {
+                    return r.ok ? r.blob() : null;
+                }).then(function (b) {
+                    if (!b) return null;
+                    return new Promise(function (res) {
+                        var fr = new FileReader();
+                        fr.onload = function () { res(fr.result); };
+                        fr.onerror = function () { res(null); };
+                        fr.readAsDataURL(b);
+                    });
+                }).catch(function () { return null; });
+            }
+            function preloadDrills(p) {
+                var m = window.M2FTDRILLS || {}, seen = {}, list = [];
+                (p.plan || []).forEach(function (s) {
+                    (s.items || [{ title: s.title }]).forEach(function (it) {
+                        if (it.title && !seen[it.title] && m[it.title]) { seen[it.title] = 1; list.push(it.title); }
+                    });
+                });
+                if (!list.length) return Promise.resolve({});
+                return Promise.all(list.map(function (t) {
+                    return toDataURL('/img/drills/sm/' + m[t]).then(function (d) { return [t, d]; });
+                })).then(function (pairs) {
+                    var o = {};
+                    pairs.forEach(function (q) { if (q[1]) o[q[0]] = q[1]; });
+                    return o;
+                });
+            }
             function makePdf() {
+                var p = window.__m2ftProfile;
+                p.first = fn;
+                window.__m2ftFirst = fn;
+                preloadDrills(p).then(function (imgs) {
+                    p.img = imgs;
                 try {
-                    var p = window.__m2ftProfile;
-                    p.first = fn;
                     var doc = window.M2FTPDF.build(p);
                     var safe = (fn || 'player').replace(/[^a-z0-9]/gi, '');
                     var fname = 'M2FT-Profile-' + (safe || 'player') + '.pdf';
@@ -723,6 +757,7 @@
                 } catch (err) {
                     form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Your details were still saved \u2014 Marco will send the profile by hand.</div>';
                 }
+                });
             }
 
             if (window.M2FTPDF && window.jspdf) {
@@ -749,7 +784,7 @@
             else return;
         }
         if (!plan || !plan.plan || !plan.plan.length) { host.innerHTML = ''; return; }
-        var out = '<h3>Your sessions \u2014 The Key 3</h3>'
+        var out = '<h3>' + (window.__m2ftFirst ? window.__m2ftFirst + '\u2019s sessions' : 'Your sessions') + ' \u2014 The Key 3</h3>'
             + '<p class="k3lede">Every session is three exercises. Not four, not five. Do them in order, then stop \u2014 the third one is the one that makes the other two count.</p>';
         plan.plan.forEach(function (s) {
             var items = s.items || [];
@@ -759,6 +794,7 @@
                 list += '<li class="k3item">'
                     + '<div class="k3n">' + (i + 1) + '</div>'
                     + '<div class="k3body">'
+                    + (window.M2FTDRILLS && window.M2FTDRILLS[it.title] ? '<img class="k3img" loading="lazy" alt="" src="/img/drills/svg/' + window.M2FTDRILLS[it.title].replace(/\.png$/, '.svg') + '">' : '')
                     + '<div class="k3t">' + it.title + '</div>'
                     + '<div class="k3meta">' + it.dose + ' &middot; ' + it.time + ' &middot; ' + it.kit + '</div>'
                     + '<p>' + it.steps + '</p>'
