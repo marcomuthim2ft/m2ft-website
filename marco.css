@@ -2068,7 +2068,13 @@ body { overflow-wrap: break-word; }
     .res-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
-    .mq-grid { grid-template-columns: 1fr; }
+    /* two rows of two — four full-width cards is a very long scroll on a phone */
+    .mq-grid { grid-template-columns: repeat(2, 1fr); }
+    .mq { padding: 1.1rem 0.9rem 1.2rem; }
+    .mq h3 { font-size: 0.82rem; letter-spacing: 0.1em; }
+    .mq-sub { font-size: 0.6rem; letter-spacing: 0.08em; line-height: 1.45; }
+    .mq p { font-size: 0.79rem; line-height: 1.55; }
+    .mq-bar { margin-bottom: 0.75rem; }
     .res-grid { grid-template-columns: 1fr; }
     .model-cta .btn { width: 100%; text-align: center; }
 }
