@@ -1480,10 +1480,12 @@ h1, h2, h3, .display {
 }
 @media (max-width: 900px) {
     .film-inner { grid-template-columns: 1fr; }
-    .film-frame { order: -1; max-width: 330px; margin: 0 auto; }
-    .film-copy { text-align: center; }
-    .film-copy p { margin-left: auto; margin-right: auto; }
-    .film-note { text-align: center; }
+    /* copy first, film underneath — the words set up the video, not the reverse */
+    .film-copy { order: 1; text-align: left; }
+    .film-frame { order: 2; max-width: 330px; margin: 1.6rem auto 0; }
+    .film-copy p { margin-left: 0; margin-right: 0; max-width: none; }
+    .film-copy h2 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+    .film-note { text-align: left; }
 }
 
 /* Credentials — sits directly under the intro film video */
