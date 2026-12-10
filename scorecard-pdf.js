@@ -568,7 +568,7 @@ window.M2FTPDF = (function () {
         L2.sl.forEach(function (l) { doc.text(l, M + 10.4, ty); ty += 3.0; });
         if (L2.img) {
           doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.12);
-          doc.addImage(p.img[L2.it.title], "JPEG", M + 10.4, ty, 112, 112 * 0.52);
+          doc.addImage(p.img[L2.it.title], "PNG", M + 10.4, ty, 112, 112 * 0.52);
           ty += (112 * 0.52) + 3.2;
         }
         if (L2.nl.length) {

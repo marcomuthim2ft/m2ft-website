@@ -19,7 +19,7 @@ const doc = ctx.window.M2FTPDF.build({
   head: dx.head, body: dx.body, cost: dx.cost, cant: dx.cant,
   bandName: dx.bandName, posName: dx.posName, level:'Academy',
   plan: plan.plan, week: plan.week, dropped: plan.dropped, nums:[],
-  img:{ 'Drop jump from a low box': 'data:image/jpeg;base64,' + fs.readFileSync('img/drills/drop-jump.jpg').toString('base64') },
+  img:{ 'Drop jump from a low box': 'data:image/png;base64,' + fs.readFileSync('img/drills/drop-jump.png').toString('base64') },
   profile:{ axes:[], scored:0, counted:0, index:null }
 });
 const out = doc.output('arraybuffer');
