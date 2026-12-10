@@ -599,6 +599,46 @@
             var fd = new FormData(form);
             var fn = ($('fn').value || 'player').trim().split(/\s+/)[0];
 
+            /* Nothing was ever transmitted before this: the submit handler
+               called preventDefault and stopped. Record the lead first, so a
+               PDF failure on an old phone can never lose the address. */
+            var leadData = {
+                'form-name': 'scorecard',
+                'first_name': $('fn').value,
+                'email': $('em') ? $('em').value : '',
+                'phone': $('ph') ? $('ph').value : '',
+                'diagnosis': $('fDiag').value,
+                'profile': $('fProfile').value,
+                'newsletter_consent': $('fConsent').value,
+                'consent_text': $('fConsentText').value,
+                'consent_at': $('fConsentAt').value
+            };
+            try {
+                fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(leadData).toString()
+                }).catch(function () {});
+            } catch (e) {}
+
+            /* Only push to the mailing list when they actually opted in. */
+            if (leadData.newsletter_consent === 'yes') {
+                try {
+                    fetch('/.netlify/functions/subscribe', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            email: leadData.email,
+                            first_name: leadData.first_name,
+                            band: (window.__m2ftProfile && window.__m2ftProfile.band) || '',
+                            consent: 'yes',
+                            consent_text: leadData.consent_text,
+                            consent_at: leadData.consent_at
+                        })
+                    }).catch(function () {});
+                } catch (e) {}
+            }
+
             /* consent record — what they agreed to, when, and the exact
                wording they saw. Needed to evidence consent if challenged. */
             var nlBox = $('nl');

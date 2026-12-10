@@ -1,0 +1,81 @@
+/* Newsletter relay: quiz gate -> Brevo (double opt-in).
+   Only called when the visitor ticked the consent box. Everything the
+   ICO asks you to be able to evidence is forwarded: the wording they
+   saw, and the timestamp they agreed at. */
+const BREVO = "https://api.brevo.com/v3";
+
+function json(code, body) {
+  return {
+    statusCode: code,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    body: JSON.stringify(body)
+  };
+}
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+exports.handler = async function (event) {
+  if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed" });
+
+  let d;
+  try {
+    d = JSON.parse(event.body || "{}");
+  } catch (e) {
+    return json(400, { error: "Bad JSON" });
+  }
+
+  const key = process.env.BREVO_API_KEY;
+  const listId = Number(process.env.BREVO_LIST_ID);
+  const templateId = Number(process.env.BREVO_TEMPLATE_ID);
+  const redirect = process.env.BREVO_REDIRECT_URL || "https://m2ftperformance.com/thanks";
+
+  if (!key || !listId) return json(503, { error: "Newsletter not configured" });
+
+  /* Hard gate. No consent, no contact. This is the rule that keeps the
+     list lawful, so it is enforced here and not just in the browser. */
+  if (d.consent !== "yes") return json(200, { ok: true, skipped: "no consent" });
+
+  const email = String(d.email || "").trim().toLowerCase();
+  if (!EMAIL.test(email)) return json(400, { error: "Invalid email" });
+
+  const band = String(d.band || "").slice(0, 24);
+  const first = String(d.first_name || "").slice(0, 60).trim();
+
+  const payload = {
+    email,
+    attributes: {
+      FIRSTNAME: first,
+      AGE_BAND: band,
+      SOURCE: "scorecard",
+      CONSENT_TEXT: String(d.consent_text || "").slice(0, 500),
+      CONSENT_AT: String(d.consent_at || "").slice(0, 40)
+    },
+    includeListIds: [listId],
+    templateId: templateId || undefined,
+    redirectionUrl: redirect
+  };
+
+  try {
+    /* Double opt-in: Brevo sends the confirmation email, the contact is
+       only added to the list once they click. Keeps the list clean and
+       gives you a timestamped record of consent. */
+    const res = await fetch(`${BREVO}/contacts/doubleOptinConfirmation`, {
+      method: "POST",
+      headers: {
+        "api-key": key,
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.status === 204 || res.status === 201 || res.status === 200) {
+      return json(200, { ok: true });
+    }
+    const text = await res.text();
+    return json(200, { ok: false, brevo: res.status, detail: text.slice(0, 200) });
+  } catch (err) {
+    /* Never fail the visitor's journey because the list is down. */
+    return json(200, { ok: false, error: String(err).slice(0, 200) });
+  }
+};
