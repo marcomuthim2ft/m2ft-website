@@ -2103,3 +2103,13 @@ body { overflow-wrap: break-word; }
 .sci-foot { margin-top: 1.1rem; font-size: .84rem; line-height: 1.6; color: rgba(152,162,179,.9); }
 @media (max-width: 900px) { .chip-row { grid-template-columns: repeat(2,1fr); } .process-strip { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .chip-row { grid-template-columns: 1fr; } }
+
+/* Evidence section — positions merged in */
+.pos-wrap { margin-top: clamp(2rem,4vw,2.8rem); padding-top: clamp(1.4rem,3vw,2rem); border-top: 1px solid var(--line); }
+.pos-h { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.1rem,2.2vw,1.5rem); letter-spacing: -.01em; margin: .6rem 0 1.2rem; }
+.positions-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.pos-card { background: var(--panel-2); padding: 1rem 1.05rem 1.1rem; }
+.pos-who { font-family: var(--font-display); font-size: .66rem; font-weight: 700; letter-spacing: .13em; color: var(--text); margin-bottom: .45rem; }
+.pos-card p { font-size: .8rem; line-height: 1.55; color: var(--mist); }
+@media (max-width: 900px) { .positions-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 560px) { .positions-grid { grid-template-columns: 1fr; } }
