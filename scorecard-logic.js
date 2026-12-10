@@ -251,12 +251,70 @@
   }
   var NEED = { SPEED: 4, ENGINE: 3, AGILITY: 2, POWER: 1 };
 
+  /* ---------- HOW MANY SESSIONS A BAND CAN ABSORB ----------
+     Lloyd & Oliver: youth athletes need 2-3 quality sessions a week,
+     not a full adult programme. The planner will not add more than
+     the band can recover from, however many free days are offered. */
+  var CAP = { "8\u201311": 2, "12\u201314": 3, "15\u201316": 3,
+              "17\u201318": 3, "19\u201323": 4, "Adult": 3 };
+
   /* ---------- THE KEY 3 ----------
      Every training session is exactly three exercises, never more.
      A marker's pool is 3-4 drills; we take three of them, in the
      order the library was written (which is a progression), and
      slide the window weekly so a 4-deep pool gives three different
      sessions across three weeks. A 3-deep pool is the session. */
+
+  /* ===== LIBRARY EXPANSION + AGE-BAND GUARDRAILS =====
+     Pools were 3 deep in most markers, so The Key 3 produced the same
+     session every week. These additions bring every pool to 5-6 so the
+     weekly rotation actually rotates, and add home/gym venues. */
+  (function () {
+    var X = {"8–11": {"SPEED": [{"v": "home", "title": "Wall march, slow and tall", "kit": "A wall", "steps": "Put your hands on the wall at shoulder height and lean in slightly. Lift one knee to hip height, put it down under your hip, then the other. Do it slowly enough that your top half does not bounce.", "dose": "3 × 6 each leg", "time": "5 min", "note": "Teaches lean and knee drive with no running at all."}, {"v": "any", "title": "Skipping for rhythm", "kit": "Nothing", "steps": "Skip forwards for ten steps, counting a steady one-two on each foot. Keep the skips small and quiet, then turn and skip back. If you hear a heavy thud, you are jumping too high.", "dose": "6 × 10 steps", "time": "5 min", "note": "Rhythm before speed. A rushed skip is the fault to catch."}, {"v": "any", "title": "Sideways start, turn and go 5m", "kit": "Cones", "steps": "Stand side-on to a 5m lane. Turn your feet and hips to face the lane, then run the 5m smoothly. Do three starting from each side and look for the turn happening before you speed up.", "dose": "6 × 5m, 3 each side", "time": "7 min", "note": "Adds a different first step without chasing a time."}], "POWER": [{"v": "any", "title": "Short standing long jump", "kit": "Chalk or tape", "steps": "Mark a line and stand behind it with both feet level. Swing your arms and jump forwards a short way, landing on both feet and holding still for three seconds. Shorten the jump if you need an extra step to stay balanced.", "dose": "3 × 4 jumps", "time": "5 min", "note": "Rehearses the standing long jump test without chasing distance."}, {"v": "any", "title": "Jump for height, reach and stick", "kit": "A wall", "steps": "Stand beside a wall and jump straight up, reaching one hand as high as you can. Land on both feet and hold for three seconds before the next one. Check that your knees stay over your toes on every landing.", "dose": "4 × 3 jumps", "time": "5 min", "note": "Height with a controlled landing, which is the whole point at this age."}], "AGILITY": [{"v": "home", "title": "Sideways step in and out", "kit": "Tape", "steps": "Mark a square about 40cm wide on a non-slip floor and stand beside it. Step in with both feet, then out the far side, then reverse. Stay facing forwards and keep your feet from crossing.", "dose": "3 × 6 crossings", "time": "4 min", "note": "The only indoor agility drill in this band. Foot placement, not speed."}, {"v": "any", "title": "Zig-zag walk to jog", "kit": "5 cones", "steps": "Put five cones in a zig-zag with about 3m between them. Walk the route twice, then jog it twice, turning outside each cone. Look at your feet on the first pass and slow down until they stop crossing.", "dose": "4 passes", "time": "6 min", "note": "A known pattern at walking pace before any cutting."}, {"v": "any", "title": "Beep, turn and go — walking pace", "kit": "A phone with the beep timer open", "steps": "Open the beep timer on random cuts and set the player walking around a 5m box. On each beep, turn and walk quickly to a new side. Never sprint — the job is to react and change direction under control.", "dose": "8 minutes", "time": "8 min", "note": "Uses the free beep timer. Reaction without sprinting."}], "ENGINE": [{"v": "any", "title": "Easy continuous oval", "kit": "4 cones", "steps": "Mark an oval about 15m by 8m. Move round it at a walk or easy jog with wide turns. Say a full sentence out loud now and then and drop to walking if you cannot finish it.", "dose": "6 minutes", "time": "6 min", "note": "Conversational pace. No timing, no targets."}, {"v": "any", "title": "Dribble and turn circuit", "kit": "A ball, 4 cones", "steps": "Set four cones in a square 5m apart. Dribble round the square, turning at each corner with the inside of the foot. Walk the ball if it keeps running away, and keep it within one step.", "dose": "8 minutes", "time": "8 min", "note": "Keeps the ball involved so the work does not feel like fitness."}, {"v": "any", "title": "Skip around a wide loop", "kit": "4 cones", "steps": "Mark a loop about 10m by 5m with rounded corners. Skip round it with small alternating step-hops and walk whenever the rhythm goes. Listen for an even rhythm left to right.", "dose": "6 minutes", "time": "6 min", "note": "Locomotion variety with no timed bursts."}]}, "12–14": {"SPEED": [{"v": "any", "title": "A-march into 10 metres", "kit": "Nothing", "steps": "March forwards driving one knee to hip height, opposite arm swinging, for six steps. Then run 10m smoothly out of the march. Keep the march tall — if you lean back, slow it down.", "dose": "4 × (6 steps + 10m)", "time": "8 min", "note": "Mechanics drill. Coordination work suits a growth spurt."}, {"v": "any", "title": "Build 20, hold 10", "kit": "Cones", "steps": "Mark 30m. Run the first 20m building speed gradually, then hold that speed for 10m without straining. Stop the set if the last 10m feels like a fight.", "dose": "5 × 30m", "time": "9 min", "note": "Sub-maximum top speed, which is the ceiling for this band."}, {"v": "any", "title": "Kneeling start into 10 metres", "kit": "Cones", "steps": "Kneel on one knee facing the lane. Stand up and run 10m in one movement, without pausing between standing and running. Alternate the kneeling leg each rep.", "dose": "6 × 10m", "time": "7 min", "note": "A different first step each time, at a short distance."}], "POWER": [{"v": "any", "title": "Squat jump, measured", "kit": "A phone", "steps": "Squat to about a quarter of the way down, hold two seconds, then jump straight up with no arm swing. Film one rep side-on and check that your hips and shoulders rise together.", "dose": "4 × 3 jumps", "time": "7 min", "note": "No arm swing means the legs do the work. Good during a growth spurt."}, {"v": "any", "title": "Standing long jump, measured", "kit": "A tape measure", "steps": "Jump forwards from a line with both feet, land and hold, then measure heel to line. Take three attempts and write down the best. Do not chase a number at the cost of a landing that slides.", "dose": "3 × 3 jumps", "time": "8 min", "note": "Tests horizontal power without any added load."}], "AGILITY": [{"v": "any", "title": "Ball roll, turn and chase", "kit": "A ball, a wall", "steps": "Roll the ball gently against a wall so it comes back at an angle. Move to meet it, turn your hips and go with it in one movement. Roll it so you cannot predict the angle.", "dose": "10 reps", "time": "7 min", "note": "The turn is unplanned, which is what makes it agility."}, {"v": "home", "title": "Quick feet between two lines", "kit": "Tape", "steps": "Mark two lines 1m apart. Step across and back as fast as you can control for ten seconds, staying low. Stop if your heels start clicking together.", "dose": "5 × 10 seconds", "time": "5 min", "note": "Foot speed indoors with no turning to worry about."}], "ENGINE": [{"v": "any", "title": "Easy 8-minute run, talk test", "kit": "A watch", "steps": "Run easily for eight minutes on any route. Every two minutes say a sentence out loud. If you cannot finish the sentence, walk for thirty seconds.", "dose": "8 minutes", "time": "8 min", "note": "Aerobic base without intervals."}, {"v": "gym", "title": "Bike or rower, steady", "kit": "Gym", "steps": "Set the bike or rower to an easy resistance and go steadily for twelve minutes. Keep the effort where you could hold a conversation, and stop if your legs feel heavy rather than tired.", "dose": "12 minutes", "time": "12 min", "note": "Conditioning that takes the load off growing joints."}, {"v": "any", "title": "Beep 15-15, four reps", "kit": "A phone with the beep timer open", "steps": "Open the beep timer on 15-15 and do four reps, not six. Jog between reps and stop while you still feel like you could do one more.", "dose": "4 reps", "time": "6 min", "note": "First taste of intervals. Four reps is the dose for this band."}]}, "15–16": {"SPEED": [{"v": "any", "title": "Split stance 10 metres, timed", "kit": "Cones, a phone", "steps": "Stand with one foot forward and start on your own movement. Sprint 10m and time it from your phone. Rest fully between reps and stop the set when a time drops by more than a tenth.", "dose": "6 × 10m", "time": "10 min", "note": "Pure acceleration. The time tells you when to stop."}, {"v": "any", "title": "A-skip into 20 metres", "kit": "Nothing", "steps": "A-skip for ten metres, driving each knee up and striking under your hip, then run 20m out of it. Keep the skip rhythm even and film one rep side-on.", "dose": "5 × (10m skip + 20m)", "time": "9 min", "note": "Mechanics under a little more speed than the march."}, {"v": "any", "title": "Hill sprint, 20 metres", "kit": "A slope", "steps": "Find a gentle slope of about 5 degrees. Sprint 20m up it and walk back down. The hill forces a forward lean, so keep your first three steps short and low.", "dose": "6 × 20m", "time": "10 min", "note": "Resistance without a sled. Walk down, never run down."}], "POWER": [{"v": "any", "title": "Broad jump for distance, measured", "kit": "A tape measure", "steps": "Jump forwards from a line with both feet, land and hold two seconds, then measure. Take three attempts and record the best. Stop the set if a landing spills forwards.", "dose": "3 × 3 jumps", "time": "8 min", "note": "Horizontal power with a measured outcome."}, {"v": "any", "title": "Single-leg landing from a low step", "kit": "A low step, about 20cm", "steps": "Step off the step, land on one leg and hold for three seconds. Keep the knee over the toes and the trunk still. Alternate legs and stop the moment a landing wobbles sideways.", "dose": "3 × 4 each leg", "time": "7 min", "note": "Landing control before any drop jump volume."}], "AGILITY": [{"v": "any", "title": "5-10-5 both directions, timed", "kit": "3 cones", "steps": "Set cones 5m apart with one in the middle. Sprint 5m, touch, back 10m, touch, 5m through. Do three to the right and three to the left and time both.", "dose": "6 reps", "time": "10 min", "note": "The test, rehearsed. Time both sides and compare."}, {"v": "any", "title": "Flying 10 into a stop", "kit": "Cones, a tape measure", "steps": "Build up over 15m, then stop as short as you can in a measured zone. Mark where your heel lands and try to beat it by a few centimetres, never by diving.", "dose": "6 reps", "time": "9 min", "note": "Deceleration with a number to chase."}], "ENGINE": [{"v": "any", "title": "Tempo run, 12 minutes", "kit": "A watch", "steps": "Run twelve minutes at a pace you could hold for half an hour. Say a short sentence whenever you want to check. Do not turn it into a race at the end.", "dose": "12 minutes", "time": "12 min", "note": "Aerobic work between the harder interval days."}, {"v": "any", "title": "6 × 20m repeat sprints", "kit": "Cones, a phone", "steps": "Sprint 20m, walk back, and go again with about 20 seconds between runs. Time the first and the last to see the drop-off.", "dose": "2 sets of 6", "time": "12 min", "note": "Repeat-sprint ability with a drop-off to watch."}, {"v": "any", "title": "Ball circuit: dribble, turn, repeat", "kit": "A ball, a wall", "steps": "Dribble 10m, turn with the ball and come back, then pass against the wall and receive. Keep moving for the whole set with no standing still.", "dose": "6 × 90 seconds", "time": "12 min", "note": "Conditioning that keeps the ball involved."}]}, "17–18": {"SPEED": [{"v": "any", "title": "Split stance 20 metres, timed", "kit": "Cones, a phone", "steps": "Time 20m from a split stance, starting on your own movement. Rest three minutes between reps and stop when the times flatten out.", "dose": "5 × 20m", "time": "12 min", "note": "Acceleration with full recovery, so quality stays high."}, {"v": "any", "title": "Flying 20 off a 25m build", "kit": "Cones", "steps": "Build speed over 25m, then hold it for 20m, then coast down over 20m more. Do not stop sharply at the end of the flying section.", "dose": "5 × 65m", "time": "14 min", "note": "Top speed with a long enough build to actually reach it."}, {"v": "any", "title": "Wicket runs", "kit": "6 cones", "steps": "Set six cones in a line with a stride-length gap between them and run through, hitting a step at each gap. Adjust the gaps until the rhythm is even, then run it faster.", "dose": "5 passes", "time": "10 min", "note": "Stride length and frequency, made visible by the cones."}], "POWER": [{"v": "any", "title": "Squat jump, measured", "kit": "A phone, a wall", "steps": "Jump straight up from a quarter squat with no arm swing, and film it side-on. Measure the difference between standing reach and the mark at the top of the jump.", "dose": "4 × 3 jumps", "time": "10 min", "note": "Jump height without arm swing tells you what the legs alone do."}, {"v": "any", "title": "Lateral bound with stick", "kit": "Nothing", "steps": "Bound sideways from one leg to the other, landing and holding on each side. Keep the landing quiet and the knee tracking over the toes.", "dose": "4 × 5 each side", "time": "9 min", "note": "Sideways power with a stick, which is what change of direction needs."}], "AGILITY": [{"v": "any", "title": "Random-beep cut", "kit": "A phone with the beep timer, 4 cones", "steps": "Stand in the middle of four cones. On each random beep, sprint 5m to a cone of your own choosing and back. You cannot plan the direction, so the first step has to be reactive.", "dose": "16 reps", "time": "12 min", "note": "The only genuinely unplanned cutting here. Use the beep timer."}, {"v": "any", "title": "Decelerate then cut", "kit": "Cones", "steps": "Sprint 10m, brake hard in three steps, then cut out at 45 degrees. The braking has to finish before the cut starts, or the turn leaks speed.", "dose": "8 each side", "time": "10 min", "note": "Separates braking from turning so you can see which one fails."}], "ENGINE": [{"v": "any", "title": "Tempo run, 15 minutes", "kit": "A watch", "steps": "Fifteen minutes at a pace you could hold for an hour. Keep it honest and boring — this session is not meant to be hard.", "dose": "15 minutes", "time": "15 min", "note": "Aerobic maintenance in season."}, {"v": "any", "title": "4 × 4 on the pitch, self-paced", "kit": "A watch", "steps": "Run four minutes hard, three minutes easy, four times. Pace the first one so the fourth is the same speed as the first.", "dose": "4 × 4 min", "time": "28 min", "note": "The classic interval session, on grass."}, {"v": "any", "title": "8 × 20m with 20 seconds recovery", "kit": "Cones, a phone", "steps": "Sprint 20m, rest 20 seconds, repeat eight times. Time every rep and note where it drops by more than five per cent.", "dose": "2 sets of 8", "time": "16 min", "note": "Repeat-sprint ability with the drop-off written down."}]}, "19–23": {"SPEED": [{"v": "any", "title": "Split stance 20 metres, timed", "kit": "Cones, a phone", "steps": "Time 20m from a split stance with three minutes rest. Stop the session when two reps in a row are slower than the first.", "dose": "5 × 20m", "time": "12 min", "note": "Acceleration quality, full recovery."}, {"v": "any", "title": "Flying 40, full recovery", "kit": "Cones", "steps": "Build over 30m, hold top speed for 40m, then coast. Rest five minutes between reps — this only works when you are fresh.", "dose": "4 × 70m", "time": "18 min", "note": "Maximum velocity with the recovery it actually needs."}, {"v": "any", "title": "Filmed 30m, frame by frame", "kit": "A phone, cones", "steps": "Film 30m side-on at 60 frames per second and watch it back slowly. Count your steps in the first 10m and look for the moment your shin angle changes.", "dose": "4 × 30m", "time": "14 min", "note": "Mechanics you cannot feel but can see."}], "POWER": [{"v": "any", "title": "Countermovement jump, measured", "kit": "A wall, chalk", "steps": "Jump for maximum height with an arm swing, mark the wall, and take three attempts. Rest a minute between jumps and keep every landing quiet.", "dose": "5 × 3 jumps", "time": "12 min", "note": "Measure it. This is a test you will re-take."}, {"v": "any", "title": "Broad jump, measured", "kit": "A tape measure", "steps": "Three maximum broad jumps from a line, measured heel to line. Land and hold before measuring, and stop if a landing slides.", "dose": "4 × 3 jumps", "time": "10 min", "note": "Horizontal power with a number attached."}], "AGILITY": [{"v": "any", "title": "Gate cut at 45 degrees", "kit": "2 cones", "steps": "Approach at speed, plant outside the cone and cut through a 45-degree gate. Keep the plant foot wide enough that your knee does not collapse inwards.", "dose": "8 each side", "time": "10 min", "note": "The most common cut in a match, done properly."}, {"v": "any", "title": "5-0-5 at full pace, timed", "kit": "3 cones, a phone", "steps": "Full-speed 5-0-5 with timing gates or a phone. Three reps each direction with two minutes rest.", "dose": "6 reps", "time": "12 min", "note": "The test, at match intensity."}], "ENGINE": [{"v": "any", "title": "Tempo run, 20 minutes", "kit": "A watch", "steps": "Twenty steady minutes at a pace you could just about talk through. No surges, no finish line sprint.", "dose": "20 minutes", "time": "20 min", "note": "The aerobic floor under the harder sessions."}, {"v": "any", "title": "Beep 15-15, three sets", "kit": "A phone with the beep timer open", "steps": "Three sets of six 15-15 reps on the beep timer, with two minutes between sets. Stop any set when you cannot hold the pace.", "dose": "3 × 6 reps", "time": "22 min", "note": "Uses the free beep timer. Repeat-sprint work with the pace held honest."}, {"v": "gym", "title": "Rower intervals, 6 × 500m", "kit": "Gym", "steps": "Six 500m efforts with 90 seconds easy between. Keep the rate steady rather than sprinting the first one and dying.", "dose": "6 × 500m", "time": "22 min", "note": "Hard conditioning that spares the legs for the next day."}]}, "Adult": {"SPEED": [{"v": "any", "title": "Split stance 20 metres, timed", "kit": "Cones, a phone", "steps": "Time 20m from a split stance with full recovery. Build back into sprinting over a few weeks rather than starting at maximum.", "dose": "5 × 20m", "time": "12 min", "note": "Acceleration with recovery, scaled to how you feel."}, {"v": "any", "title": "Hill sprint, 30 metres", "kit": "A slope", "steps": "Sprint 30m up a gentle slope and walk down. Keep the effort at about 90 per cent and stop the set when your form goes.", "dose": "6 × 30m", "time": "12 min", "note": "Lower impact than flat sprinting, same intent."}, {"v": "any", "title": "Filmed 30m, side-on", "kit": "A phone, cones", "steps": "Film one 30m run side-on and watch it back. Look for whether you stand tall at contact or sit down into it.", "dose": "4 × 30m", "time": "12 min", "note": "One filmed rep is worth ten unfilmed ones."}], "POWER": [{"v": "any", "title": "Broad jump, measured", "kit": "A tape measure", "steps": "Three broad jumps from a line, measured, with a held landing. Do not chase distance on a landing that slides.", "dose": "3 × 3 jumps", "time": "9 min", "note": "Horizontal power that transfers to changing direction."}, {"v": "any", "title": "Pogo to stick, ten contacts", "kit": "Nothing", "steps": "Ten small ankle bounces, then stick the last landing for three seconds. Keep the knees soft and the noise quiet.", "dose": "4 × 10", "time": "6 min", "note": "Low-level stiffness work that is kind to the joints."}], "AGILITY": [{"v": "any", "title": "Random-beep turn, walking to jogging", "kit": "A phone with the beep timer open", "steps": "Use the random cuts mode and move in a box, turning on each beep. Start walking and build to a jog only when the turns stay controlled.", "dose": "10 minutes", "time": "10 min", "note": "Reaction work without the load of full-speed cutting."}, {"v": "any", "title": "Cone weave at a jog", "kit": "5 cones", "steps": "Weave through five cones at a steady jog, then turn and come back. Keep the steps short round each cone and the trunk upright.", "dose": "6 passes", "time": "8 min", "note": "Gentle turning volume for players coming back in."}], "ENGINE": [{"v": "any", "title": "Walk-run intervals, 20 minutes", "kit": "A watch", "steps": "Alternate three minutes of easy running with two minutes of walking for twenty minutes. Keep the running genuinely easy.", "dose": "20 minutes", "time": "20 min", "note": "The safest way back to conditioning."}, {"v": "any", "title": "Beep 30-15, 4 minutes of work", "kit": "A phone with the beep timer open", "steps": "Run the 30-15 mode for four minutes of work, then rest three minutes, then repeat once. Stop if you cannot hold the pace.", "dose": "2 × 4 min", "time": "14 min", "note": "Intermittent work using the free beep timer."}, {"v": "gym", "title": "Steady bike, 20 minutes", "kit": "Gym or a bike", "steps": "Twenty minutes on the bike at a resistance where you can talk in sentences. No sprints, no standing out of the saddle.", "dose": "20 min", "time": "20 min", "note": "Conditioning with no impact through the legs."}]}};
+    for (var b in X) {
+      if (!EXB[b]) continue;
+      for (var m in X[b]) {
+        EXB[b][m] = (EXB[b][m] || []).concat(X[b][m]);
+      }
+    }
+
+    /* --- age-fit corrections to existing drills --- */
+    function fix(band, marker, title, over) {
+      var arr = (EXB[band] || {})[marker] || [];
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i].title === title) {
+          for (var k in over) arr[i][k] = over[k];
+          return true;
+        }
+      }
+      return false;
+    }
+    /* trap bar is not a 15-16 implement */
+    fix("15\u201316", "POWER", "Loaded jump, light", {
+      kit: "Gym \u2014 two light dumbbells",
+      note: "Light load only, and only with the landing already clean."
+    });
+    /* 45 contacts is too much for a 9 year old in one drill */
+    fix("8\u201311", "POWER", "Pogo hops", { dose: "3 \u00d7 10", time: "4 min",
+      note: "Ten bounces is plenty. Small, quiet, and stop when the rhythm breaks." });
+    /* growth spurt: step-off, never a drop jump */
+    fix("12\u201314", "POWER", "Drop, land, stick", {
+      title: "Step off a low step, land and stick",
+      kit: "A low step, about 20cm",
+      note: "Step off, do not jump off. During a growth spurt landing control comes before height."
+    });
+    /* a test to failure is not a training session, and we own a real timer */
+    fix("19\u201323", "ENGINE", "Yo-Yo style shuttle sets", {
+      title: "Repeat 40m shuttles on the beep timer",
+      kit: "A phone with the beep timer open, 4 cones",
+      steps: "Open the beep timer on 15-15 mode and run shuttles over 40m. Six reps is one set, then rest two minutes and go again. Stop the set when you cannot reach the line in time.",
+      dose: "3 sets of 6 reps",
+      time: "24 min",
+      note: "Uses the free M2FT beep timer. A Yo-Yo to failure is a test, not training."
+    });
+  })();
+
+
   function key3(band, marker, venue, rot) {
     var pool = (EXB[band] || EXB.Adult)[marker] || EXB.Adult[marker];
     var elig = pool.filter(function (d) { return d.v === "any" || d.v === venue; });
@@ -296,7 +354,12 @@
     }
 
     var used = {}, plan = [], dropped = [];
+    var cap = CAP[ans.band] || 3;
+    var assign = [];
+
+    /* pass 1 - respect the quality preference, strongest day first */
     order.forEach(function (marker) {
+      if (assign.length >= cap) return;
       var need = NEED[marker];
       var slot = null;
       for (var i = 0; i < slots.length; i++) {
@@ -309,6 +372,32 @@
       }
       if (!slot) { dropped.push(marker); return; }
       used[slot.day] = true;
+      assign.push({ marker: marker, slot: slot });
+    });
+
+    /* pass 2 - a free day is worth more than an empty week.
+       Quality thresholds are preferences, not safety rules: the only
+       hard rules are no match day, and never SPEED or ENGINE the day
+       before. Anything still unplaced takes the best remaining day. */
+    order.forEach(function (marker) {
+      if (assign.length >= cap) return;
+      if (dropped.indexOf(marker) === -1) return;
+      var pick = null;
+      for (var i = 0; i < slots.length; i++) {
+        var s = slots[i];
+        if (used[s.day]) continue;
+        if (marker === "SPEED" && s.off === -1) continue;
+        if (marker === "ENGINE" && s.off === -1) continue;
+        pick = s; break;
+      }
+      if (!pick) return;
+      used[pick.day] = true;
+      dropped.splice(dropped.indexOf(marker), 1);
+      assign.push({ marker: marker, slot: pick });
+    });
+
+    assign.forEach(function (a) {
+      var marker = a.marker, slot = a.slot;
       var set = (EXB[ans.band] || EXB.Adult)[marker] || EXB.Adult[marker];
       var rot = (typeof ans.rotation === "number") ? ans.rotation : Math.floor(Date.now() / 604800000) % 3;
       var text = null;
@@ -317,10 +406,6 @@
         if (cand.v === "any" || cand.v === venue) { text = cand; break; }
       }
       if (!text) text = set[rot % set.length];
-      if (isGK) {
-        text = { v: text.v, title: text.title + " (keeper)", kit: text.kit,
-                 steps: text.steps, dose: text.dose, time: text.time, note: text.note };
-      }
       var trio = key3(ans.band, marker, venue, rot).map(function (d) {
         return { v: d.v, title: isGK ? d.title + " (keeper)" : d.title, kit: d.kit,
                  steps: d.steps, dose: d.dose, time: d.time, note: d.note || "" };
@@ -332,7 +417,7 @@
         marker: marker, markerName: C[marker].name, colour: C[marker].colour, hex: C[marker].hex,
         items: trio, mins: mins, count: trio.length,
         title: text.title, steps: text.steps, dose: text.dose, time: text.time, kit: text.kit, bandNote: text.note || "",
-        role: slot.off === -1 ? "Sharp and short — the day before" : slot.off === 1 ? "Flush the legs — the day after" : slot.off === -2 || slot.off === -3 ? "Freshest legs of the week — the session that matters" : "Away from the match — full effort"
+        role: slot.off === -1 ? "Sharp and short \u2014 the day before" : slot.off === 1 ? "Flush the legs \u2014 the day after" : slot.off === -2 || slot.off === -3 ? "Freshest legs of the week \u2014 the session that matters" : "Away from the match \u2014 full effort"
       });
     });
 
