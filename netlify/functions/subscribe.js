@@ -18,7 +18,9 @@ exports.handler = async function (event) {
   /* GET /subscribe?check=1 — configuration health check.
      Reports which variables are present, never their values, so the
      setup can be diagnosed from a browser without exposing a key. */
-  if (event.httpMethod === "GET" && /[?&]check=1/.test(event.rawQuery || event.queryStringParameters && "check=1" || "")) {
+  var qp = event.queryStringParameters || {};
+  var isCheck = String(qp.check || "") === "1" || /[?&]check=1(&|$)/.test(event.rawQuery || "");
+  if (event.httpMethod === "GET" && isCheck) {
     const k = process.env.BREVO_API_KEY || "";
     return json(200, {
       configured: !!(k && process.env.BREVO_LIST_ID),
