@@ -118,6 +118,13 @@
   .foot{margin-top:18px;font-size:.7rem;color:#5F6A7C;letter-spacing:.03em;text-align:center}
   @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
+<style id="voices">
+body.go{animation:goflash .62s ease-out}
+@keyframes goflash{0%{background-color:#17232f}55%{background-color:#121a24}100%{background-color:transparent}}
+body.go #clock,body.go .clock,body.go .phase{color:#7FD4FF!important}
+.legend{font-size:13px;line-height:1.55;color:#98A2B3;text-align:center;margin:16px auto 0;max-width:36ch;font-weight:500}
+.legend b{color:#F2F5F8}
+</style>
 </head>
 <body>
   <div class="top">
@@ -205,27 +212,48 @@
     master.gain.value = 1;
     master.connect(ac.destination);
   }
-  function beepAt(t0, freq, dur, vol) {
+  function beepAt(t0, freq, dur, vol, type, toFreq) {
     var osc = ac.createOscillator();
     var g = ac.createGain();
-    osc.type = "sine";
+    osc.type = type || "sine";
     osc.frequency.setValueAtTime(freq, t0);
+    if (toFreq) osc.frequency.exponentialRampToValueAtTime(toFreq, t0 + dur * 0.72);
     g.gain.setValueAtTime(0, t0);
     g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     osc.connect(g); g.connect(master);
     osc.start(t0); osc.stop(t0 + dur + 0.02);
   }
-  function tone(freq, dur, delay, vol) {
+  function tone(freq, dur, delay, vol, type, toFreq) {
     if (!ac || !master) return;
-    beepAt(ac.currentTime + (delay || 0), freq || 880, dur || 0.16, vol || 0.22);
+    beepAt(ac.currentTime + (delay || 0), freq || 880, dur || 0.16, vol || 0.22, type, toFreq);
+  }
+
+  /* Two different voices, deliberately.
+     COUNT-IN is a dry low tick (640Hz, square, 70ms) - it is only ever
+     counting you down, so it should be quiet and unremarkable.
+     GO is a bright rising chime (1560 -> 2100Hz, triangle, 300ms) with
+     a sharp top note on it - louder, longer, higher. You should be able
+     to tell GO from 3-2-1 with your eyes shut, from across a pitch. */
+  function tickVoice(delay) { tone(640, 0.07, delay || 0, 0.13, "square"); }
+  function goVoice(delay) {
+    var d = delay || 0;
+    tone(1560, 0.30, d, 0.34, "triangle", 2100);
+    tone(2100, 0.10, d + 0.17, 0.26, "triangle");
   }
   function cue(kind) {
-    if (kind === "go")     tone(1180, 0.14, 0, 0.26);
-    if (kind === "go3")    { tone(1180, 0.12, 0, 0.26); tone(1180, 0.12, 0.2, 0.26); tone(1180, 0.2, 0.4, 0.26); }
+    if (kind === "go")     { goVoice(0); flash(); }
+    if (kind === "go3")    { tickVoice(0); tickVoice(0.2); tickVoice(0.4); goVoice(0.6); flash(0.6); }
     if (kind === "rest")   tone(520, 0.26, 0, 0.2);
-    if (kind === "turn")   tone(940, 0.09, 0, 0.2);
+    if (kind === "turn")   tone(940, 0.08, 0, 0.18, "square");
     if (kind === "finish") { tone(660, 0.2, 0, 0.24); tone(880, 0.2, 0.22, 0.24); tone(1320, 0.34, 0.44, 0.24); }
+  }
+  /* the visual half of the same signal - GO should read as well as it sounds */
+  function flash(delay) {
+    if (delay) { setTimeout(function () { flash(); }, delay * 1000); return; }
+    document.body.classList.remove("go"); void document.body.offsetWidth;
+    document.body.classList.add("go");
+    setTimeout(function () { document.body.classList.remove("go"); }, 620);
   }
 
   /* ── clock helpers ─────────────────────────────────────────────── */
@@ -278,18 +306,18 @@
   function buildYoyo() {
     var events = [], t = COUNT_IN, marks = [];
     // count-in: three ticks then a long go
-    events.push({ t: COUNT_IN - 3000, f: 760, d: 0.09, v: 0.16 });
-    events.push({ t: COUNT_IN - 2000, f: 760, d: 0.09, v: 0.16 });
-    events.push({ t: COUNT_IN - 1000, f: 760, d: 0.09, v: 0.16 });
-    events.push({ t: COUNT_IN - 120,  f: 1240, d: 0.26, v: 0.3 });
+    events.push({ t: COUNT_IN - 3000, f: 640, d: 0.07, v: 0.13, ty: "square" });
+    events.push({ t: COUNT_IN - 2000, f: 640, d: 0.07, v: 0.13, ty: "square" });
+    events.push({ t: COUNT_IN - 1000, f: 640, d: 0.07, v: 0.13, ty: "square" });
+    events.push({ t: COUNT_IN - 120,  f: 1560, d: 0.30, v: 0.34, ty: "triangle", to: 2100 });
 
     for (var i = 0; i < YOYO_SPEEDS.length; i++) {
       var speed = YOYO_SPEEDS[i];
       var runMs = (SHUTTLE_M / (speed * 1000 / 3600)) * 1000; // 40m at this speed
       marks.push({ start: t, mid: t + runMs / 2, end: t + runMs, recover: t + runMs + RECOVERY, speed: speed, n: i + 1 });
-      events.push({ t: t, f: 1180, d: 0.13, v: 0.28 });                    // go
-      events.push({ t: t + runMs / 2, f: 940, d: 0.09, v: 0.2 });           // turn
-      events.push({ t: t + runMs, f: 1180, d: 0.13, v: 0.28 });             // back — start of recovery
+      events.push({ t: t, f: 1560, d: 0.30, v: 0.34, ty: "triangle", to: 2100 }); // GO - run
+      events.push({ t: t + runMs / 2, f: 900, d: 0.08, v: 0.18, ty: "square" }); // half way, turn
+      events.push({ t: t + runMs, f: 620, d: 0.16, v: 0.2 });                    // back - walk
       t = t + runMs + RECOVERY;
     }
     events.push({ t: t - RECOVERY + 200, f: 660, d: 0.2, v: 0.24 });
@@ -299,7 +327,7 @@
   function beginYoyo() {
     var plan = buildYoyo();
     var base = ac.currentTime + 0.15;
-    plan.events.forEach(function (e) { beepAt(base + e.t / 1000, e.f, e.d, e.v); });
+    plan.events.forEach(function (e) { beepAt(base + e.t / 1000, e.f, e.d, e.v, e.ty, e.to); });
     state = { kind: "yoyo", plan: plan, t0: performance.now() + 150, countIn: COUNT_IN };
     paint("yoyo", "Get set", "5", "91 shuttles · 10 km/h start");
     loop();
@@ -493,6 +521,16 @@
 
   reset();
 })();
+
+  /* tell the player which sound means go, in words, on the page */
+  (function () {
+    var host = document.getElementById("stage") || document.querySelector(".stage") || document.querySelector("main");
+    if (!host) return;
+    var lg = document.createElement("p");
+    lg.className = "legend";
+    lg.innerHTML = "Three low ticks count you in. <b>The bright rising chime is GO.</b>";
+    host.parentNode.insertBefore(lg, host.nextSibling);
+  })();
 </script>
 </body>
 </html>
