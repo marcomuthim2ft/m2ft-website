@@ -533,7 +533,7 @@ window.M2FTPDF = (function () {
     y += 1;
 
     p.plan.forEach(function (s, si) {
-      if (si === 2) { foot(); newPage(); kick("The sessions themselves"); h1("The Key 3, continued.", 15); y += 1.2; rule(ACCENT, 26); y += 1; }
+      if (si === 2 || y > LIMIT - 40) { foot(); newPage(); kick("The sessions themselves"); h1("The Key 3, continued.", 15); y += 1.2; rule(ACCENT, 26); y += 1; }
       var c = s.hex;
       var items = s.items || [{ title: s.title, dose: s.dose, time: s.time, kit: s.kit, steps: s.steps, note: s.bandNote }];
       var inner = CW - 13;
@@ -542,9 +542,11 @@ window.M2FTPDF = (function () {
       items.forEach(function (it) {
         var sl = doc.splitTextToSize(it.steps, inner - 4);
         var nl = it.note ? doc.splitTextToSize(it.note, inner - 4) : [];
+        var hasImg = !!(p.img && p.img[it.title]);
         var needsLink = /beep/i.test(it.kit + " " + it.steps) ? 2.9 : 0;
-        lines.push({ it: it, sl: sl, nl: nl, h: 12 + sl.length * 3.0 + nl.length * 2.8 + needsLink });
-        hN += 12 + sl.length * 3.0 + nl.length * 2.8 + needsLink;
+        var imgH = hasImg ? (112 * 0.52) + 3.2 : 0;
+        lines.push({ it: it, sl: sl, nl: nl, img: hasImg, h: 12 + sl.length * 3.0 + nl.length * 2.8 + needsLink + imgH });
+        hN += 12 + sl.length * 3.0 + nl.length * 2.8 + needsLink + imgH;
       });
       doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]);
       doc.rect(M, y, CW, hN, "F");
@@ -564,6 +566,11 @@ window.M2FTPDF = (function () {
         doc.setFontSize(6.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
         var ty = yy + 7.2;
         L2.sl.forEach(function (l) { doc.text(l, M + 10.4, ty); ty += 3.0; });
+        if (L2.img) {
+          doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.12);
+          doc.addImage(p.img[L2.it.title], "JPEG", M + 10.4, ty, 112, 112 * 0.52);
+          ty += (112 * 0.52) + 3.2;
+        }
         if (L2.nl.length) {
           doc.setFont("helvetica", "italic"); doc.setFontSize(6.2);
           doc.setTextColor(255, 196, 107);
