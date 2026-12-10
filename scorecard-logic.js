@@ -2,10 +2,10 @@
    Used by scorecard.html AND by audit.mjs so the audit tests the real thing. */
 (function (root) {
   var C = {
-    SPEED:   { name: "Speed",  colour: "Cyan",    hex: [127, 212, 255] },
-    POWER:   { name: "Power",   colour: "Amber",   hex: [255, 196, 107] },
-    AGILITY: { name: "Agility", colour: "Magenta", hex: [255, 143, 208] },
-    ENGINE:  { name: "Engine",  colour: "Green",   hex: [127, 224, 168] },
+    SPEED:   { name: "Speed",  colour: "Blue",    hex: [77, 141, 255] },
+    POWER:   { name: "Power",   colour: "Yellow",   hex: [255, 201, 60] },
+    AGILITY: { name: "Agility", colour: "Red", hex: [229, 72, 77] },
+    ENGINE:  { name: "Engine",  colour: "Green",   hex: [63, 191, 106] },
     REST:    { name: "Rest",    colour: "Ink",     hex: [90, 100, 118] },
     CLUB:    { name: "Club",    colour: "Team",    hex: [200, 210, 225] }
   };

@@ -105,8 +105,8 @@ window.M2FTNORMS = (function () {
     function xOf(v) { return Math.max(0, Math.min(100, (slowEnd - v) / (slowEnd - fastEnd) * w)); }
     var segs = [
       { n: "Developing", from: slowEnd, to: T.dev, c: "#5A6476" },
-      { n: "Good club", from: T.dev, to: T.club, c: "#7FD4FF" },
-      { n: "Academy", from: T.club, to: T.acad, c: "#FFC46B" }
+      { n: "Good club", from: T.dev, to: T.club, c: "#4D8DFF" },
+      { n: "Academy", from: T.club, to: T.acad, c: "#FFC93C" }
     ];
     var svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" class="nm-chart" role="img" aria-label="Sprint band comparison">';
     segs.forEach(function (s) {
@@ -121,7 +121,7 @@ window.M2FTNORMS = (function () {
     var am = averagePos(test, "M", band), af = averagePos(test, "F", band);
     svg += '<line x1="' + am.toFixed(2) + '" y1="' + (y - 5) + '" x2="' + am.toFixed(2) + '" y2="' + (y + bh + 1) + '" stroke="#F2F5F8" stroke-width="0.7"/>';
     svg += '<text x="' + am.toFixed(2) + '" y="' + (y - 6.5) + '" text-anchor="middle" class="nm-lbl nm-lbl-m">BOYS</text>';
-    svg += '<line x1="' + af.toFixed(2) + '" y1="' + (y - 5) + '" x2="' + af.toFixed(2) + '" y2="' + (y + bh + 1) + '" stroke="#FF8FD0" stroke-width="0.7" stroke-dasharray="1.2 1"/>';
+    svg += '<line x1="' + af.toFixed(2) + '" y1="' + (y - 5) + '" x2="' + af.toFixed(2) + '" y2="' + (y + bh + 1) + '" stroke="#E5484D" stroke-width="0.7" stroke-dasharray="1.2 1"/>';
     svg += '<text x="' + af.toFixed(2) + '" y="' + (y + bh + 11) + '" text-anchor="middle" class="nm-lbl nm-lbl-f">GIRLS</text>';
     if (opts.value) {
       var vv = parseFloat(String(opts.value).replace(",", "."));
@@ -381,9 +381,9 @@ window.M2FTNORMS = (function () {
       poly.push(px.toFixed(1) + ',' + py.toFixed(1));
       var lx = cx + Math.cos(ang) * (R + 17), ly = cy + Math.sin(ang) * (R + 17);
       lbls += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" class="nm-rl"' + (a.score == null ? ' opacity="0.45"' : '') + '>' + a.short + '</text>';
-      dots += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.4" fill="' + (C[a.marker] || '#7FD4FF') + '"' + (a.score == null ? ' opacity="0.3"' : '') + '/>';
+      dots += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.4" fill="' + (C[a.marker] || '#4D8DFF') + '"' + (a.score == null ? ' opacity="0.3"' : '') + '/>';
     });
-    out += '<polygon points="' + poly.join(' ') + '" fill="rgba(127,212,255,0.13)" stroke="#7FD4FF" stroke-width="1.2"/>' + dots + lbls;
+    out += '<polygon points="' + poly.join(' ') + '" fill="rgba(127,212,255,0.13)" stroke="#4D8DFF" stroke-width="1.2"/>' + dots + lbls;
     if (P.index != null) {
       out += '<text x="' + cx + '" y="' + (cy + 2) + '" text-anchor="middle" class="nm-idx">' + P.index + '</text>';
       out += '<text x="' + cx + '" y="' + (cy + 10) + '" text-anchor="middle" class="nm-ixl">INDEX</text>';

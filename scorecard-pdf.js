@@ -6,7 +6,7 @@ window.M2FTPDF = (function () {
   var INK = [7,10,17], PANEL = [17,25,40], PANEL2 = [23,33,51];
   var TOP = [21,33,54], BOT = [6,9,15];
   var TEXT = [242,245,248], BODY = [212,221,233], MIST = [168,181,199];
-  var ACCENT = [127,212,255], HAIR = [44,58,84];
+  var ACCENT = [77,141,255], HAIR = [44,58,84];
   var LIMIT = 232; var TOT = 6;
   var BEEP = "https://m2ftperformance.com/beep";
 
@@ -119,17 +119,17 @@ window.M2FTPDF = (function () {
     PAGE = 1; bg();
 
     /* four marker bars down the right edge */
-    var BARS = [[127,212,255],[255,196,107],[255,143,208],[127,224,168]];
+    var BARS = [[77,141,255],[255,201,60],[229,72,77],[63,191,106]];
     BARS.forEach(function (b, i) {
       doc.setFillColor(b[0], b[1], b[2]);
       doc.rect(W - 13.5, 58 + i * 46, 2.8, 34, "F");
     });
 
     doc.setFont("helvetica", "bold"); doc.setFontSize(7.9);
-    doc.setTextColor(127, 212, 255);
+    doc.setTextColor(77, 141, 255);
     doc.text("M2FT   \u00b7   MARCO MUTHI PERFORMANCE", M, 42);
 
-    doc.setDrawColor(127, 212, 255); doc.setLineWidth(0.5);
+    doc.setDrawColor(77, 141, 255); doc.setLineWidth(0.5);
     doc.line(M, 48, M + 26, 48);
 
     doc.setFontSize(40.0); doc.setTextColor(242, 245, 248);
@@ -171,13 +171,13 @@ window.M2FTPDF = (function () {
     /* the timer they need for the timed sessions */
     doc.setFillColor(24, 28, 37);
     doc.rect(M, 240, CW, 18.5, "F");
-    doc.setFillColor(127, 212, 255);
+    doc.setFillColor(77, 141, 255);
     doc.rect(M, 240, 1.8, 18.5, "F");
     doc.setFont("helvetica", "bold"); doc.setFontSize(7.9); doc.setTextColor(242, 245, 248);
     doc.text("THE BEEP TIMER \u2014 FREE, NO APP NEEDED", M + 5.4, 246.4);
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(170, 182, 198);
     doc.text("Your plan uses it for the timed runs and the reaction drills. Open it on your phone before you start.", M + 5.4, 251.4);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(8.1); doc.setTextColor(127, 212, 255);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.1); doc.setTextColor(77, 141, 255);
     doc.textWithLink("m2ftperformance.com/beep", M + 5.4, 256.6, { url: BEEP });
 
     doc.setDrawColor(42, 49, 64); doc.line(M, H - 34, W - M, H - 34);
@@ -185,9 +185,9 @@ window.M2FTPDF = (function () {
     doc.text("MARCO MUTHI   \u00b7   EPSOM, SURREY   \u00b7   +44 7852 710207", M, H - 28.4);
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.0); doc.setTextColor(120, 132, 150);
     doc.text("marco@officialm2ft.com   \u00b7   Enhanced DBS   \u00b7   Public liability insured", M, H - 24.4);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(7.7); doc.setTextColor(127, 212, 255);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.7); doc.setTextColor(77, 141, 255);
     doc.text("m" + "2ftperformance.com", W - M, H - 24.4, { align: "right" });
-    doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.setTextColor(127, 212, 255);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.setTextColor(77, 141, 255);
     doc.textWithLink("@m2football", M, H - 18.2, { url: "https://www.instagram.com/m2football" });
     doc.setFont("helvetica", "normal"); doc.setTextColor(168, 181, 199);
     doc.textWithLink("Instagram", M + 18, H - 18.2, { url: "https://www.instagram.com/m2football" });
@@ -311,7 +311,7 @@ window.M2FTPDF = (function () {
         y += 1.8;
       });
     }
-    anchor("The gap you can't see is the one you keep training around.", [127,224,168]);
+    anchor("The gap you can't see is the one you keep training around.", [63,191,106]);
     foot();
 
     /* ══ PAGE 2 — ATHLETE PROFILE ══ */
@@ -341,7 +341,7 @@ window.M2FTPDF = (function () {
         pts.push(pxy(i, f2));
       });
 
-      doc.setFillColor(28, 44, 58);
+      doc.setFillColor(20, 33, 56);
       for (var q = 0; q < nAx; q++) { var A = pts[q], B = pts[(q + 1) % nAx]; doc.triangle(cx, cy, A[0], A[1], B[0], B[1], "F"); }
       doc.setDrawColor(ACCENT[0], ACCENT[1], ACCENT[2]); doc.setLineWidth(0.4);
       for (var q2 = 0; q2 < nAx; q2++) { var A2 = pts[q2], B2 = pts[(q2 + 1) % nAx]; doc.line(A2[0], A2[1], B2[0], B2[1]); }
@@ -357,7 +357,7 @@ window.M2FTPDF = (function () {
       y = cy + R * 1.34 + 6;
 
       /* marker key — the four colours the radar dots use, one line */
-      var KEY = [["SPEED","cyan","10m + 30m"],["POWER","amber","jump + grip"],["AGILITY","magenta","turn + braking"],["ENGINE","green","repeat sprint"]];
+      var KEY = [["SPEED","blue","10m + 30m"],["POWER","yellow","jump + grip"],["AGILITY","red","turn + braking"],["ENGINE","green","repeat sprint"]];
       doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text("THE FOUR MARKERS", M, y + 1.4);
       var kx0 = M + 30;
@@ -418,7 +418,7 @@ window.M2FTPDF = (function () {
       y += 1.5;
       wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses jump means, strength handgrip, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice.", CW, 7.0, 3.08, MIST);
     }
-    anchor("Seven axes. Published standards where they exist \u2014 and nothing invented where they don\u2019t.", [255,196,107]);
+    anchor("Seven axes. Published standards where they exist \u2014 and nothing invented where they don\u2019t.", [255,201,60]);
     foot();
 
     /* ══ PAGE 5 — WHERE YOU SIT ══ */
@@ -484,7 +484,7 @@ window.M2FTPDF = (function () {
     y += 2;
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.4);
     var dis = doc.splitTextToSize("How the estimates are made. Every published figure is a band average, not a percentile table. We turn your number into a position by assuming a spread around that average \u2014 15% for jumps and grip, 6% for the 10m split, 18% for the engine \u2014 and we tell you that rather than hiding it. A grassroots player will usually sit below an academy average, so being below it is normal and not a judgement. Your own retest in six weeks is worth more than any row on this page.", CW - 11);
-    card(7.4 + dis.length * 3.3, [255,196,107]);
+    card(7.4 + dis.length * 3.3, [255,201,60]);
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.1); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
     dis.forEach(function (l, i) { doc.text(l, M + 5.8, y + 5.2 + i * 3.3); });
     y += 9 + dis.length * 3.3;
@@ -560,7 +560,7 @@ window.M2FTPDF = (function () {
     newPage();
     kick("Two things no questionnaire reaches");
     h1("How you land. How you stop.", 17);
-    y += 1.2; rule([255,143,208], 30);
+    y += 1.2; rule([229,72,77], 30);
     wrap("These two are why the testing day exists. Neither can be guessed from an answer, both predict what happens to a player over a season, and both are trainable from the first session.", CW, 8.3, 3.71, MIST);
     y += 4;
 
@@ -570,12 +570,12 @@ window.M2FTPDF = (function () {
       var lessV = parseFloat(String(SCR.less).replace(",", "."));
       var bandLab = !isFinite(lessV) ? "recorded" :
         (lessV < 4 ? "Excellent" : lessV <= 5 ? "Good" : lessV <= 6 ? "Moderate" : "Poor");
-      card(15, [255,143,208]);
+      card(15, [229,72,77]);
       doc.setFont("helvetica", "bold"); doc.setFontSize(7.9); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text("YOUR SCORE", M + 6.4, y + 5.6);
       doc.setFontSize(17.0); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
       doc.text(String(SCR.less), M + 6.4, y + 13.2);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(8.3); doc.setTextColor([255,143,208][0], [255,143,208][1], [255,143,208][2]);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.3); doc.setTextColor([229,72,77][0], [229,72,77][1], [229,72,77][2]);
       doc.text(bandLab.toUpperCase(), M + 30, y + 7.4);
       doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
       doc.text("Padua scale \u00b7 under 4 excellent \u00b7 4\u20135 good \u00b7 5\u20136 moderate \u00b7 over 6 poor", M + 30, y + 11.4);
@@ -586,14 +586,14 @@ window.M2FTPDF = (function () {
         doc.text("WHAT WE'D COACH FIRST", M, y); y += 4.4;
         SCR.faults.forEach(function (f) {
           if (y > LIMIT - 8) return;
-          doc.setFillColor([255,143,208][0], [255,143,208][1], [255,143,208][2]);
+          doc.setFillColor([229,72,77][0], [229,72,77][1], [229,72,77][2]);
           doc.circle(M + 1.2, y - 1.1, 0.85, "F");
           wrap(f, CW - 6, 8.6, 3.78, BODY, "normal", 5);
           y += 0.8;
         });
       }
     } else {
-      card(19, [255,143,208]);
+      card(19, [229,72,77]);
       doc.setFont("helvetica", "bold"); doc.setFontSize(7.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
       doc.text("Not measured yet \u2014 and it is the first thing we do on the day.", M + 6.4, y + 7.2);
       doc.setFont("helvetica", "normal"); doc.setFontSize(7.3); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
@@ -633,7 +633,7 @@ window.M2FTPDF = (function () {
     lbl("Braking \u2014 the sprint to stop");
     var DEC = (N && N.DECEL && N.DECEL[p.band]) ? N.DECEL[p.band] : { approach: 20, mean: 7.93 };
     var decV = (NUMS.filter(function (q) { return q.k === "decel"; })[0] || {}).value;
-    card(16, [255,143,208]);
+    card(16, [229,72,77]);
     doc.setFont("helvetica", "bold"); doc.setFontSize(7.3); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
     doc.text("PROTOCOL FOR YOUR BAND", M + 6.4, y + 5.4);
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.9); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
@@ -667,17 +667,17 @@ window.M2FTPDF = (function () {
        ["Trunk folds forward", "The stop becomes a collapse. Braking distance grows and the turn gets slower the harder you arrive.", "Sprint to stop, chest up for two counts."]
       ].forEach(function (f, fi) {
         if (y > LIMIT - 24) return;
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(255, 143, 208);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(229, 72, 77);
         doc.text(f[0], M, y + 2.4);
         y += 5.6;
         wrap(f[1], CW - 4, 8.4, 3.55, BODY);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.1); doc.setTextColor(127, 224, 168);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.1); doc.setTextColor(63, 191, 106);
         doc.text("FIRST FIX  " + f[2].toUpperCase(), M, y + 1.2);
         y += 5.4;
         if (fi < 2) { y += 1.6; }
       });
     }
-    anchor("Train the stop and the turn takes care of itself. Train the turn and you're guessing.", [255,143,208]);
+    anchor("Train the stop and the turn takes care of itself. Train the turn and you're guessing.", [229,72,77]);
     foot();
 
     /* ══ PAGE 5 — THE WEEK ══ */
@@ -776,7 +776,7 @@ window.M2FTPDF = (function () {
       });
     }
 
-    anchor("Freshest legs to the weakest marker. Everything else waits its turn.", [255,143,208]);
+    anchor("Freshest legs to the weakest marker. Everything else waits its turn.", [229,72,77]);
     foot();
 
     /* ══ PAGE 6 — SESSIONS + NEXT ══ */
@@ -834,12 +834,12 @@ window.M2FTPDF = (function () {
         }
         if (L2.nl.length) {
           doc.setFont("helvetica", "italic"); doc.setFontSize(7.0);
-          doc.setTextColor(255, 196, 107);
+          doc.setTextColor(255, 201, 60);
           L2.nl.forEach(function (l) { doc.text(l, M + 10.4, ty); ty += 2.8; });
         }
         if (/beep/i.test(L2.it.kit + " " + L2.it.steps)) {
           doc.setFont("helvetica", "bold"); doc.setFontSize(7.5);
-          doc.setTextColor(127, 212, 255);
+          doc.setTextColor(77, 141, 255);
           doc.textWithLink("Open the timer \u2192 m2ftperformance.com/beep", M + 10.4, ty, { url: BEEP });
           ty += 2.9;
         }
