@@ -7,6 +7,7 @@ window.M2FTPDF = (function () {
   var TEXT = [242,245,248], BODY = [214,222,232], MIST = [170,182,198];
   var ACCENT = [127,212,255], HAIR = [42,49,64];
   var LIMIT = 232; var TOT = 6;
+  var BEEP = "https://m2ftperformance.com/beep";
 
   function build(p) {
     var L = window.M2FTLogic;
@@ -142,6 +143,18 @@ window.M2FTPDF = (function () {
     doc.setTextColor(140, 152, 168);
     var cov = doc.splitTextToSize("Every session in this plan is three exercises. Not four. Not five. The Key 3.", CW);
     cov.forEach(function (l, i) { doc.text(l, M, 238 + i * 3.4); });
+
+    /* the timer they need for the timed sessions */
+    doc.setFillColor(24, 28, 37);
+    doc.rect(M, 252, CW, 20, "F");
+    doc.setFillColor(127, 212, 255);
+    doc.rect(M, 252, 1.8, 20, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.4); doc.setTextColor(242, 245, 248);
+    doc.text("THE BEEP TIMER \u2014 FREE, NO APP NEEDED", M + 5.4, 258.2);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(6.4); doc.setTextColor(170, 182, 198);
+    doc.text("Your plan uses it for the timed runs and the reaction drills. Open it on your phone before you start.", M + 5.4, 263.2);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(127, 212, 255);
+    doc.textWithLink("m2ftperformance.com/beep", M + 5.4, 268.6, { url: BEEP });
 
     doc.setDrawColor(42, 49, 64); doc.line(M, H - 40, W - M, H - 40);
     doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(170, 182, 198);
@@ -529,8 +542,9 @@ window.M2FTPDF = (function () {
       items.forEach(function (it) {
         var sl = doc.splitTextToSize(it.steps, inner - 4);
         var nl = it.note ? doc.splitTextToSize(it.note, inner - 4) : [];
-        lines.push({ it: it, sl: sl, nl: nl, h: 12 + sl.length * 3.0 + nl.length * 2.8 });
-        hN += 12 + sl.length * 3.0 + nl.length * 2.8;
+        var needsLink = /beep/i.test(it.kit + " " + it.steps) ? 2.9 : 0;
+        lines.push({ it: it, sl: sl, nl: nl, h: 12 + sl.length * 3.0 + nl.length * 2.8 + needsLink });
+        hN += 12 + sl.length * 3.0 + nl.length * 2.8 + needsLink;
       });
       doc.setFillColor(PANEL[0], PANEL[1], PANEL[2]);
       doc.rect(M, y, CW, hN, "F");
@@ -554,6 +568,12 @@ window.M2FTPDF = (function () {
           doc.setFont("helvetica", "italic"); doc.setFontSize(6.2);
           doc.setTextColor(255, 196, 107);
           L2.nl.forEach(function (l) { doc.text(l, M + 10.4, ty); ty += 2.8; });
+        }
+        if (/beep/i.test(L2.it.kit + " " + L2.it.steps)) {
+          doc.setFont("helvetica", "bold"); doc.setFontSize(6.1);
+          doc.setTextColor(127, 212, 255);
+          doc.textWithLink("Open the timer \u2192 m2ftperformance.com/beep", M + 10.4, ty, { url: BEEP });
+          ty += 2.9;
         }
         yy += L2.h;
       });
