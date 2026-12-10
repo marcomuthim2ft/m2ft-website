@@ -384,7 +384,7 @@ window.M2FTPDF = (function () {
 
     if (y < LIMIT - 8) {
       y += 1.5;
-      wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses jump means, strength handgrip, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice.", CW, 5.9, 2.6, MIST);
+      wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses jump means, strength handgrip, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice.", CW, 6.5, 2.86, MIST);
     }
     anchor("Seven axes. Published standards where they exist \u2014 and nothing invented where they don\u2019t.", [255,196,107]);
     foot();
