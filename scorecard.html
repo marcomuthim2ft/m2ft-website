@@ -365,13 +365,35 @@
             <input type="hidden" name="form-name" value="scorecard">
             <input type="hidden" name="diagnosis" id="fDiag">
             <input type="hidden" name="profile" id="fProfile">
-            <label for="ph">Your WhatsApp number &mdash; so Marco can reply</label>
             <input type="text" name="first_name" id="fn" placeholder="First name" required>
-            <input type="tel" name="phone" id="ph" placeholder="WhatsApp number, e.g. 07700 900123" required><input type="email" name="email" id="em" placeholder="Email (optional)" style="margin-top:-.5rem"><p class="foot" style="margin:-.2rem 0 .9rem">We build your report on your phone and open WhatsApp with it ready to send. No waiting on email.</p>
+            <input type="email" name="email" id="em" placeholder="Email address" required autocomplete="email">
+            <input type="tel" name="phone" id="ph" placeholder="Mobile (optional &mdash; only if you want a call back)">
+
+            <input type="hidden" name="newsletter_consent" id="fConsent" value="no">
+            <input type="hidden" name="consent_text" id="fConsentText" value="">
+            <input type="hidden" name="consent_at" id="fConsentAt" value="">
+
+            <label class="consent" for="nl">
+                <input type="checkbox" id="nl" value="yes">
+                <span>Email me Marco&rsquo;s training emails &mdash; most days, with drills, testing dates and offers. I can unsubscribe any time with one click.</span>
+            </label>
+            <p class="consent-note">That box is optional. Your report is built either way &mdash; leave it unticked and you still get the full profile. How we handle your details: <a href="/privacy-policy" target="_blank" rel="noopener">privacy policy</a>.</p>
+
             <button class="cta" type="submit" id="sendBtn">Build my profile &rarr;</button>
             <a class="cta ghost" href="tel:+447852710207">Book a testing day &mdash; call Marco</a>
-            <p class="foot">The full profile is a four-page report: your diagnosis explained, the four markers in your age band, a drill for each, and what happens on a testing day. We send it by hand &mdash; usually within a day. No newsletter, no list.</p>
+            <p class="foot">The profile is built in your browser and saved to your phone &mdash; no waiting. Nothing is sent anywhere until you tap send above.</p>
         </form>
+
+        <style id="consentcss">
+.consent{display:grid;grid-template-columns:20px 1fr;gap:.7rem;align-items:start;margin:.2rem 0 .5rem;cursor:pointer;font-size:.92rem;line-height:1.5;color:var(--text)}
+.consent input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:.15rem 0 0;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--panel-2);cursor:pointer;position:relative;flex:0 0 auto}
+.consent input:checked{background:var(--accent);border-color:var(--accent)}
+.consent input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #090B10;border-width:0 2.4px 2.4px 0;transform:rotate(42deg)}
+.consent input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.consent-note{font-size:.78rem;line-height:1.55;color:var(--mist);margin:.1rem 0 1rem;padding-left:27px}
+.consent-note a{color:var(--accent)}
+@media(max-width:430px){.consent{font-size:.88rem}.consent-note{padding-left:0}}
+</style>
 
         <form name="existing-numbers" data-netlify="true" hidden>
             <input type="hidden" name="form-name" value="existing-numbers">
@@ -577,6 +599,16 @@
 
             var fd = new FormData(form);
             var fn = ($('fn').value || 'player').trim().split(/\s+/)[0];
+
+            /* consent record — what they agreed to, when, and the exact
+               wording they saw. Needed to evidence consent if challenged. */
+            var nlBox = $('nl');
+            var consented = !!(nlBox && nlBox.checked);
+            $('fConsent').value = consented ? 'yes' : 'no';
+            $('fConsentText').value = consented
+                ? (document.querySelector('.consent span') || {}).textContent.trim()
+                : '';
+            $('fConsentAt').value = consented ? new Date().toISOString() : '';
             var payload = new URLSearchParams();
             payload.append('form-name', 'scorecard');
             payload.append('first_name', $('fn').value);
