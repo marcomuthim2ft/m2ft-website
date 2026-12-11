@@ -2113,3 +2113,28 @@ body { overflow-wrap: break-word; }
 .pos-card p { font-size: .8rem; line-height: 1.55; color: var(--mist); }
 @media (max-width: 900px) { .positions-grid { grid-template-columns: repeat(2,1fr); } }
 @media (max-width: 560px) { .positions-grid { grid-template-columns: 1fr; } }
+
+/* Offer band — the price line, its own section under the hero video */
+.offer-band {
+    background: #090B10;
+    border-bottom: 1px solid var(--line);
+    padding: clamp(1.8rem, 3.4vw, 2.8rem) 0 clamp(1.7rem, 3.2vw, 2.6rem);
+}
+.offer-line {
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-body);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    text-indent: 0.09em;
+    font-size: clamp(1rem, 2.1vw, 1.55rem);
+    line-height: 1.5;
+    color: var(--text);
+}
+.offer-line em { font-style: normal; font-weight: 700; color: var(--accent); }
+.offer-line .sep { margin: 0 0.85rem; color: rgba(242,245,248,.34); }
+@media (max-width: 620px) {
+    .offer-line { font-size: 0.92rem; letter-spacing: 0.06em; line-height: 1.9; }
+    .offer-line .sep { display: block; height: 0; overflow: hidden; margin: 0; }
+}
