@@ -101,7 +101,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="marco.css?v=109">
+    <link rel="stylesheet" href="marco.css?v=110">
 </head>
 <body>
     <nav class="nav" id="nav">
@@ -136,7 +136,26 @@
     <!-- 1a. THE OFFER LINE — prices, in their own band, directly under the hero -->
     <section class="offer-band" aria-label="Pricing">
         <div class="container">
-            <p class="offer-line">Club days from <em>&pound;30</em> per head<span class="sep">&middot;</span>Individual <em>&pound;70</em></p>
+            <div class="offer-grid">
+                <div class="offer-cell">
+                    <div class="oc-label">Club day</div>
+                    <div class="oc-price">from <em>&pound;30</em><span>per head</span></div>
+                    <p>Squad tested as one. Every player benchmarked, a readout for your coaches.</p>
+                    <span class="oc-min">Minimum ten players</span>
+                </div>
+                <div class="offer-cell">
+                    <div class="oc-label">Individual profile</div>
+                    <div class="oc-price"><em>&pound;70</em><span>one off</span></div>
+                    <p>The test hour, the full profile, and the first four-week block of sessions.</p>
+                    <span class="oc-min">No commitment beyond it</span>
+                </div>
+                <div class="offer-cell oc-online">
+                    <div class="oc-label">Online coaching</div>
+                    <div class="oc-price"><em>&pound;35</em><span>per month</span></div>
+                    <p>A new block every four weeks, a monthly video review, and your profile updated at each retest.</p>
+                    <span class="oc-min">Retest every six weeks &mdash; included</span>
+                </div>
+            </div>
         </div>
     </section>
 
