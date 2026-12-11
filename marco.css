@@ -2191,3 +2191,76 @@ body { overflow-wrap: break-word; }
     .offer-line { font-size: 0.92rem; letter-spacing: 0.06em; line-height: 1.9; }
     .offer-line .sep { display: block; height: 0; overflow: hidden; margin: 0; }
 }
+
+/* ==========================================================================
+   NAV — one line per item, at every width
+   ========================================================================== */
+
+.nav-inner { gap: clamp(1rem, 2.2vw, 2rem); }
+
+.wordmark {
+    font-size: clamp(0.8rem, 1.05vw, 1.05rem);
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+
+.nav-links { gap: clamp(0.85rem, 1.55vw, 1.7rem); flex-wrap: nowrap; }
+.nav-links li { flex: 0 0 auto; }
+.nav-links a { white-space: nowrap; letter-spacing: 0.1em; }
+
+/* the cramped middle zone: shrink before wrapping */
+@media (max-width: 1240px) {
+    .nav-links a { font-size: 0.78rem; letter-spacing: 0.08em; }
+    .nav-cta a { font-size: 0.74rem; letter-spacing: 0.06em; padding-left: 1.05rem; padding-right: 1.05rem; }
+    .wordmark { font-size: 0.82rem; }
+}
+
+/* collapse to the menu earlier — this is where it used to start wrapping */
+@media (max-width: 1080px) {
+    .nav-toggle { display: block; }
+    .nav-links {
+        position: fixed;
+        inset: var(--nav-h) 0 0 0;
+        background: rgba(9, 11, 16, 0.98);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        gap: 0;
+        padding: 0 clamp(1.4rem, 7vw, 3rem);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+        z-index: 99;
+        overflow-y: auto;
+    }
+    .nav.open .nav-links { opacity: 1; pointer-events: auto; }
+    .nav-links li { border-bottom: 1px solid var(--line); }
+    .nav-links li:first-child { border-top: 1px solid var(--line); }
+    .nav-links a {
+        display: block;
+        font-size: 1.05rem;
+        letter-spacing: 0.14em;
+        opacity: 1;
+        padding: 1.15rem 0;
+    }
+    .nav-cta {
+        border-bottom: 0;
+        margin: 1.6rem 0 0;
+    }
+    .nav-cta a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        font-size: 0.86rem;
+        padding: 1.05rem 1rem;
+    }
+    .wordmark { font-size: 0.9rem; letter-spacing: 0.06em; }
+}
+
+@media (max-width: 420px) {
+    .wordmark { font-size: 0.74rem; letter-spacing: 0.04em; }
+    .nav-inner { padding-right: 1rem; }
+}
