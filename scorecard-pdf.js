@@ -139,7 +139,7 @@ window.M2FTPDF = (function () {
 
     doc.setFont("helvetica", "normal"); doc.setFontSize(13.0);
     doc.setTextColor(170, 182, 198);
-    doc.text("Seven measured, four coached.", M, 148);
+    doc.text("Seven measured, four coached.  Every number you own.", M, 148);
 
     doc.setDrawColor(42, 49, 64); doc.setLineWidth(0.16);
     doc.line(M, 163, W - M, 163);
@@ -207,10 +207,10 @@ window.M2FTPDF = (function () {
 
     [["01", "WHAT A CLUB IS ACTUALLY WATCHING",
       "Three windows, in every trial and every match. The first five metres of a loose ball. The duel or the second ball, where contact happens. The last twenty minutes, when work rate shows. Sprint, power and engine sit behind those three windows. Agility is what joins them together."],
-     ["02", "WHY SEVEN AXES, AND FOUR MARKERS",
+     ["02", "WHY SEVEN MEASUREMENTS, AND FOUR MARKERS",
       "Seven things can be measured in an hour with a phone, a tape and a wall. Four of them are coached together. Splitting acceleration from top speed \u2014 and power from strength \u2014 is what stops two completely different players being handed the same programme."],
      ["03", "WHY THE STANDARDS ARE PRINTED",
-      "Where a published youth standard exists, it is named on the page and you are scored against it. Where it does not \u2014 the turn, and most girls' bands \u2014 the axis becomes your own baseline instead of an invented number. Every row tells you which one it is."]
+      "Where a published youth standard exists, it is named on the page and you are scored against it. Where it does not \u2014 the turn, and most girls' bands \u2014 that measurement becomes your own baseline instead of an invented number. Every row tells you which one it is."]
     ].forEach(function (w) {
       if (y > LIMIT - 46) return;
       doc.setFont("helvetica", "bold"); doc.setFontSize(7.3); doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
@@ -237,8 +237,8 @@ window.M2FTPDF = (function () {
     }
     if (y < 218) {
       lbl("What is in this book");
-      [["1", "Your profile", "Seven axes scored against published band data, page 4."],
-       ["2", "Where you sit", "A percentile estimate for each axis, page 5."],
+      [["1", "Your profile", "Seven measurements scored against published band data, page 4."],
+       ["2", "Where you sit", "A percentile estimate for each measurement, page 5."],
        ["3", "How you land and stop", "The two things only a testing day can measure, page 7."],
        ["4", "Your week", "Four weeks of it, colour-coded to the marker that needs it, page 8."],
        ["5", "The sessions", "Three exercises each. Exactly what to do, and in what order."]
@@ -320,7 +320,7 @@ window.M2FTPDF = (function () {
     kick("The Muthi Athlete Profile   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
     h1("The Muthi Athlete Profile", 19);
     y += 1.2; rule(ACCENT, 30);
-    wrap("Seven measured, four coached. Every number you gave us sits on one of seven axes, and those seven resolve into four colour-coded markers. Where a published band exists you are scored against it; where one doesn't, the axis becomes your own baseline and fills in as you retest.", CW, 8.2, 3.66, MIST);
+    wrap("Seven measured, four coached. Every number you gave us fills one of seven measurements, and those seven resolve into four colour-coded markers. Where a published band exists you are scored against it; where one doesn't, that measurement becomes your own baseline and fills in as you retest.", CW, 8.2, 3.66, MIST);
     y += 3;
 
     var PR = N ? N.profile(p.sex, p.band, NUMS) : null;
@@ -394,7 +394,7 @@ window.M2FTPDF = (function () {
         y += ch + 4.6;
       }
 
-      lbl("Axis by axis");
+      lbl("Measurement by measurement");
       PR.axes.forEach(function (ax) {
         if (y > LIMIT - 4) return;
         var c3 = L.C[ax.marker].hex;
@@ -418,7 +418,7 @@ window.M2FTPDF = (function () {
       y += 1.5;
       wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses jump means, strength handgrip, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice.", CW, 7.0, 3.08, MIST);
     }
-    anchor("Seven axes. Published standards where they exist \u2014 and nothing invented where they don\u2019t.", [255,201,60]);
+    anchor("Seven measurements. Published standards where they exist \u2014 and nothing invented where they don\u2019t.", [255,201,60]);
     foot();
 
     /* ══ PAGE 5 — WHERE YOU SIT ══ */
@@ -449,7 +449,7 @@ window.M2FTPDF = (function () {
     var line1 = AXS.length
       ? (unknown === AXS.length
           ? "You haven't given us any numbers yet \u2014 so here is what the band average looks like, and what to aim at on testing day."
-          : "Against the published figures for " + p.band + ", you sit ahead of the band average in " + ahead + " of the seven axes, level with it on " + even + ", and behind on " + behind + ". " + (behind ? "The ones behind are where the next block earns its money." : "Nothing here is a limitation \u2014 it just tells us what to protect."))
+          : "Against the published figures for " + p.band + ", you sit ahead of the band average in " + ahead + " of the seven measurements, level with it on " + even + ", and behind on " + behind + ". " + (behind ? "The ones behind are where the next block earns its money." : "Nothing here is a limitation \u2014 it just tells us what to protect."))
       : "";
 
     doc.setFont("helvetica", "normal"); doc.setFontSize(8.2);
@@ -512,7 +512,7 @@ window.M2FTPDF = (function () {
     /* ══ PAGE 6 — THE SEVEN AXES ══ */
     newPage();
     kick("What we measure");
-    h1("Seven axes. Nothing decorative.", 17);
+    h1("Seven measurements. Nothing decorative.", 17);
     y += 1.2; rule(ACCENT, 30);
     var bandLines = doc.splitTextToSize("Your band (" + p.band + "): " + p.battery, CW - 12);
     var bh = 8.6 + bandLines.length * 3.5;
@@ -553,7 +553,7 @@ window.M2FTPDF = (function () {
       wrap(a[5], CW - 13, 8.2, 3.19, [198, 208, 221], "normal", 12);
       y += 3.2;
     });
-    anchor("Seven axes, one hour, the same way every time. That's what makes a number worth comparing.", ACCENT);
+    anchor("Seven measurements, one hour, the same way every time. That's what makes a number worth comparing.", ACCENT);
     foot();
 
     /* ══ PAGE 4 — SCREEN + BRAKING ══ */
