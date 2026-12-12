@@ -2354,3 +2354,34 @@ body { overflow-wrap: break-word; }
     .quiz-cta .btn { width: 100%; text-align: center; }
     .quiz-sub { width: 100%; text-align: center; }
 }
+
+/* Pricing heading — sits above the three fee cells */
+.offer-head {
+    max-width: 640px;
+    margin: 0 0 clamp(1.3rem, 2.6vw, 1.9rem);
+}
+.offer-head h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 0.5rem;
+    color: var(--text);
+}
+.offer-head p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--mist);
+    max-width: 48ch;
+}
+
+/* Radar axis labels, around the ring — no text inside the chart */
+.qf-label {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    fill: rgba(203, 213, 226, 0.86);
+}
