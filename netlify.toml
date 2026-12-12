@@ -17,6 +17,13 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# Drill art gets replaced as illustrations are re-drawn, so it is cached short.
+# Static media (video, posters) is content-addressed by ?v= and can stay immutable.
+[[headers]]
+  for = "/img/drills/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
+
 [[headers]]
   for = "/img/*"
   [headers.values]
