@@ -1077,7 +1077,7 @@ h1, h2, h3, .display {
 .intro-hero-line, .intro-offer { }
 .offer-prices em { font-style: normal; font-weight: 700; color: var(--accent); }
 @media (max-width: 620px) {
-    .hero-pitch { font-size: 0.55rem; letter-spacing: 0.1em; text-indent: 0.1em; margin-top: 1.15rem; line-height: 2; }
+    .hero-pitch { font-size: 0.58rem; letter-spacing: 0.09em; text-indent: 0.09em; margin-top: 0.45rem; line-height: 1.55; }
     .offer-prices { font-size: 0.5rem; letter-spacing: 0.07em; }
 }
 @media (max-width: 620px) {
@@ -1384,7 +1384,7 @@ h1, h2, h3, .display {
 /* Hero pitch — two quiet lines under the brand line
    L1: what + where   ·   L2: the two prices, split by audience */
 .hero-pitch {
-    margin: 1.5rem 0 0;
+    margin: 0.6rem 0 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1409,7 +1409,7 @@ h1, h2, h3, .display {
 .offer-prices em { font-style: normal; color: var(--accent); }
 .offer-prices .sep { opacity: 0.5; margin: 0 0.45em; }
 @media (max-width: 620px) {
-    .hero-pitch { font-size: 0.55rem; letter-spacing: 0.1em; text-indent: 0.1em; margin-top: 1.1rem; gap: 0.25rem; }
+    .hero-pitch { font-size: 0.58rem; letter-spacing: 0.09em; text-indent: 0.09em; margin-top: 0.45rem; gap: 0.25rem; line-height: 1.55; }
     .offer-prices { font-size: 0.5rem; letter-spacing: 0.07em; text-indent: 0.07em; }
 }
 @media (max-width: 360px) {
@@ -2329,6 +2329,7 @@ body { overflow-wrap: break-word; }
 
 /* the seven-axis figure */
 .quiz-figure { max-width: 360px; margin: 0 auto; width: 100%; }
+.qf-inline { display: none; }
 .qf-svg { width: 100%; height: auto; display: block; overflow: visible; }
 .qf-core {
     font-family: var(--font-display);
@@ -2341,9 +2342,15 @@ body { overflow-wrap: break-word; }
 @media (max-width: 980px) {
     .quiz-inner { grid-template-columns: 1fr; }
     .quiz-figure { display: none; }
+    .quiz-figure.qf-inline {
+        display: block;
+        max-width: 232px;
+        margin: 0.35rem auto 1.45rem;
+    }
     .quiz-copy p { max-width: none; }
 }
 @media (max-width: 560px) {
+    .quiz-figure.qf-inline { max-width: 196px; margin: 0.2rem auto 1.2rem; }
     .quiz-cta .btn { width: 100%; text-align: center; }
     .quiz-sub { width: 100%; text-align: center; }
 }
