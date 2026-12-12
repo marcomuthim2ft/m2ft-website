@@ -728,7 +728,7 @@
                 });
                 if (!list.length) return Promise.resolve({});
                 return Promise.all(list.map(function (t) {
-                    return toDataURL('/img/drills/sm/' + m[t] + '?v=5').then(function (d) { return [t, d]; });
+                    return toDataURL('/img/drills/sm/' + m[t] + '?v=6').then(function (d) { return [t, d]; });
                 })).then(function (pairs) {
                     var o = {};
                     pairs.forEach(function (q) { if (q[1]) o[q[0]] = q[1]; });
@@ -794,7 +794,7 @@
                 list += '<li class="k3item">'
                     + '<div class="k3n">' + (i + 1) + '</div>'
                     + '<div class="k3body">'
-                    + (window.M2FTDRILLS && window.M2FTDRILLS[it.title] ? '<img class="k3img" loading="lazy" alt="" src="/img/drills/sm/' + window.M2FTDRILLS[it.title] + '?v=5">' : '')
+                    + (window.M2FTDRILLS && window.M2FTDRILLS[it.title] ? '<img class="k3img" loading="lazy" alt="" src="/img/drills/sm/' + window.M2FTDRILLS[it.title] + '?v=6">' : '')
                     + '<div class="k3t">' + it.title + '</div>'
                     + '<div class="k3meta">' + it.dose + ' &middot; ' + it.time + ' &middot; ' + it.kit + '</div>'
                     + '<p>' + it.steps + '</p>'
