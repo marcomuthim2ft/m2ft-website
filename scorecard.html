@@ -601,6 +601,20 @@
             var fd = new FormData(form);
             var fn = ($('fn').value || 'player').trim().split(/\s+/)[0];
 
+                        /* Read the newsletter box BEFORE anything is sent. It is optional
+               and unticked by default: whatever it says here is what gets
+               recorded, and it is what decides whether Brevo is called. The
+               profile itself is built either way. */
+            var nlBox = $('nl');
+            var consented = !!(nlBox && nlBox.checked);
+            var consentText = consented
+                ? (document.querySelector('.consent span') || {}).textContent.trim()
+                : '';
+            var consentAt = consented ? new Date().toISOString() : '';
+            $('fConsent').value = consented ? 'yes' : 'no';
+            $('fConsentText').value = consentText;
+            $('fConsentAt').value = consentAt;
+
             /* Nothing was ever transmitted before this: the submit handler
                called preventDefault and stopped. Record the lead first, so a
                PDF failure on an old phone can never lose the address. */
@@ -611,9 +625,9 @@
                 'phone': $('ph') ? $('ph').value : '',
                 'diagnosis': $('fDiag').value,
                 'profile': $('fProfile').value,
-                'newsletter_consent': $('fConsent').value,
-                'consent_text': $('fConsentText').value,
-                'consent_at': $('fConsentAt').value
+                'newsletter_consent': consented ? 'yes' : 'no',
+                'consent_text': consentText,
+                'consent_at': consentAt
             };
             try {
                 fetch('/', {
@@ -623,8 +637,9 @@
                 }).catch(function () {});
             } catch (e) {}
 
-            /* Only push to the mailing list when they actually opted in. */
-            if (leadData.newsletter_consent === 'yes') {
+            /* Brevo only when the box is ticked. Double opt-in: the contact is
+               not counted as subscribed until they confirm the email. */
+            if (consented) {
                 try {
                     fetch('/.netlify/functions/subscribe', {
                         method: 'POST',
@@ -634,22 +649,13 @@
                             first_name: leadData.first_name,
                             band: (window.__m2ftProfile && window.__m2ftProfile.band) || '',
                             consent: 'yes',
-                            consent_text: leadData.consent_text,
-                            consent_at: leadData.consent_at
+                            consent_text: consentText,
+                            consent_at: consentAt
                         })
                     }).catch(function () {});
                 } catch (e) {}
             }
 
-            /* consent record — what they agreed to, when, and the exact
-               wording they saw. Needed to evidence consent if challenged. */
-            var nlBox = $('nl');
-            var consented = !!(nlBox && nlBox.checked);
-            $('fConsent').value = consented ? 'yes' : 'no';
-            $('fConsentText').value = consented
-                ? (document.querySelector('.consent span') || {}).textContent.trim()
-                : '';
-            $('fConsentAt').value = consented ? new Date().toISOString() : '';
             var payload = new URLSearchParams();
             payload.append('form-name', 'scorecard');
             payload.append('first_name', $('fn').value);
