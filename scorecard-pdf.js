@@ -48,14 +48,17 @@ window.M2FTPDF = (function () {
       doc.text("Epsom, Surrey   \u00b7   marco@officialm2ft.com   \u00b7   +44 7852 710207", M + 44, H - 13.8);
       doc.setTextColor(HAIR[0] + 60, HAIR[1] + 66, HAIR[2] + 76);
       doc.text(String(PAGE) + " \u00b7 " + TOT, W - M, H - 13.8, { align: "right" });
-      doc.setFont("helvetica", "bold"); doc.setFontSize(6.7);
-      doc.setTextColor(ACCENT[0], ACCENT[1], ACCENT[2]);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.7);
+      doc.setTextColor(143, 182, 255);
       doc.textWithLink("@m2football", M, H - 9.4, { url: "https://www.instagram.com/m2football" });
-      doc.setFont("helvetica", "normal"); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.textWithLink("m2performancetraining", M + 18, H - 9.4, { url: "https://www.instagram.com/m2performancetraining" });
+      doc.setTextColor(110, 124, 142);
       doc.text("\u00b7", M + 46, H - 9.4);
+      doc.setTextColor(143, 182, 255);
       doc.textWithLink("TikTok @m2football_", M + 50, H - 9.4, { url: "https://www.tiktok.com/@m2football_" });
+      doc.setTextColor(110, 124, 142);
       doc.text("\u00b7", M + 82, H - 9.4);
+      doc.setTextColor(143, 182, 255);
       doc.textWithLink("YouTube M2 Performance Training", M + 86, H - 9.4, { url: "https://www.youtube.com/@M2PerformanceTraining" });
     }
     function wrap(str, w, size, lh, colour, style, indent) {
