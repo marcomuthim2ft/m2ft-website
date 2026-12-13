@@ -508,7 +508,7 @@ window.M2FTPDF = (function () {
     anchor("Roughly where you sit now. Exactly where you could be in six weeks is the question worth paying for.", ACCENT);
     foot();
 
-    /* ══ PAGE 6 — THE SEVEN AXES ══ */
+    /* ══ PAGE 6 — THE SIX AXES ══ */
     newPage();
     kick("What we measure");
     h1("Six measurements. Nothing decorative.", 17);
