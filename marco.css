@@ -2429,3 +2429,26 @@ body { overflow-wrap: break-word; }
 /* Eyebrows and small caps: lighter blue so they read on a dark ground */
 .eyebrow, .quiz-copy .eyebrow { color: #8FB6FF; }
 .stat-cell div[style*="uppercase"] { color: rgba(242,245,248,.82) !important; }
+
+/* Brand lockup: no trailing period, slightly tighter */
+.wordmark em { display: none; }
+.wordmark { font-size: 0.72rem; letter-spacing: 0.05em; }
+@media (max-width: 1240px) { .wordmark { font-size: 0.68rem; } }
+@media (max-width: 480px) { .wordmark { font-size: 0.64rem; } }
+
+/* Four colours, named once, in the free profile band */
+.qb-keys { display: flex; flex-wrap: wrap; gap: 0.45rem 1.15rem; margin: 0 0 0.6rem; }
+.qb-k {
+    display: inline-flex; align-items: center; gap: 0.42rem;
+    font-family: var(--font-display); font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.09em; text-transform: uppercase; color: var(--text);
+}
+.qb-k i { width: 9px; height: 9px; border-radius: 2px; display: block; }
+.qb-keynote { font-size: 0.9rem; line-height: 1.6; color: var(--mist); margin: 0 0 1.1rem; max-width: 50ch; }
+
+/* Contact strip now sits at the foot of the page */
+.trust-band.trust-bottom { border-top: 1px solid var(--line); border-bottom: 0; background: var(--panel-2); }
+.trust-bottom .trust-cell { padding-top: 1.35rem; padding-bottom: 1.35rem; }
+@media (max-width: 760px) {
+    .trust-bottom .trust-grid { grid-template-columns: 1fr 1fr; }
+}
