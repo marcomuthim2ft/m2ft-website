@@ -2424,3 +2424,7 @@ body { overflow-wrap: break-word; }
 .stat-label { font-size: 0.84rem; color: rgba(242, 245, 248, 0.9); }
 .oc-min, .consent-note, .foot { font-size: 0.82rem; }
 .k3meta { font-size: 0.84rem; }
+
+/* Eyebrows and small caps: lighter blue so they read on a dark ground */
+.eyebrow, .quiz-copy .eyebrow { color: #8FB6FF; }
+.stat-cell div[style*="uppercase"] { color: rgba(242,245,248,.82) !important; }
