@@ -207,7 +207,7 @@ window.M2FTPDF = (function () {
 
     [["01", "WHAT A CLUB IS ACTUALLY WATCHING",
       "Three windows, in every trial and every match. The first five metres of a loose ball. The duel or the second ball, where contact happens. The last twenty minutes, when work rate shows. Sprint, power and engine sit behind those three windows. Agility is what joins them together."],
-     ["02", "WHY SEVEN MEASUREMENTS, AND FOUR MARKERS",
+     ["02", "WHY SIX MEASUREMENTS, AND FOUR MARKERS",
       "Six things can be measured in a session of 60 to 90 minutes, depending on the tests and how many players are in the group. Four of them are coached together. Splitting acceleration from top speed \u2014 and the jump from the turn \u2014 is what stops two completely different players being handed the same programme."],
      ["03", "WHY THE STANDARDS ARE PRINTED",
       "Where a published youth standard exists, it is named on the page and you are scored against it. Where it does not \u2014 the turn, and most girls' bands \u2014 that measurement becomes your own baseline instead of an invented number. Every row tells you which one it is."]
