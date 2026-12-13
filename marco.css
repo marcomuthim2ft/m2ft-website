@@ -2480,16 +2480,17 @@ body { overflow-wrap: break-word; }
     color: #A8C8FF !important;
     font-weight: 600 !important;
     text-shadow: none !important;
-    letter-spacing: 0.13em;
-    text-indent: 0.13em;
+    font-size: 0.95rem !important;
+    letter-spacing: 0.045em;
+    text-indent: 0.045em;
     white-space: normal;
     text-align: center;
-    line-height: 1.5;
+    line-height: 1.45;
 }
 @media (max-width: 620px) {
     .hero-pitch { margin-top: 0.7rem; padding: 0.6rem 0.95rem 0.66rem; }
-    .hero-pitch .pitch-line { font-size: 0.8rem !important; letter-spacing: 0.07em; text-indent: 0.07em; }
+    .hero-pitch .pitch-line { font-size: 0.88rem !important; letter-spacing: 0.03em; text-indent: 0.03em; max-width: 30ch; }
 }
 @media (max-width: 400px) {
-    .hero-pitch .pitch-line { font-size: 0.75rem !important; }
+    .hero-pitch .pitch-line { font-size: 0.84rem !important; }
 }
