@@ -2551,7 +2551,7 @@ body { overflow-wrap: break-word; }
    ========================================================================== */
 .pl-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
     gap: 0.85rem;
     padding: 2.4rem 0 clamp(2.6rem, 5vw, 3.6rem);
 }
@@ -2615,6 +2615,6 @@ body { overflow-wrap: break-word; }
 }
 .pl-close:hover { color: var(--text); }
 @media (max-width: 560px) {
-    .pl-grid { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 0.7rem; padding-top: 1.9rem; }
+    .pl-grid { grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 0.7rem; padding-top: 1.9rem; }
     .pl-tile img { margin-bottom: 0.45rem; }
 }
