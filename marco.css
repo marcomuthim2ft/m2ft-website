@@ -203,7 +203,8 @@ h1, h2, h3, .display {
     inset: 0;
     z-index: -1;
     background:
-        linear-gradient(180deg, rgba(9, 11, 16, 0.45) 0%, rgba(9, 11, 16, 0.05) 34%, rgba(9, 11, 16, 0.18) 60%, rgba(9, 11, 16, 0.94) 100%),
+        linear-gradient(180deg, rgba(9, 11, 16, 0.55) 0%, rgba(9, 11, 16, 0.30) 36%, rgba(9, 11, 16, 0.46) 62%, rgba(9, 11, 16, 0.95) 100%),
+        radial-gradient(62% 30% at 50% 50%, rgba(6, 9, 15, 0.72) 0%, rgba(6, 9, 15, 0) 100%),
         linear-gradient(90deg, rgba(9, 11, 16, 0.5) 0%, rgba(9, 11, 16, 0) 60%);
 }
 
@@ -1077,7 +1078,9 @@ h1, h2, h3, .display {
 .intro-hero-line, .intro-offer { }
 .offer-prices em { font-style: normal; font-weight: 700; color: var(--accent); }
 @media (max-width: 620px) {
-    .hero-pitch { font-size: 0.78rem; letter-spacing: 0.09em; text-indent: 0.09em; margin-top: 0.45rem; line-height: 1.55; }
+    .hero-pitch { font-size: 0.78rem; letter-spacing: 0.09em; text-indent: 0.09em; margin-top: 0.45rem; line-height: 1.55;
+    text-shadow: 0 2px 14px rgba(6,9,15,.98), 0 1px 4px rgba(6,9,15,.95), 0 0 2px rgba(6,9,15,.9);
+}
     .offer-prices { font-size: 0.78rem; letter-spacing: 0.07em; }
 }
 @media (max-width: 620px) {
