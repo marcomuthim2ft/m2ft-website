@@ -164,11 +164,48 @@
 .consent-note a{color:var(--accent)}
 @media(max-width:430px){.consent{font-size:.88rem}.consent-note{padding-left:0}}
 </style>
-<style id="gatecss">
-.locked{filter:blur(7px);opacity:.28;pointer-events:none;user-select:none}
-.gateblock h2{font-size:1.16rem;margin-bottom:.5rem}
-.gateblock p{font-size:.95rem;line-height:1.6;color:var(--mist);max-width:58ch}
-.gateblock p b{color:var(--text)}
+<style id="resultcss">
+/* results header */
+.rtitle{margin-bottom:.6rem}
+.rband{margin-bottom:1.8rem}
+/* the download, first thing on the page */
+.pdfhero{display:grid;grid-template-columns:1fr auto;gap:1.6rem;align-items:center;background:linear-gradient(180deg,#17233A,#0E1626);border:1px solid rgba(77,141,255,.34);border-radius:16px;padding:1.5rem 1.6rem;margin:0 0 .7rem}
+.pdfhero-eyebrow{font-family:var(--fd);font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+.pdfhero-t{font-family:var(--fd);font-weight:800;font-size:1.32rem;line-height:1.15;letter-spacing:-.01em;margin-bottom:.4rem}
+.pdfhero-s{font-size:.9rem;line-height:1.55;color:#B9C4D4;margin:0}
+.pdfhero-host{min-width:15rem}
+.pdfhero-btn{display:block;text-align:center;text-decoration:none;white-space:normal;line-height:1.3;padding:1rem 1.2rem;font-size:.86rem}
+.pdfhero-note{font-size:.74rem;color:var(--mist);margin:.55rem 0 0;text-align:center;letter-spacing:.02em}
+.pdfhero-fine{font-size:.82rem;color:var(--mist);line-height:1.5;margin:0 0 2rem}
+/* the voluntary opt-in, last thing on the page */
+.optin{margin-top:2.6rem;border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.6rem 1.5rem;background:linear-gradient(180deg,rgba(21,25,35,.9),rgba(12,15,21,.9))}
+.optin-eyebrow{font-family:var(--fd);font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);margin-bottom:.6rem}
+.optin h3{font-family:var(--fd);font-weight:800;font-size:1.3rem;letter-spacing:-.01em;margin:0 0 .7rem}
+.optin p{font-size:.95rem;line-height:1.62;color:#C3CDDB;margin:0 0 .75rem}
+.optin p b{color:var(--text)}
+.optin form{margin-top:1.2rem}
+.optin-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.8rem}
+.optin input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:var(--fb);font-size:1rem;padding:.9rem 1rem}
+.optin input:focus{outline:none;border-color:var(--accent)}
+.optin .cta{width:100%;justify-content:center}
+.optin-fine{font-size:.8rem!important;color:var(--mist)!important;line-height:1.55;margin:.85rem 0 0!important}
+.optin-fine a{color:var(--accent)}
+.optin-msg{font-size:.84rem!important;color:#3FBF6A!important;margin:.7rem 0 0!important}
+.optin-msg.bad{color:#E5484D!important}
+.optin-done{font-size:.95rem;line-height:1.6;color:var(--text)!important;margin:1rem 0 0!important}
+@media(max-width:700px){
+  .pdfhero{grid-template-columns:1fr;gap:1.1rem;padding:1.3rem 1.2rem}
+  .pdfhero-host{min-width:0}
+  .optin{padding:1.4rem 1.2rem}
+  .optin-grid{grid-template-columns:1fr}
+  .optin .cta{width:100%}
+}
+.softask{margin:0 0 1.9rem;padding:1.05rem 1.2rem;border-left:2px solid var(--accent);background:linear-gradient(90deg,rgba(77,141,255,.10),rgba(77,141,255,0));border-radius:0 10px 10px 0}
+.softask p{font-size:.92rem;line-height:1.6;color:#C6D0DE;margin:0}
+.softask b{color:var(--text)}
+.softask-a{display:inline-block;margin-top:.6rem;font-family:var(--fd);font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.softask-a:hover{text-decoration:underline}
+@media(max-width:700px){.softask{padding:.95rem 1rem}.softask p{font-size:.88rem}}
 </style>
 </head>
 <body>
@@ -182,9 +219,9 @@
     <section class="step on" data-step="0">
         <div class="eyebrow">Free &middot; the Muthi Athlete Profile</div>
         <h1>Where do you rank,<br><span class="thin">physically?</span></h1>
-        <p class="lede">A current reading of where you are now &mdash; your stage of development, plus any numbers you already have from recent testing. Eight questions, about two minutes, then your <b>Muthi Athlete Profile</b> as a PDF. We ask for one email so it reaches your phone.</p>
+        <p class="lede">A current reading of where you are now &mdash; your stage of development, plus any numbers you already have from recent testing. Eight questions, about two minutes, then your <b>Muthi Athlete Profile</b> as a PDF, ready on the page to download.</p>
         <button class="start" id="go">Start the scorecard &rarr;</button>
-        <p class="note">Free. One email so the PDF reaches you &mdash; nothing else unless you tick the box for training emails.</p>
+        <p class="note">Free. No account, no email &mdash; the PDF is yours the moment you finish.</p>
     </section>
 
     <section class="step" data-step="1">
@@ -352,35 +389,20 @@
         <h2 class="rtitle" id="rTitle"></h2>
         <p class="rband" id="rBand"></p>
 
-        <div class="block gateblock">
-            <h2>Your profile is ready. Where should we send it?</h2>
-            <p><b>Your Muthi Athlete Profile</b> is built the moment you tap the button &mdash; a PDF to your phone, and Marco keeps the copy on file so your retest in six weeks has a starting point. We ask for the email because a profile you cannot find again is no use to you.</p>
+        <div class="pdfhero">
+            <div class="pdfhero-l">
+                <div class="pdfhero-eyebrow">Your Muthi Athlete Profile</div>
+                <div class="pdfhero-t">Your PDF is ready &mdash; take it now.</div>
+                <p class="pdfhero-s">It&rsquo;s on this page, not in an email. Tap once and it saves to your phone.</p>
+            </div>
+            <div id="pdfHost" class="pdfhero-host"></div>
         </div>
+        <p class="pdfhero-fine">Six measurements, four markers, your Key 3. Yours to keep, whatever you do next.</p>
 
-        <form class="gate" name="scorecard" method="POST" data-netlify="true" action="/scorecard-thanks.html">
-            <input type="hidden" name="form-name" value="scorecard">
-            <input type="hidden" name="diagnosis" id="fDiag">
-            <input type="hidden" name="profile" id="fProfile">
-            <input type="text" name="first_name" id="fn" placeholder="First name" required>
-            <input type="email" name="email" id="em" placeholder="Email address" required autocomplete="email">
-            <input type="tel" name="phone" id="ph" placeholder="Mobile (optional &mdash; only if you want a call back)">
-
-            <input type="hidden" name="newsletter_consent" id="fConsent" value="no">
-            <input type="hidden" name="consent_text" id="fConsentText" value="">
-            <input type="hidden" name="consent_at" id="fConsentAt" value="">
-
-            <label class="consent" for="nl">
-                <input type="checkbox" id="nl" value="yes">
-                <span>Yes, add me to Marco from M2 Performance&rsquo;s email list &mdash; training emails most days, with drills, testing dates and offers. I can unsubscribe any time with one click.</span>
-            </label>
-            <p class="consent-note">Getting your PDF is one thing; that box is another. You get the profile either way &mdash; ticking it only adds you to the training emails, and one click takes you back off. How we handle your details: <a href="/privacy-policy" target="_blank" rel="noopener">privacy policy</a>.</p>
-
-            <button class="cta" type="submit" id="sendBtn">Build my profile &rarr;</button>
-            <a class="cta ghost" href="tel:+447852710207">Book a Physical Performance Testing Session &mdash; call Marco</a>
-            <p class="foot">Your profile is built the moment you tap the button &mdash; PDF to your phone, no waiting.</p>
-        </form>
-
-        <div id="lockedRes" class="locked" aria-hidden="true">
+        <div class="softask" id="softask" hidden>
+            <p><b>That&rsquo;s your profile saved.</b> A profile is a snapshot &mdash; one drill a week is what moves it. The ones that didn&rsquo;t fit the page, plus first call when I&rsquo;m testing near you.</p>
+            <a class="softask-a" href="#optin">Get the weekly drill &rarr;</a>
+        </div>
 
         <div class="block">
             <h2>What we read from your answers</h2>
@@ -388,39 +410,62 @@
         </div>
 
         <div class="block">
-            <h2>What it's costing you</h2>
+            <h2>What it&rsquo;s costing you</h2>
             <p id="rCost"></p>
         </div>
 
         <div class="block">
-            <h2>What a questionnaire can't tell you</h2>
+            <h2>What a questionnaire can&rsquo;t tell you</h2>
             <p id="rCant"></p>
         </div>
 
         <div class="callout">
-            <b>Every word above is a prediction, not a measurement.</b> It's built from what you told us &mdash; your age band, your position, your answers. The only way to know where you actually sit is to time you.
+            <b>Every word above is a prediction, not a measurement.</b> It&rsquo;s built from what you told us &mdash; your age band, your position, your answers. The only way to know where you actually sit is to time you.
         </div>
 
         <div class="block">
             <h2>Your week, colour-coded</h2>
-            <div id="cmpWrap"></div><div id="weekPreview" class="wklist"></div><p class="foot" style="margin:.9rem 0 0">Timing a session? <a href="/beep" target="_blank" rel="noopener" style="color:var(--accent)">Open the beep timer &rarr;</a></p>
+            <div id="cmpWrap"></div><div id="weekPreview" class="wklist"></div>
+            <p class="foot" style="margin:.9rem 0 0">Timing a session? <a href="/beep" target="_blank" rel="noopener" style="color:var(--accent)">Open the beep timer &rarr;</a></p>
         </div>
 
         <div class="block">
-            <h2>Your age band's battery</h2>
+            <h2>Your age band&rsquo;s battery</h2>
             <p id="rTest"></p>
         </div>
 
-        
+        <div class="optin" id="optin">
+            <div class="optin-eyebrow">Optional</div>
+            <h3>One drill a week. That&rsquo;s the offer.</h3>
+            <p>Your profile is already yours &mdash; this is separate, and it&rsquo;s genuinely optional. Leave it blank and you lose nothing at all.</p>
+            <p>If you want it: <b>one drill a week, the ones that didn&rsquo;t fit the page</b> &mdash; picked for your age band, with the reason it works. Plus <b>first call on testing dates near you</b>, early sight of discounts, and the research worth reading on developing at your age. No filler, no daily noise.</p>
+            <form id="optin" name="scorecard" method="POST" data-netlify="true" action="/scorecard-thanks.html" novalidate>
+                <input type="hidden" name="form-name" value="scorecard">
+                <input type="hidden" name="diagnosis" id="fDiag">
+                <input type="hidden" name="profile" id="fProfile">
+                <input type="hidden" name="newsletter_consent" id="fConsent" value="yes">
+                <input type="hidden" name="consent_text" id="fConsentText" value="">
+                <input type="hidden" name="consent_at" id="fConsentAt" value="">
+                <div class="optin-grid">
+                    <input type="text" id="oname" name="first_name" placeholder="First name (optional)" autocomplete="given-name">
+                    <input type="email" id="oem" name="email" placeholder="Email address" autocomplete="email" inputmode="email">
+                </div>
+                <button class="cta" type="submit" id="osend">Send me the weekly drill</button>
+                <p class="optin-fine">That button is the only thing that signs you up. Your PDF is already on this page either way. One click unsubscribes you from anything. How we handle your details: <a href="/privacy-policy" target="_blank" rel="noopener">privacy policy</a>.</p>
+                <p class="optin-msg" id="omsg" role="status"></p>
+            </form>
+        </div>
 
+        <form name="profile-built" data-netlify="true" hidden>
+            <input type="hidden" name="form-name" value="profile-built">
+            <input name="band"><input name="band_name"><input name="weak_marker"><input name="tested"><input name="built_at">
+        </form>
         <form name="existing-numbers" data-netlify="true" hidden>
             <input type="hidden" name="form-name" value="existing-numbers">
             <input name="player"><input name="email"><input name="phone"><input name="age_band"><input name="sprint"><input name="cmj">
             <input name="slj"><input name="cod"><input name="engine"><input name="rsa"><input name="source"><input name="notes">
         </form>
 
-        </div>
-<div class="msg" id="msg"></div>
         <button class="back" id="retake">&larr; Start again</button>
     </section>
 </div>
@@ -576,9 +621,7 @@
         $('fDiag').value = diag;
         $('fProfile').value = JSON.stringify(ans);
 
-        var msg = "Hi Marco \u2014 I did the Scorecard: " + band + " " + posName + ", " + (lvl || "player") + ". It flagged " + wk.toLowerCase() + ". I'd like to book a Physical Performance Testing Session.";
         
-                $('msg').textContent = "Your WhatsApp message reads: \u201C" + msg + "\u201D";
         var DAYN = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
         var plan = L.planWeek(ans);
         var matchLabel = DAYN[ans.matchDay] + (ans.kickOff ? ', ' + ans.kickOff : '');
@@ -607,198 +650,177 @@
             goal: { know: "I'd know if I'm actually good enough", picked: "I'd get picked, or make the squad", waste: "I'd stop wasting time on the wrong training", scout: "I'd have something to show a scout or academy", confidence: "I'd feel more confident going into games" }[ans.goal] || '',
             dont: "Heavy loading, max-speed chasing, long conditioning blocks"
         };
+        buildProfilePdf();
     }
 
-    var form = document.querySelector('form[name="scorecard"]');
-    if (form) {
-        form.addEventListener('submit', function (e) {
+    /* ── The PDF is built the moment the profile renders ──────────────────
+       No email, no gate, no waiting: the file is created in this browser
+       and handed straight to the phone. The opt-in form underneath is a
+       separate, voluntary thing that cannot block the download. */
+    var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                 (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    function toDataURL(url) {
+        return fetch(url).then(function (r) {
+            return r.ok ? r.blob() : null;
+        }).then(function (b) {
+            if (!b) return null;
+            return new Promise(function (res) {
+                var fr = new FileReader();
+                fr.onload = function () { res(fr.result); };
+                fr.onerror = function () { res(null); };
+                fr.readAsDataURL(b);
+            });
+        }).catch(function () { return null; });
+    }
+
+    function preloadDrills(p) {
+        var m = window.M2FTDRILLS || {}, seen = {}, list = [];
+        (p.plan || []).forEach(function (s) {
+            (s.items || [{ title: s.title }]).forEach(function (it) {
+                if (it.title && !seen[it.title] && m[it.title]) { seen[it.title] = 1; list.push(it.title); }
+            });
+        });
+        if (!list.length) return Promise.resolve({});
+        return Promise.all(list.map(function (t) {
+            return toDataURL('/img/drills/sm/' + m[t] + '?v=11').then(function (d) { return [t, d]; });
+        })).then(function (pairs) {
+            var o = {};
+            pairs.forEach(function (q) { if (q[1]) o[q[0]] = q[1]; });
+            return o;
+        });
+    }
+
+    function pdfCardHTML(p, fname, canShare) {
+        var label, attr;
+        if (canShare) { label = 'Save my Athlete Profile to my phone'; attr = ''; }
+        else if (IS_IOS) { label = 'Open and save my Athlete Profile'; attr = ' target="_blank" rel="noopener"'; }
+        else { label = 'Download my Athlete Profile'; attr = ' download="' + fname + '"'; }
+        return '<a class="cta pdfhero-btn" id="pdfDl" href="' + window.__m2ftPdf.url + '"' + attr + '>' + label + '</a>'
+            + '<p class="pdfhero-note">PDF &middot; ready now &middot; ' + (p.band || '') + ' ' + (p.bandName || '') + '</p>';
+    }
+
+    function showSoftAsk() {
+        var sa = document.getElementById('softask');
+        if (sa) { sa.hidden = false; sa.classList.add('in'); }
+    }
+
+    /* ── The counter ────────────────────────────────────────────────────────
+       Band, weakest marker, whether they had real numbers, and the minute it
+       was built. No name, no email, no IP stored by us. It exists so we can
+       see which bands actually use the profile and which marker dominates,
+       and so we can tell whether the weekly-drill ask earns its place. */
+    function countProfile() {
+        var p = window.__m2ftProfile;
+        if (!p || window.__m2ftCounted) return;
+        window.__m2ftCounted = 1;
+        var body = new URLSearchParams({
+            'form-name': 'profile-built',
+            'band': p.band || '',
+            'band_name': p.bandName || '',
+            'weak_marker': p.weak || '',
+            'tested': (p.nums && p.nums.length) ? 'yes' : 'no',
+            'built_at': new Date().toISOString()
+        }).toString();
+        try {
+            fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+                .catch(function () {});
+        } catch (e) {}
+    }
+
+    function bindPdfCard() {
+        var dl = document.getElementById('pdfDl');
+        if (!dl) return;
+        dl.addEventListener('click', function (e) {
+            showSoftAsk();
+            var st = window.__m2ftPdf;
+            if (!st || !st.file) return;
+            if (!navigator.canShare || !navigator.canShare({ files: [st.file] })) return;
             e.preventDefault();
-            var btn = $('sendBtn');
-            btn.textContent = 'Building your profile\u2026';
-            btn.disabled = true;
-            var lr = $('lockedRes'); if (lr) { lr.classList.remove('locked'); lr.removeAttribute('aria-hidden'); }
+            navigator.share({ files: [st.file], title: 'M2FT Performance \u2014 Muthi Athlete Profile' })
+                .catch(function () { window.open(st.url, '_blank'); });
+        });
+    }
 
-            var fd = new FormData(form);
-            var fn = ($('fn').value || 'player').trim().split(/\s+/)[0];
-
-                        /* Read the newsletter box BEFORE anything is sent. It is optional
-               and unticked by default: whatever it says here is what gets
-               recorded, and it is what decides whether Brevo is called. The
-               profile itself is built either way. */
-            var nlBox = $('nl');
-            var consented = !!(nlBox && nlBox.checked);
-            var consentText = consented
-                ? (document.querySelector('.consent span') || {}).textContent.trim()
-                : '';
-            var consentAt = consented ? new Date().toISOString() : '';
-            $('fConsent').value = consented ? 'yes' : 'no';
-            $('fConsentText').value = consentText;
-            $('fConsentAt').value = consentAt;
-
-            /* Nothing was ever transmitted before this: the submit handler
-               called preventDefault and stopped. Record the lead first, so a
-               PDF failure on an old phone can never lose the address. */
-            var leadData = {
-                'form-name': 'scorecard',
-                'first_name': $('fn').value,
-                'email': $('em') ? $('em').value : '',
-                'phone': $('ph') ? $('ph').value : '',
-                'diagnosis': $('fDiag').value,
-                'profile': $('fProfile').value,
-                'newsletter_consent': consented ? 'yes' : 'no',
-                'consent_text': consentText,
-                'consent_at': consentAt
-            };
+    function buildProfilePdf() {
+        var host = $('pdfHost');
+        if (!host || !window.__m2ftProfile) return;
+        if (!window.M2FTPDF || !window.jspdf || !window.jspdf.jsPDF) {
+            host.innerHTML = '<div class="callout" style="margin:0"><b>This browser can\u2019t build the PDF.</b> Your profile is all here on the page \u2014 take a screenshot, or call Marco on <a href="tel:+447852710207" style="color:var(--accent)">07852 710207</a> and he\u2019ll send it by hand.</div>';
+            return;
+        }
+        var p = window.__m2ftProfile;
+        var nm = (($('oname') || {}).value || '').trim();
+        p.first = nm;
+        window.__m2ftFirst = nm;
+        host.innerHTML = '<p class="pdfhero-note">Building your PDF\u2026</p>';
+        preloadDrills(p).then(function (imgs) {
+            p.img = imgs;
             try {
-                fetch('/', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams(leadData).toString()
-                }).catch(function () {});
-            } catch (e) {}
-
-            /* Brevo only when the box is ticked. Double opt-in: the contact is
-               not counted as subscribed until they confirm the email. */
-            if (consented) {
-                try {
-                    fetch('/.netlify/functions/subscribe', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            email: leadData.email,
-                            first_name: leadData.first_name,
-                            band: (window.__m2ftProfile && window.__m2ftProfile.band) || '',
-                            consent: 'yes',
-                            consent_text: consentText,
-                            consent_at: consentAt
-                        })
-                    }).catch(function () {});
-                } catch (e) {}
-            }
-
-            var payload = new URLSearchParams();
-            payload.append('form-name', 'scorecard');
-            payload.append('first_name', $('fn').value);
-            payload.append('email', $('em') ? $('em').value : '');
-            payload.append('phone', $('ph') ? $('ph').value : '');
-            payload.append('diagnosis', $('fDiag').value);
-            payload.append('profile', $('fProfile').value);
-
-            /* iOS Safari ignores <a download> on blob URLs and often just
-               opens the file or does nothing. Where the browser can share a
-               File we hand it to the native share sheet instead, which has a
-               real "Save to Files" option. Everything else falls back to a
-               plain download link. */
-            var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-                         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-            function pdfCardHTML(p, fname, canShare) {
-                var label, sub, attr;
-                if (canShare) {
-                    label = 'Save to my phone';
-                    sub = 'Opens the share sheet \u2014 choose Save to Files, or send it straight on.';
-                    attr = '';
-                } else if (IS_IOS) {
-                    label = 'Open and save';
-                    sub = 'Opens the PDF. Tap the share icon, then Save to Files.';
-                    attr = ' target="_blank" rel="noopener"';
-                } else {
-                    label = 'Download to my phone';
-                    sub = 'Goes straight to your Downloads folder.';
-                    attr = ' download="' + fname + '"';
-                }
-                return '<div class="pdfcard">'
-                    + '<div class="pdfcard-t">Your written profile</div>'
-                    + '<div class="pdfcard-s">4 pages &middot; ' + p.band + ' ' + (p.bandName || '') + '</div>'
-                    + '<a class="ghostbtn" id="pdfDl" href="' + window.__m2ftPdf.url + '"' + attr + '>' + label + '</a>'
-                    + '<p class="foot" style="text-align:center;margin:.7rem 0 0">' + sub + '</p>'
-                    + '</div>';
-            }
-
-            function bindPdfCard() {
-                var dl = document.getElementById('pdfDl');
-                if (!dl) return;
-                dl.addEventListener('click', function (e) {
-                    var st = window.__m2ftPdf;
-                    if (!st || !st.file) return;              // plain download path
-                    if (!navigator.canShare || !navigator.canShare({ files: [st.file] })) return;
-                    e.preventDefault();
-                    navigator.share({
-                        files: [st.file],
-                        title: 'M2FT Performance \u2014 written profile'
-                    }).catch(function () {
-                        window.open(st.url, '_blank');        // cancelled or refused
-                    });
-                });
-            }
-
-            function toDataURL(url) {
-                return fetch(url).then(function (r) {
-                    return r.ok ? r.blob() : null;
-                }).then(function (b) {
-                    if (!b) return null;
-                    return new Promise(function (res) {
-                        var fr = new FileReader();
-                        fr.onload = function () { res(fr.result); };
-                        fr.onerror = function () { res(null); };
-                        fr.readAsDataURL(b);
-                    });
-                }).catch(function () { return null; });
-            }
-            function preloadDrills(p) {
-                var m = window.M2FTDRILLS || {}, seen = {}, list = [];
-                (p.plan || []).forEach(function (s) {
-                    (s.items || [{ title: s.title }]).forEach(function (it) {
-                        if (it.title && !seen[it.title] && m[it.title]) { seen[it.title] = 1; list.push(it.title); }
-                    });
-                });
-                if (!list.length) return Promise.resolve({});
-                return Promise.all(list.map(function (t) {
-                    return toDataURL('/img/drills/sm/' + m[t] + '?v=11').then(function (d) { return [t, d]; });
-                })).then(function (pairs) {
-                    var o = {};
-                    pairs.forEach(function (q) { if (q[1]) o[q[0]] = q[1]; });
-                    return o;
-                });
-            }
-            function makePdf() {
-                var p = window.__m2ftProfile;
-                p.first = fn;
-                window.__m2ftFirst = fn;
-                preloadDrills(p).then(function (imgs) {
-                    p.img = imgs;
-                try {
-                    var doc = window.M2FTPDF.build(p);
-                    var safe = (fn || 'player').replace(/[^a-z0-9]/gi, '');
-                    var fname = 'M2FT-Profile-' + (safe || 'player') + '.pdf';
-                    var blob = doc.output('blob');
-                    var url = URL.createObjectURL(blob);
-                    var file = null;
-                    try { file = new File([blob], fname, { type: 'application/pdf' }); } catch (e) { file = null; }
-                    var canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
-                    window.__m2ftPdf = { blob: blob, url: url, file: file, fname: fname };
-                    form.innerHTML = pdfCardHTML(p, fname, canShare)
-                        + '';
-                    bindPdfCard();
-                } catch (err) {
-                    form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Your details were still saved \u2014 Marco will send the profile by hand.</div>';
-                }
-                });
-            }
-
-            if (window.M2FTPDF && window.jspdf) {
-                makePdf();
-            } else {
-                (function () {
-                    form.innerHTML = '<div class="callout"><b>We couldn\u2019t build the PDF on this device.</b> Send Marco your details on WhatsApp and he\u2019ll send the profile by hand.</div>';
-                })();
+                var doc = window.M2FTPDF.build(p);
+                var safe = (nm || 'player').replace(/[^a-z0-9]/gi, '');
+                var fname = 'M2FT-Profile-' + (safe || 'player') + '.pdf';
+                var blob = doc.output('blob');
+                var url = URL.createObjectURL(blob);
+                var file = null;
+                try { file = new File([blob], fname, { type: 'application/pdf' }); } catch (e) { file = null; }
+                var canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+                window.__m2ftPdf = { blob: blob, url: url, file: file, fname: fname };
+                host.innerHTML = pdfCardHTML(p, fname, canShare);
+                bindPdfCard();
+            } catch (err) {
+                host.innerHTML = '<div class="callout" style="margin:0"><b>We couldn\u2019t build the PDF on this device.</b> Everything is on the page above \u2014 or call Marco on <a href="tel:+447852710207" style="color:var(--accent)">07852 710207</a> and he\u2019ll send it by hand.</div>';
             }
         });
     }
 
+    /* the opt-in. Voluteer only: the download never waits on this. */
+    var optin = $('optin');
+    if (optin) {
+        optin.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var em = ($('oem').value || '').trim();
+            var nm = ($('oname').value || '').trim();
+            var msg = $('omsg');
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) {
+                if (msg) { msg.textContent = 'That email doesn\u2019t look right \u2014 check it and try again. Your PDF is still above.'; msg.className = 'optin-msg bad'; }
+                $('oem').focus();
+                return;
+            }
+            var btn = $('osend');
+            btn.disabled = true; btn.textContent = 'Sending\u2026';
 
+            var consentText = 'Yes \u2014 send me daily training tips, methods to improve my athletic profile, research on developing at my age, discounts and offers. I can unsubscribe in one click.';
+            var consentAt = new Date().toISOString();
+            $('fConsent').value = 'yes';
+            $('fConsentText').value = consentText;
+            $('fConsentAt').value = consentAt;
 
+            var leadData = {
+                'form-name': 'scorecard',
+                'first_name': nm,
+                'email': em,
+                'phone': '',
+                'diagnosis': $('fDiag').value,
+                'profile': $('fProfile').value,
+                'newsletter_consent': 'yes',
+                'consent_text': consentText,
+                'consent_at': consentAt
+            };
+            try {
+                fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(leadData).toString() }).catch(function () {});
+            } catch (err) {}
+            try {
+                fetch('/.netlify/functions/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: em, first_name: nm, band: (window.__m2ftProfile && window.__m2ftProfile.band) || '',
+                        consent: 'yes', consent_text: consentText, consent_at: consentAt }) }).catch(function () {});
+            } catch (err) {}
 
+            optin.innerHTML = '<p class="optin-done"><b>That\u2019s you in.</b> Check your inbox for a confirmation link \u2014 one click and the emails start. Your profile is still sitting above, ready to download.</p>';
+            buildProfilePdf();
+        });
+    }
 
     function renderSessCards(plan, after) {
         var host = document.getElementById('sessWrap');
