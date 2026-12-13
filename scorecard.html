@@ -410,7 +410,7 @@
             </div>
             <div id="pdfHost" class="pdfhero-host"></div>
         </div>
-        <p class="pdfhero-fine">Six measurements, four markers, your Key 3. Yours to keep, whatever you do next.</p>
+        <p class="pdfhero-fine">Six measurements, four markers, your Key 3 Exercises. Yours to keep, whatever you do next.</p>
 
         <div class="softask" id="softask" hidden>
             <p><b>That&rsquo;s your profile saved.</b> A profile is a snapshot &mdash; one drill a week is what moves it. The ones that didn&rsquo;t fit the page, plus first call when I&rsquo;m testing near you.</p>
@@ -845,7 +845,7 @@
             else return;
         }
         if (!plan || !plan.plan || !plan.plan.length) { host.innerHTML = ''; return; }
-        var out = '<h3>' + (window.__m2ftFirst ? window.__m2ftFirst + '\u2019s sessions' : 'Your sessions') + ' \u2014 The Key 3</h3>'
+        var out = '<h3>' + (window.__m2ftFirst ? window.__m2ftFirst + '\u2019s sessions' : 'Your sessions') + ' \u2014 Your Key 3 Exercises</h3>'
             + '<p class="k3lede">Every session is three exercises. Not four, not five. Do them in order, then stop \u2014 the third one is the one that makes the other two count.</p>';
         plan.plan.forEach(function (s) {
             var items = s.items || [];
@@ -866,7 +866,7 @@
             out += '<div class="sesscard">'
                 + '<div class="sesshead">'
                 + '<div class="sday" style="color:rgb(' + s.hex.join(',') + ')">' + s.dayName + ' \u00b7 ' + s.colour + '</div>'
-                + '<h4>' + (s.markerName || s.marker) + ' <span class="k3tag">The Key 3</span></h4>'
+                + '<h4>' + (s.markerName || s.marker) + ' <span class="k3tag">Your Key 3 Exercises</span></h4>'
                 + '<div class="smeta">Three exercises &middot; about ' + (s.mins || '') + ' min</div>'
                 + '</div>'
                 + '<ol class="k3list">' + list + '</ol>'

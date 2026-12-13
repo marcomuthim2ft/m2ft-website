@@ -258,7 +258,7 @@
   var CAP = { "8\u201311": 2, "12\u201314": 3, "15\u201316": 3,
               "17\u201318": 3, "19\u201323": 4, "Adult": 3 };
 
-  /* ---------- THE KEY 3 ----------
+  /* ---------- YOUR KEY 3 EXERCISES ----------
      Every training session is exactly three exercises, never more.
      A marker's pool is 3-4 drills; we take three of them, in the
      order the library was written (which is a progression), and
@@ -266,7 +266,7 @@
      sessions across three weeks. A 3-deep pool is the session. */
 
   /* ===== LIBRARY EXPANSION + AGE-BAND GUARDRAILS =====
-     Pools were 3 deep in most markers, so The Key 3 produced the same
+     Pools were 3 deep in most markers, so Your Key 3 Exercises produced the same
      session every week. These additions bring every pool to 5-6 so the
      weekly rotation actually rotates, and add home/gym venues. */
   (function () {
