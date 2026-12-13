@@ -2417,3 +2417,10 @@ body { overflow-wrap: break-word; }
     .beep-list li { grid-template-columns: 1fr auto; }
     .bl-band { grid-column: 1 / -1; }
 }
+
+/* Readability: the small print that people actually need to read */
+.quiz-sub { font-size: 0.8rem; letter-spacing: 0.08em; color: rgba(203, 213, 226, 0.92); }
+.eyebrow { font-size: 0.8rem; }
+.stat-label { font-size: 0.84rem; color: rgba(242, 245, 248, 0.9); }
+.oc-min, .consent-note, .foot { font-size: 0.82rem; }
+.k3meta { font-size: 0.84rem; }
