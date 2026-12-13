@@ -1517,7 +1517,7 @@ h1, h2, h3, .display {
     font-size: 1rem;
 }
 .story-single { grid-template-columns: 1fr; }
-.story-single .story-copy { max-width: 720px; }
+.story-single .story-copy { max-width: 760px; }
 .story-summary { font-size: 1.12rem; line-height: 1.65; color: var(--text) !important; }
 
 /* Stats band — now standalone after the intro film + credentials */
@@ -2572,10 +2572,21 @@ body { overflow-wrap: break-word; }
     transform: translateY(-2px);
     outline: none;
 }
-.pl-tile img {
-    width: 100%; aspect-ratio: 1; object-fit: cover;
-    border-radius: 4px; margin-bottom: 0.6rem; display: block;
+.pl-tile {
+    align-items: center;
+    text-align: center;
+    padding: 1.1rem 0.7rem 1.05rem;
 }
+.pl-tile img {
+    width: 88px; height: 88px;
+    aspect-ratio: 1; object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 0.75rem; display: block;
+    border: 1px solid rgba(77, 141, 255, .28);
+    filter: saturate(1.02);
+}
+.pl-tile .pl-name { text-align: center; }
+.pl-tile .pl-club { text-align: center; margin-top: 0.1rem; }
 .pl-name {
     font-family: var(--font-display); font-weight: 700;
     font-size: 0.86rem; letter-spacing: 0.03em; color: var(--text);
@@ -2616,6 +2627,8 @@ body { overflow-wrap: break-word; }
 }
 .pl-close:hover { color: var(--text); }
 @media (max-width: 560px) {
-    .pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; padding-top: 1.9rem; }
+    .pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; padding-top: 1.9rem; }
+    .pl-tile { padding: 0.9rem 0.5rem 0.85rem; }
+    .pl-tile img { width: 68px; height: 68px; margin-bottom: 0.6rem; }
     .pl-tile img { margin-bottom: 0.45rem; }
 }
