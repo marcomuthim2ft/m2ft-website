@@ -2493,3 +2493,70 @@ body { overflow-wrap: break-word; }
 @media (max-width: 400px) {
     .hero-pitch .pitch-line { font-size: 0.88rem !important; }
 }
+
+/* ==========================================================================
+   HERO STRAP — white, quiet, smaller than the title. No panel, no blue.
+   ========================================================================== */
+.hero-pitch {
+    display: block;
+    margin: 0.55rem 0 0;
+    padding: 0;
+    max-width: none;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.hero-pitch .pitch-line,
+.hero-pitch .offer-prices {
+    display: block;
+    color: rgba(242, 245, 248, 0.94) !important;
+    font-weight: 500 !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.55;
+    text-shadow: 0 1px 12px rgba(6, 9, 15, .95), 0 1px 4px rgba(6, 9, 15, .9) !important;
+}
+@media (max-width: 620px) {
+    .hero-pitch { margin-top: 0.5rem; }
+    .hero-pitch .pitch-line { font-size: 0.68rem !important; letter-spacing: 0.12em; text-indent: 0.12em; }
+}
+@media (max-width: 400px) {
+    .hero-pitch .pitch-line { font-size: 0.63rem !important; }
+}
+
+/* Four-way testing quadrant — the four markers, one line each */
+.test-quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.tq-cell {
+    position: relative;
+    padding: 1.5rem 1.35rem 1.6rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-2);
+}
+.tq-cell::before { content: ""; position: absolute; left: 0; top: 0; width: 2.5px; height: 100%; }
+.tq-speed::before { background: #4D8DFF; }
+.tq-agility::before { background: #E5484D; }
+.tq-power::before { background: #FFC93C; }
+.tq-engine::before { background: #3FBF6A; }
+.tq-name {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: 1.02rem; letter-spacing: 0.09em; text-transform: uppercase;
+    margin: 0 0 0.6rem; color: var(--text);
+}
+.tq-cell p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: rgba(203, 213, 226, .9); }
+.tq-note {
+    margin: 1.15rem 0 0; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mist); line-height: 1.7;
+}
+@media (max-width: 860px) {
+    .test-quad { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 460px) {
+    .test-quad { grid-template-columns: 1fr; }
+    .tq-cell { padding: 1.25rem 1.15rem 1.35rem; }
+}
