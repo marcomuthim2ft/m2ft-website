@@ -49,17 +49,23 @@ window.M2FTPDF = (function () {
       doc.setTextColor(HAIR[0] + 60, HAIR[1] + 66, HAIR[2] + 76);
       doc.text(String(PAGE) + " \u00b7 " + TOT, W - M, H - 13.8, { align: "right" });
       doc.setFont("helvetica", "normal"); doc.setFontSize(6.7);
-      doc.setTextColor(143, 182, 255);
-      doc.textWithLink("@m2football", M, H - 9.4, { url: "https://www.instagram.com/m2football" });
-      doc.textWithLink("m2performancetraining", M + 18, H - 9.4, { url: "https://www.instagram.com/m2performancetraining" });
-      doc.setTextColor(110, 124, 142);
-      doc.text("\u00b7", M + 46, H - 9.4);
-      doc.setTextColor(143, 182, 255);
-      doc.textWithLink("TikTok @m2football_", M + 50, H - 9.4, { url: "https://www.tiktok.com/@m2football_" });
-      doc.setTextColor(110, 124, 142);
-      doc.text("\u00b7", M + 82, H - 9.4);
-      doc.setTextColor(143, 182, 255);
-      doc.textWithLink("YouTube M2 Performance Training", M + 86, H - 9.4, { url: "https://www.youtube.com/@M2PerformanceTraining" });
+      /* laid out by measured width, not by guessed offsets, so the dots stay
+         between the handles whatever the font does */
+      var sx = M;
+      var SOC = [["@m2football", "https://www.instagram.com/m2football"],
+                 ["m2performancetraining", "https://www.instagram.com/m2performancetraining"],
+                 ["TikTok @m2football_", "https://www.tiktok.com/@m2football_"],
+                 ["YouTube M2 Performance Training", "https://www.youtube.com/@M2PerformanceTraining"]];
+      SOC.forEach(function (s2, i2) {
+        doc.setTextColor(143, 182, 255);
+        doc.textWithLink(s2[0], sx, H - 9.4, { url: s2[1] });
+        sx += doc.getTextWidth(s2[0]) + 2.4;
+        if (i2 < SOC.length - 1) {
+          doc.setTextColor(104, 118, 136);
+          doc.text("\u00b7", sx, H - 9.4);
+          sx += doc.getTextWidth("\u00b7") + 2.4;
+        }
+      });
     }
     function wrap(str, w, size, lh, colour, style, indent) {
       doc.setFont("helvetica", style || "normal"); doc.setFontSize(size);
