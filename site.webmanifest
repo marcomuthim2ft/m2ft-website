@@ -1,0 +1,13 @@
+{
+  "name": "Marco Muthi Performance",
+  "short_name": "M2FT",
+  "description": "Football performance testing and coaching in Epsom, Surrey.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090B10",
+  "theme_color": "#090B10",
+  "icons": [
+    { "src": "/m2-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/m2-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
