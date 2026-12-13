@@ -340,6 +340,17 @@ window.M2FTNORMS = (function () {
       }
       out += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="#242A36" stroke-width="' + (f === 1 ? 0.7 : 0.4) + '"/>';
     });
+    /* the band's typical shape: every axis sits at the 50th percentile
+       by definition, because the index IS a percentile. Drawn as a
+       reference ring so a player with no numbers still sees a profile,
+       and everyone else sees whether they sit inside or outside it. */
+    var typPts = [];
+    for (var t = 0; t < n; t++) {
+      var tang = -Math.PI / 2 + t * 2 * Math.PI / n;
+      typPts.push((cx + Math.cos(tang) * R * 0.5).toFixed(1) + ',' + (cy + Math.sin(tang) * R * 0.5).toFixed(1));
+    }
+    out += '<polygon points="' + typPts.join(' ') + '" fill="none" stroke="#6B7688" stroke-width="1.1" stroke-dasharray="3.2 2.6"/>';
+
     var poly = [], dots = '', lbls = '';
     P.axes.forEach(function (a, i) {
       var ang = -Math.PI / 2 + i * 2 * Math.PI / n;
@@ -355,7 +366,12 @@ window.M2FTNORMS = (function () {
     if (P.index != null) {
       out += '<text x="' + cx + '" y="' + (cy + 2) + '" text-anchor="middle" class="nm-idx">' + P.index + '</text>';
       out += '<text x="' + cx + '" y="' + (cy + 10) + '" text-anchor="middle" class="nm-ixl">INDEX</text>';
+    } else {
+      out += '<text x="' + cx + '" y="' + (cy + 1) + '" text-anchor="middle" class="nm-ixl">NO NUMBERS</text>';
+      out += '<text x="' + cx + '" y="' + (cy + 8) + '" text-anchor="middle" class="nm-ixl">YET</text>';
     }
+    out += '<line x1="' + (cx - 34) + '" y1="' + (h - 5) + '" x2="' + (cx - 22) + '" y2="' + (h - 5) + '" stroke="#6B7688" stroke-width="1.1" stroke-dasharray="3.2 2.6"/>';
+    out += '<text x="' + (cx - 18) + '" y="' + (h - 3.4) + '" class="nm-ixl" text-anchor="start">TYPICAL BAND</text>';
     return out + '</svg>';
   }
 

@@ -426,7 +426,7 @@ window.M2FTPDF = (function () {
     kick("Where you sit   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
     h1("At " + p.band + ", this is roughly where you rank.", 17);
     y += 1.2; rule(ACCENT, 30);
-    wrap("Each row compares your number with the published figure for players your age, then puts an estimate on where that leaves you. Read the last column as a direction, not a league position.", CW, 8.1, 3.61, MIST);
+    wrap("One row per measurement. The band typical is the published average for players your age \u2014 the middle of the spread, not a pass mark. Half of every age group sits above it and half below, so being under it is normal and being over it is not a guarantee of anything. If you gave us a number, your own sits beside it; if not, the typical is the number to beat when we test you.", CW, 8.0, 3.57, MIST);
     y += 3.5;
 
     var TYP = {}, SX = (p.sex === "F") ? "F" : "M";
@@ -458,31 +458,49 @@ window.M2FTPDF = (function () {
     l1.forEach(function (l, i) { doc.text(l, M + 6.4, y + 5.4 + i * 3.5); });
     y += 9.6 + l1.length * 3.5;
 
+    var hasNums = unknown < AXS.length;
+    var C1 = M, C2 = M + (hasNums ? 74 : 96), C3 = M + (hasNums ? 108 : 132), C4 = M + 140;
+
+    /* header row — one label per column, and each column earns its space */
+    doc.setFont("helvetica", "bold"); doc.setFontSize(6.5); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+    doc.text("MEASUREMENT", C1, y + 2.4);
+    doc.text(hasNums ? "YOU" : "BAND TYPICAL", C2, y + 2.4);
+    doc.text(hasNums ? "BAND TYPICAL" : "WHAT WE HAVE", C3, y + 2.4);
+    if (hasNums) doc.text("WHERE THAT SITS", C4, y + 2.4);
+    y += 3.4;
+    doc.setDrawColor(60, 68, 82); doc.setLineWidth(0.22); doc.line(M, y, W - M, y);
+    y += 4.6;
+
     AXS.forEach(function (a) {
-      if (y > LIMIT - 14) return;
-      var c4 = L.C[a.marker].hex;
-      doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
-      doc.text(a.name.toUpperCase(), M, y + 2);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.3); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-      var mine = a.value ? String(a.value) : "\u2014";
-      doc.text(mine, M + 34, y + 2);
-      doc.setFontSize(7.4); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text(TYP[a.k] ? ("band avg " + TYP[a.k]) : "no published standard", M + 50, y + 2);
-      var bx2 = M + 84, bw2 = 52;
-      bar(bx2, bw2, a.score == null ? 0 : a.score / 100, c4);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(7.3); doc.setTextColor(c4[0], c4[1], c4[2]);
-      doc.text(a.score == null ? "\u2014" : ("~" + Math.round(a.score) + "th"), bx2 + bw2 + 3, y + 2.2);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
-      doc.text(a.score == null ? "aim for the band average above" :
-        (a.score >= 62 ? "ahead of the band average" : a.score < 38 ? "behind the band average" : "inside the normal spread"),
-        M + 34, y + 5.4);
-      y += 8.6;
-      doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.1); doc.line(M, y - 2.4, W - M, y - 2.4);
+      var c5 = L.C[a.marker].hex;
+      doc.setFillColor(c5[0], c5[1], c5[2]); doc.rect(M, y - 2.0, 1.5, 4.6, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.0); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text(a.name.toUpperCase(), C1 + 4, y + 1.0);
+
+      if (hasNums) {
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.0);
+        doc.setTextColor(c5[0], c5[1], c5[2]);
+        doc.text(a.value ? String(a.value) : "\u2014", C2, y + 1.0);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        doc.text(TYP[a.k] ? TYP[a.k] : "no standard", C3, y + 1.0);
+        var bx3 = C4, bw3 = 38;
+        bar(bx3, bw3, a.score == null ? 0 : a.score / 100, c5);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.0); doc.setTextColor(c5[0], c5[1], c5[2]);
+        doc.text(a.score == null ? "\u2014" : ("~" + Math.round(a.score) + "th"), bx3 + bw3 + 2, y + 1.2);
+      } else {
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+        doc.text(TYP[a.k] ? TYP[a.k] : "no published standard", C2, y + 1.0);
+        doc.setFontSize(7.2); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+        var hasStd = TYP[a.k] ? true : false;
+        doc.text(hasStd ? "published average \u2014 fair to compare" : "no youth standard exists \u2014 we set yours on the day", C3, y + 1.0);
+      }
+      y += 7.0;
+      doc.setDrawColor(HAIR[0], HAIR[1], HAIR[2]); doc.setLineWidth(0.1); doc.line(M, y - 2.6, W - M, y - 2.6);
     });
 
     y += 2;
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.4);
-    var dis = doc.splitTextToSize("How the estimates are made. Every published figure is a band average, not a percentile table. We turn your number into a position by assuming a spread around that average \u2014 15% for the jumps, 6% for the 10m split, 18% for the engine \u2014 and we tell you that rather than hiding it. A grassroots player will usually sit below an academy average, so being below it is normal and not a judgement. Your own retest in six weeks is worth more than any row on this page.", CW - 11);
+    var dis = doc.splitTextToSize("How the position is worked out. The published figures are band averages, not percentile tables, so we convert your number into a position by assuming a spread around that average \u2014 15% for the jumps, 6% for the 10m split, 18% for the engine \u2014 and we say so rather than hiding it. Most published data comes from academy players; a grassroots player will usually sit below an academy average. Nothing on this page is a judgement of you.", CW - 11);
     card(7.4 + dis.length * 3.3, [255,201,60]);
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.1); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
     dis.forEach(function (l, i) { doc.text(l, M + 5.8, y + 5.2 + i * 3.3); });

@@ -87,6 +87,19 @@
     .numgrid input:focus,.numgrid select:focus{outline:none;border-color:var(--accent)}
     @media(max-width:560px){.numgrid{grid-template-columns:1fr}}
     .cmp{margin:1.6rem 0}
+.cmp h3{font-family:var(--fd);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin:0 0 .5rem}
+.cmplead{font-size:.88rem;line-height:1.6;color:var(--mist);margin:0 0 1rem;max-width:56ch}
+.mtab{width:100%;border-collapse:collapse;font-size:.9rem}
+.mtab th{text-align:left;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);padding:.55rem 0;border-bottom:1px solid var(--line);font-weight:700}
+.mtab th:nth-child(2),.mtab td:nth-child(2){text-align:right;padding-right:1.4rem}
+.mtab td{padding:.7rem 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.mtab .mname{color:var(--text);font-weight:400}
+.mtab .myou{font-family:var(--fd);font-weight:700;font-size:.95rem;color:var(--accent)}
+.mtab .mtyp{color:var(--mist);font-size:.88rem}
+.mtab .none{color:#5A6476}
+.rdr{margin-top:1.6rem}
+.rnote{font-size:.82rem;line-height:1.55;color:var(--mist);margin:.1rem 0 0}
+.rnote b{color:var(--text)}
     .cmp table{width:100%;border-collapse:collapse;font-size:.9rem}
     .cmp th{text-align:left;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);padding:.5rem 0;border-bottom:1px solid var(--line);font-weight:700}
     .cmp td{padding:.62rem 0;border-bottom:1px solid var(--line);color:var(--text)}
@@ -869,22 +882,51 @@
         var sex = p.sex || 'M';
         var nums = p.nums || [];
         var got = {}; nums.forEach(function (x) { got[x.k] = x.value; });
+        var any = nums.length > 0;
         var sprintVal = got.sprint || '';
         var j = sprintVal ? n.judge(F.test, sex, p.band, sprintVal) : null;
-        var rows = '';
-        ['sprint','cmj','slj','cod','eng','rsa'].forEach(function (k) {
-            var f = F[k]; if (!f) return;
-            var ref = '&mdash;';
-            if (k === 'sprint') ref = n.averageTime(F.test, sex, p.band) + 's typical';
-            else if (n.REF[k] && n.REF[k][p.band]) ref = n.REF[k][p.band].v + ' academy';
-            var mine = got[k] ? (got[k] + (f.unit ? ' ' + f.unit : '')) : '&mdash;';
-            rows += '<tr><td>' + f.l + '</td><td class="you">' + mine + '</td><td>' + ref + '</td></tr>';
+
+        /* one row per measurement: what it is, yours, the band typical */
+        var ROWS = [
+            ['10m split', 'acc', F.acc, n.S10[sex === 'F' ? 'F' : 'M'][p.band] ? n.S10[sex === 'F' ? 'F' : 'M'][p.band].toFixed(2) + ' s' : 'no standard'],
+            [F.test === 'm20' ? '20m sprint' : '30m sprint', 'sprint', F.sprint, n.averageTime(F.test, sex, p.band) ? n.averageTime(F.test, sex, p.band) + ' s' : 'no standard'],
+            ['Countermovement jump', 'cmj', F.cmj, (n.CMJ[sex === 'F' ? 'F' : 'M'] || {})[p.band] ? n.CMJ[sex === 'F' ? 'F' : 'M'][p.band].toFixed(0) + ' cm' : 'no standard'],
+            ['Standing long jump', 'slj', F.slj, 'no standard'],
+            ['Change of direction', 'cod', F.cod, 'no standard'],
+            ['Sprint to stop', 'decel', F.decel, (n.DECEL[p.band] || {}).mean ? n.DECEL[p.band].mean.toFixed(2) + ' m' : 'no standard'],
+            [F.eng ? F.eng.l : 'Engine', 'eng', F.eng, (n.REF.eng[p.band] || {}).v || 'no standard'],
+            ['Repeat-sprint drop-off', 'rsa', F.rsa, 'no standard']
+        ];
+
+        var body = '';
+        ROWS.forEach(function (r) {
+            var name = r[0], key = r[1], f = r[2], typ = r[3];
+            if (!f && key !== 'decel' && key !== 'eng') return;
+            var mine = got[key] ? (got[key] + (f && f.u ? ' ' + f.u : '')) : null;
+            var isTyp = typ && typ !== 'no standard';
+            body += '<tr>'
+                + '<td class="mname">' + name + '</td>'
+                + '<td class="myou">' + (mine ? mine : '<span class="none">—</span>') + '</td>'
+                + '<td class="mtyp">' + (isTyp ? typ : '<span class="none">no published standard</span>') + '</td>'
+                + '</tr>';
         });
-        return '<div class="cmp"><h3 style="font-family:var(--fd);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-bottom:.9rem">How you compare &mdash; ' + (p.band || '') + ' ' + (sex === 'F' ? 'girls' : 'boys') + '</h3>'
-            + n.chart({ test: F.test, band: p.band, value: sprintVal, sex: sex })
-            + '<table><thead><tr><th>Test</th><th style="text-align:right">You</th><th>Typical</th></tr></thead><tbody>' + rows + '</tbody></table>'
-            + '<p class="note">' + (j ? '<b>Your ' + (F.test === 'm20' ? '20m' : '30m') + ' puts you at ' + j.band.toLowerCase() + '.</b> ' + j.blurb + ' ' : '')
-            + 'Sprint bands are published academy standards for boys and girls; the engine figure is the mean from a study of high-level Belgian youth players, so a grassroots player will usually sit below it. ' + n.NO_STANDARD + '</p>' + '<div class="rdr"><h3 style="font-family:var(--fd);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin:1.4rem 0 .4rem">The Muthi Athlete Profile</h3>' + n.radarSVG({ profile: n.profile(sex, p.band, p.nums), colours: { SPEED: '#4D8DFF', POWER: '#FFC93C', AGILITY: '#E5484D', ENGINE: '#3FBF6A' } }) + '<p class="note" style="margin-top:.2rem"><b>Six measured, four coached.</b> Filled axes are scored against published band data. Hollow ones are your own baseline \u2014 no youth standard exists we would stand behind.</p></div></div>';
+
+        var pr = n.profile(sex, p.band, p.nums);
+
+        return '<div class="cmp">'
+            + '<h3>The six measurements &mdash; ' + (p.band || '') + ' ' + (sex === 'F' ? 'girls' : 'boys') + '</h3>'
+            + '<p class="cmplead">' + (any
+                ? 'Your number, then the published average for players your age. It is the middle of the spread, not a target you have to beat.'
+                : 'You didn&rsquo;t put any numbers in, so here is what a typical ' + (p.band || '') + ' player looks like. Fill in one field and your own number replaces the dash.') + '</p>'
+            + '<table class="mtab"><thead><tr><th>Measurement</th><th>You</th><th>Typical ' + (p.band || '') + '</th></tr></thead><tbody>' + body + '</tbody></table>'
+            + (j ? '<p class="cn">Your ' + (F.test === 'm20' ? '20m' : '30m') + ' puts you at <b>' + j.band.toLowerCase() + '</b>. ' + j.blurb + '</p>' : '')
+            + '<div class="rdr"><h3>The Muthi Athlete Profile</h3>'
+            + n.radarSVG({ profile: pr, colours: { SPEED: '#4D8DFF', POWER: '#FFC93C', AGILITY: '#E5484D', ENGINE: '#3FBF6A' } })
+            + '<p class="rnote">The dashed line is a typical ' + (p.band || '') + ' player. '
+            + (pr.index != null
+                ? 'Yours is <b>' + pr.index + '</b> &mdash; ' + (pr.index >= 62 ? 'ahead of' : pr.index < 38 ? 'behind' : 'in line with') + ' the band.'
+                : 'Put your numbers in above and yours is drawn inside or outside it.')
+            + '</p></div></div>';
     }
 
     /* ── optional test numbers, asked inside the quiz, band-gated ── */
