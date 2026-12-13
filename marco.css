@@ -2455,3 +2455,12 @@ body { overflow-wrap: break-word; }
 @media (max-width: 760px) {
     .trust-bottom .trust-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* FINAL: hero strap must be readable over moving footage */
+.hero-pitch,
+.hero-pitch .pitch-line,
+.hero-pitch .offer-prices {
+    color: #E4EDFF !important;
+    font-weight: 600 !important;
+    text-shadow: 0 2px 16px rgba(4, 7, 12, 1), 0 1px 5px rgba(4, 7, 12, .98), 0 0 3px rgba(4, 7, 12, .95) !important;
+}
