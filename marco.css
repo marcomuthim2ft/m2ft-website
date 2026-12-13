@@ -2456,22 +2456,7 @@ body { overflow-wrap: break-word; }
     .trust-bottom .trust-grid { grid-template-columns: 1fr 1fr; }
 }
 
-/* ==========================================================================
-   HERO STRAP — solid panel, real type size, generous padding.
-   Brand blue only works on a flat dark ground, so the panel carries it.
-   ========================================================================== */
-.hero-pitch {
-    display: inline-block;
-    margin: 1rem 0 0;
-    padding: 0.85rem 1.5rem;
-    max-width: min(90vw, 640px);
-    background: rgba(5, 8, 14, 0.92);
-    border: 1px solid rgba(77, 141, 255, 0.34);
-    border-radius: 5px;
-    -webkit-backdrop-filter: blur(12px) saturate(120%);
-    backdrop-filter: blur(12px) saturate(120%);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-}
+
 .hero-pitch .pitch-line,
 .hero-pitch .offer-prices {
     display: block;
