@@ -139,7 +139,7 @@ window.M2FTPDF = (function () {
 
     doc.setFont("helvetica", "normal"); doc.setFontSize(13.0);
     doc.setTextColor(170, 182, 198);
-    doc.text("Seven measured, four coached.  Every number you own.", M, 148);
+    doc.text("Six measured, four coached.  Every number you own.", M, 148);
 
     doc.setDrawColor(42, 49, 64); doc.setLineWidth(0.16);
     doc.line(M, 163, W - M, 163);
@@ -152,7 +152,7 @@ window.M2FTPDF = (function () {
     doc.text(FN + "   \u00b7   " + p.band + "   \u00b7   " + p.bandName, M, 190);
 
     /* the four colours, named */
-    var NAMED = [["SPEED","10m + 30m"],["POWER","jump + grip"],["AGILITY","turn + braking"],["ENGINE","repeat sprint"]];
+    var NAMED = [["SPEED","10m + 30m"],["POWER","the two jumps"],["AGILITY","turn + braking"],["ENGINE","repeat sprint"]];
     var bx = M;
     BARS.forEach(function (b, i) {
       doc.setFillColor(b[0], b[1], b[2]); doc.rect(bx, 208, 2.2, 17, "F");
@@ -208,7 +208,7 @@ window.M2FTPDF = (function () {
     [["01", "WHAT A CLUB IS ACTUALLY WATCHING",
       "Three windows, in every trial and every match. The first five metres of a loose ball. The duel or the second ball, where contact happens. The last twenty minutes, when work rate shows. Sprint, power and engine sit behind those three windows. Agility is what joins them together."],
      ["02", "WHY SEVEN MEASUREMENTS, AND FOUR MARKERS",
-      "Seven things can be measured in an hour with a phone, a tape and a wall. Four of them are coached together. Splitting acceleration from top speed \u2014 and power from strength \u2014 is what stops two completely different players being handed the same programme."],
+      "Six things can be measured in a session of 60 to 90 minutes, depending on the tests and how many players are in the group. Four of them are coached together. Splitting acceleration from top speed \u2014 and the jump from the turn \u2014 is what stops two completely different players being handed the same programme."],
      ["03", "WHY THE STANDARDS ARE PRINTED",
       "Where a published youth standard exists, it is named on the page and you are scored against it. Where it does not \u2014 the turn, and most girls' bands \u2014 that measurement becomes your own baseline instead of an invented number. Every row tells you which one it is."]
     ].forEach(function (w) {
@@ -237,9 +237,9 @@ window.M2FTPDF = (function () {
     }
     if (y < 218) {
       lbl("What is in this book");
-      [["1", "Your profile", "Seven measurements scored against published band data, page 4."],
+      [["1", "Your profile", "Six measurements scored against published band data, page 4."],
        ["2", "Where you sit", "A percentile estimate for each measurement, page 5."],
-       ["3", "How you land and stop", "The two things only a testing day can measure, page 7."],
+       ["3", "How you land and stop", "The two things only a Physical Performance Testing Session can measure, page 7."],
        ["4", "Your week", "Four weeks of it, colour-coded to the marker that needs it, page 8."],
        ["5", "The sessions", "Three exercises each. Exactly what to do, and in what order."]
       ].forEach(function (r) {
@@ -320,7 +320,7 @@ window.M2FTPDF = (function () {
     kick("The Muthi Athlete Profile   \u00b7   " + p.band + "   \u00b7   " + (p.sex === "F" ? "girls" : "boys"));
     h1("The Muthi Athlete Profile", 19);
     y += 1.2; rule(ACCENT, 30);
-    wrap("Seven measured, four coached. Every number you gave us fills one of seven measurements, and those seven resolve into four colour-coded markers. Where a published band exists you are scored against it; where one doesn't, that measurement becomes your own baseline and fills in as you retest.", CW, 8.2, 3.66, MIST);
+    wrap("Six measured, four coached. Every number you gave us fills one of six measurements, and those six resolve into four colour-coded markers. Where a published band exists you are scored against it; where one doesn't, that measurement becomes your own baseline and fills in as you retest.", CW, 8.2, 3.66, MIST);
     y += 3;
 
     var PR = N ? N.profile(p.sex, p.band, NUMS) : null;
@@ -357,7 +357,7 @@ window.M2FTPDF = (function () {
       y = cy + R * 1.34 + 6;
 
       /* marker key — the four colours the radar dots use, one line */
-      var KEY = [["SPEED","blue","10m + 30m"],["POWER","yellow","jump + grip"],["AGILITY","red","turn + braking"],["ENGINE","green","repeat sprint"]];
+      var KEY = [["SPEED","blue","10m + 30m"],["POWER","yellow","the two jumps"],["AGILITY","red","turn + braking"],["ENGINE","green","repeat sprint"]];
       doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
       doc.text("THE FOUR MARKERS", M, y + 1.4);
       var kx0 = M + 30;
@@ -416,9 +416,9 @@ window.M2FTPDF = (function () {
 
     if (y < LIMIT - 8) {
       y += 1.5;
-      wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses jump means, strength handgrip, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice.", CW, 7.0, 3.08, MIST);
+      wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses the jump means, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice.", CW, 7.0, 3.08, MIST);
     }
-    anchor("Seven measurements. Published standards where they exist \u2014 and nothing invented where they don\u2019t.", [255,201,60]);
+    anchor("Six measurements. Published standards where they exist \u2014 and nothing invented where they don\u2019t.", [255,201,60]);
     foot();
 
     /* ══ PAGE 5 — WHERE YOU SIT ══ */
@@ -435,7 +435,6 @@ window.M2FTPDF = (function () {
       if (N.S10[SX] && N.S10[SX][p.band]) TYP.acc = N.S10[SX][p.band].toFixed(2) + " s";
       if (N.averageTime(FT0, p.sex, p.band)) TYP.speed = N.averageTime(FT0, p.sex, p.band) + " s";
       if (N.CMJ[SX] && N.CMJ[SX][p.band]) TYP.power = N.CMJ[SX][p.band].toFixed(0) + " cm";
-      if (N.GRIP[SX] && N.GRIP[SX][p.band]) TYP.str = N.GRIP[SX][p.band].toFixed(1) + " kg";
       if (N.REF && N.REF.eng && N.REF.eng[p.band]) TYP.eng = N.REF.eng[p.band].v;
       if (N.DECEL && N.DECEL[p.band]) TYP.dec = N.DECEL[p.band].mean.toFixed(2) + " m";
     }
@@ -448,8 +447,8 @@ window.M2FTPDF = (function () {
 
     var line1 = AXS.length
       ? (unknown === AXS.length
-          ? "You haven't given us any numbers yet \u2014 so here is what the band average looks like, and what to aim at on testing day."
-          : "Against the published figures for " + p.band + ", you sit ahead of the band average in " + ahead + " of the seven measurements, level with it on " + even + ", and behind on " + behind + ". " + (behind ? "The ones behind are where the next block earns its money." : "Nothing here is a limitation \u2014 it just tells us what to protect."))
+          ? "You haven't given us any numbers yet \u2014 so here is what the band average looks like, and what to aim at in the Physical Performance Testing Session."
+          : "Against the published figures for " + p.band + ", you sit ahead of the band average in " + ahead + " of the six measurements, level with it on " + even + ", and behind on " + behind + ". " + (behind ? "The ones behind are where the next block earns its money." : "Nothing here is a limitation \u2014 it just tells us what to protect."))
       : "";
 
     doc.setFont("helvetica", "normal"); doc.setFontSize(8.2);
@@ -483,7 +482,7 @@ window.M2FTPDF = (function () {
 
     y += 2;
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.4);
-    var dis = doc.splitTextToSize("How the estimates are made. Every published figure is a band average, not a percentile table. We turn your number into a position by assuming a spread around that average \u2014 15% for jumps and grip, 6% for the 10m split, 18% for the engine \u2014 and we tell you that rather than hiding it. A grassroots player will usually sit below an academy average, so being below it is normal and not a judgement. Your own retest in six weeks is worth more than any row on this page.", CW - 11);
+    var dis = doc.splitTextToSize("How the estimates are made. Every published figure is a band average, not a percentile table. We turn your number into a position by assuming a spread around that average \u2014 15% for the jumps, 6% for the 10m split, 18% for the engine \u2014 and we tell you that rather than hiding it. A grassroots player will usually sit below an academy average, so being below it is normal and not a judgement. Your own retest in six weeks is worth more than any row on this page.", CW - 11);
     card(7.4 + dis.length * 3.3, [255,201,60]);
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.1); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
     dis.forEach(function (l, i) { doc.text(l, M + 5.8, y + 5.2 + i * 3.3); });
@@ -512,7 +511,7 @@ window.M2FTPDF = (function () {
     /* ══ PAGE 6 — THE SEVEN AXES ══ */
     newPage();
     kick("What we measure");
-    h1("Seven measurements. Nothing decorative.", 17);
+    h1("Six measurements. Nothing decorative.", 17);
     y += 1.2; rule(ACCENT, 30);
     var bandLines = doc.splitTextToSize("Your band (" + p.band + "): " + p.battery, CW - 12);
     var bh = 8.6 + bandLines.length * 3.5;
@@ -529,10 +528,9 @@ window.M2FTPDF = (function () {
       ["01","ACCELERATION","The first three steps","Your 10m split from a standing start \u2014 the part of speed that wins a loose ball and breaks a press.","Gone in two steps. First to the ball.","Beaten to everything short.","SPEED"],
       ["02","SPEED","Top speed, held","30m time \u2014 how fast you actually get, and whether you can hold it to the line.","Still pulling away at 30m.","Caught from behind.","SPEED"],
       ["03","POWER","Force in half a second","Jump height off two feet \u2014 duels, headers, striking, the first step out of a turn.","Holds ground. Doesn't get moved off it.","Bounced in challenges, beaten in the air.","POWER"],
-      ["04","STRENGTH","The general force ceiling","Handgrip dynamometry. Cheap, portable, and the marker that tracks sprint and jump in exactly this age group.","Gets stronger year on year, not just heavier.","Strength plateauing while size climbs.","POWER"],
-      ["05","AGILITY","Turning on a pattern","Planned 5-0-5 and reactive cuts, both sides \u2014 how fast you plant, turn and go again.","Gone before the defender sets his feet.","Beats a man, then needs two touches.","AGILITY"],
-      ["06","DECELERATION","The stop before the turn","Sprint to a dead stop over a measured distance. The braking half of every cut, and where knees get hurt.","Stops in a short, controlled window.","Brakes late, brakes long, lands heavy.","AGILITY"],
-      ["07","CONDITIONING","Repeat, not endure","30-15 IFT or Yo-Yo, plus repeat-sprint drop-off from 15 up.","Twentieth minute looks like the first.","Fine for an hour, invisible for thirty.","ENGINE"]
+      ["04","AGILITY","Turning on a pattern","Planned 5-0-5 and reactive cuts, both sides \u2014 how fast you plant, turn and go again.","Gone before the defender sets his feet.","Beats a man, then needs two touches.","AGILITY"],
+      ["05","DECELERATION","The stop before the turn","Sprint to a dead stop over a measured distance. The braking half of every cut, and where knees get hurt.","Stops in a short, controlled window.","Brakes late, brakes long, lands heavy.","AGILITY"],
+      ["06","CONDITIONING","Repeat, not endure","30-15 IFT or Yo-Yo, plus repeat-sprint drop-off from 15 up.","Twentieth minute looks like the first.","Fine for an hour, invisible for thirty.","ENGINE"]
     ];
     AX.forEach(function (a) {
       if (y > LIMIT - 9) return;
@@ -553,7 +551,7 @@ window.M2FTPDF = (function () {
       wrap(a[5], CW - 13, 8.2, 3.19, [198, 208, 221], "normal", 12);
       y += 3.2;
     });
-    anchor("Seven measurements, one hour, the same way every time. That's what makes a number worth comparing.", ACCENT);
+    anchor("Six measurements, 60 to 90 minutes, the same way every time. That's what makes a number worth comparing.", ACCENT);
     foot();
 
     /* ══ PAGE 4 — SCREEN + BRAKING ══ */
@@ -561,7 +559,7 @@ window.M2FTPDF = (function () {
     kick("Two things no questionnaire reaches");
     h1("How you land. How you stop.", 17);
     y += 1.2; rule([229,72,77], 30);
-    wrap("These two are why the testing day exists. Neither can be guessed from an answer, both predict what happens to a player over a season, and both are trainable from the first session.", CW, 8.3, 3.71, MIST);
+    wrap("These two are why the Physical Performance Testing Session exists. Neither can be guessed from an answer, both predict what happens to a player over a season, and both are trainable from the first session.", CW, 8.3, 3.71, MIST);
     y += 4;
 
     var SCR = p.screen || null;
@@ -607,7 +605,7 @@ window.M2FTPDF = (function () {
     var PROTO = [
       ["The beep timer \u2014 free, no app", "m2ftperformance.com/beep", BEEP,
        "Random cuts, Yo-Yo IR1, 15-15 repeat sprints and 30-15 intermittent. Works offline once loaded."],
-      ["Testing day \u2014 what happens", "m2ftperformance.com/testing-day", "https://m2ftperformance.com/testing-day",
+      ["Physical Performance Testing Session \u2014 what happens", "m2ftperformance.com/testing-day", "https://m2ftperformance.com/testing-day",
        "The full battery, station by station, and how to prepare the week before."],
       ["Book the retest", "m2ftperformance.com/#contact", "https://m2ftperformance.com/#contact",
        "Week five or six. Same battery, same surface, same time of day if you can manage it."]

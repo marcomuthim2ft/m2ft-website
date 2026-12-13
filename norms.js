@@ -150,21 +150,18 @@ window.M2FTNORMS = (function () {
   var FIELDS = {
     "8–11":  { test:"m20", sprint:{k:"sprint",l:"20m sprint",u:"s",ph:"3.42"},
                cmj:{l:"Countermovement jump, no arm swing",u:"cm",ph:"28"},
-               grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"20"},
                slj:{l:"Standing long jump",u:"cm",ph:"145"},
                cod:{l:"Modified 5-0-5",u:"s",ph:"2.85"},
                decel:{k:"decel",l:"Sprint-to-stop after 10m",u:"m",ph:"4.9"},
                eng:{l:"600m run",u:"min:s",ph:"2:35"} },
     "12–14": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.62", acc:{l:"10m split",u:"s",ph:"1.78"}},
                cmj:{l:"Countermovement jump, arm swing",u:"cm",ph:"34"},
-               grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"26"},
                slj:{l:"Standing long jump",u:"cm",ph:"185"},
                cod:{l:"5-0-5, best side",u:"s",ph:"2.62"},
                decel:{k:"decel",l:"Sprint-to-stop after 15m",u:"m",ph:"6.6"},
                eng:{l:"Yo-Yo IR1 distance",u:"m",ph:"1600"} },
     "15–16": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.36", acc:{l:"10m split",u:"s",ph:"1.72"}},
                cmj:{l:"Countermovement jump",u:"cm",ph:"42"},
-               grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"36"},
                slj:{l:"Standing long jump",u:"cm",ph:"205"},
                cod:{l:"5-0-5, best side",u:"s",ph:"2.48"},
                decel:{k:"decel",l:"Sprint-to-stop after 20m",u:"m",ph:"7.9"},
@@ -172,7 +169,6 @@ window.M2FTNORMS = (function () {
                rsa:{l:"6×30m drop-off",u:"%",ph:"4.2"} },
     "17–18": { test:"m30", sprint:{k:"sprint",l:"30m split of your 40m",u:"s",ph:"4.28", acc:{l:"10m split",u:"s",ph:"1.68"}},
                cmj:{l:"Countermovement jump",u:"cm",ph:"47"},
-               grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"42"},
                rsi:{l:"Drop jump RSI",u:"",ph:"2.10"},
                cod:{l:"Reactive 5-0-5",u:"s",ph:"2.40"},
                decel:{k:"decel",l:"Sprint-to-stop after 20m",u:"m",ph:"7.6"},
@@ -180,7 +176,6 @@ window.M2FTNORMS = (function () {
                rsa:{l:"6×30m drop-off",u:"%",ph:"3.6"} },
     "19–23": { test:"m30", sprint:{k:"sprint",l:"30m split of your 40m",u:"s",ph:"4.24", acc:{l:"10m split",u:"s",ph:"1.66"}},
                cmj:{l:"Countermovement jump",u:"cm",ph:"50"},
-               grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"43"},
                slj:{l:"Standing long jump",u:"cm",ph:"225"},
                rsi:{l:"Drop jump RSI",u:"",ph:"2.30"},
                cod:{l:"Reactive 5-0-5",u:"s",ph:"2.36"},
@@ -189,7 +184,6 @@ window.M2FTNORMS = (function () {
                rsa:{l:"6×30m drop-off",u:"%",ph:"3.4"} },
     "Adult": { test:"m30", sprint:{k:"sprint",l:"30m sprint",u:"s",ph:"4.42", acc:{l:"10m split",u:"s",ph:"1.74"}},
                cmj:{l:"Countermovement jump",u:"cm",ph:"40"},
-               grip:{k:"grip",l:"Handgrip strength",u:"kg",ph:"43"},
                slj:{l:"Standing long jump",u:"cm",ph:"190"},
                cod:{l:"5-0-5, best side",u:"s",ph:"2.70"},
                decel:{k:"decel",l:"Sprint-to-stop after 20m",u:"m",ph:"8.0"},
@@ -210,21 +204,6 @@ window.M2FTNORMS = (function () {
     F: {}
   };
 
-  /* ── STRENGTH: handgrip + 10m sprint norms ────────────
-     "Handgrip strength in elite youth football" (2025), Frontiers in
-     Sports and Active Living — 221 male players, 11-18, two German
-     academies, SH1003 dynamometer. Grouped means: U12 18.9kg,
-     U13 23.3, U14 26.0, U15 33.1, U16 35.9, U17 39.8, U19 42.5.
-     HGS correlated r=0.69-0.75 with jumps and r=-0.62 to -0.73 with
-     sprint, so it is a defensible general-strength marker in exactly
-     this population rather than a guess. Academy values: grassroots
-     sits below. Study starts at U12, so 8-11 stays a baseline.
-     The same paper publishes 10m splits, which supersedes the modelled
-     acceleration figure for every band from 12-14 up. */
-  var GRIP = {
-    M: { "12\u201314": 26.0, "15\u201316": 35.9, "17\u201318": 42.5, "19\u201323": 42.5, "Adult": 42.5 },
-    F: {}
-  };
   var S10 = {
     M: { "12\u201314": 1.95, "15\u201316": 1.89, "17\u201318": 1.79, "19\u201323": 1.83, "Adult": 1.83 },
     F: {}
@@ -262,12 +241,11 @@ window.M2FTNORMS = (function () {
     return Math.max(2, Math.min(99, pct));
   }
 
-  /* ── THE MODEL: seven axes ──────────────────────────────────────── */
+  /* ── THE MODEL: six axes ───────────────────────────────────────── */
   var AXES = [
     { k: "acc",    field: "acc",    name: "Acceleration", short: "ACC", marker: "SPEED" },
     { k: "speed",  field: "sprint", name: "Speed",        short: "SPD", marker: "SPEED" },
     { k: "power",  field: "cmj",    name: "Power",        short: "PWR", marker: "POWER" },
-    { k: "str",    field: "grip",   name: "Strength",     short: "STR", marker: "POWER" },
     { k: "cod",    field: "cod",    name: "Agility",      short: "AGI", marker: "AGILITY" },
     { k: "dec",    field: "decel",  name: "Deceleration", short: "DEC", marker: "AGILITY" },
     { k: "eng",    field: "eng",    name: "Conditioning", short: "CND", marker: "ENGINE" }
@@ -329,16 +307,6 @@ window.M2FTNORMS = (function () {
     if (key === "cod") {
       var c = get("cod");
       return { score: null, note: c ? "no published youth standard \u2014 your baseline" : "", prov: "base" };
-    }
-    if (key === "str") {
-      var g = get("grip"), gmean = GRIP[sex === "F" ? "F" : "M"][band];
-      if (g && gmean) {
-        return { score: pctFromMean(g, gmean, 0.18), note: "academy mean " + gmean.toFixed(1) + " kg grip", prov: "norm" };
-      }
-      if (g) return { score: null, note: "no published norm below U12 \u2014 your baseline", prov: "base" };
-      var s2 = get("str");
-      if (s2) return { score: null, note: "gym 3RM \u2014 your baseline", prov: "base" };
-      return { score: null, note: "grip not measured yet", prov: "none" };
     }
     return { score: null };
   }
@@ -403,5 +371,5 @@ window.M2FTNORMS = (function () {
     }
   });
 
-  return { GRIP: GRIP, S10: S10, DECEL: DECEL, FIELDS: FIELDS, REF: REF, NO_STANDARD: NO_STANDARD, judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS, CMJ: CMJ, AXES: AXES, profile: profile, radarSVG: radarSVG, pctFromMean: pctFromMean };
+  return { S10: S10, DECEL: DECEL, FIELDS: FIELDS, REF: REF, NO_STANDARD: NO_STANDARD, judge: judge, chart: chart, averagePos: averagePos, averageTime: averageTime, SRC: SRC, BANDS: BANDS, CMJ: CMJ, AXES: AXES, profile: profile, radarSVG: radarSVG, pctFromMean: pctFromMean };
 })();

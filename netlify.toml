@@ -36,3 +36,17 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# One profile, one funnel. /profile was an older tap-only quiz with no email
+# capture; everything now runs through the scorecard that builds the PDF.
+[[redirects]]
+  from = "/profile"
+  to = "/scorecard"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/profile.html"
+  to = "/scorecard"
+  status = 302
+  force = true
