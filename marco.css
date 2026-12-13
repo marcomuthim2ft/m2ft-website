@@ -1397,7 +1397,8 @@ h1, h2, h3, .display {
     text-indent: 0.16em;
     text-transform: uppercase;
     white-space: nowrap;
-    color: var(--accent);
+    color: #7FB0FF;
+    text-shadow: 0 1px 10px rgba(9,11,16,.92), 0 0 3px rgba(9,11,16,.85);
 }
 .offer-prices {
     display: block;
