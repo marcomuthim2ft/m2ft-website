@@ -110,7 +110,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="marco.css?v=134">
+    <link rel="stylesheet" href="marco.css?v=135">
 </head>
 <body>
     <nav class="nav" id="nav">
@@ -830,5 +830,23 @@
   paint();
 })();
 </script>
+    <script>
+    (function () {
+        var tiles = document.querySelectorAll('.pl-tile');
+        Array.prototype.forEach.call(tiles, function (t) {
+            t.addEventListener('click', function () {
+                var d = document.getElementById('pl-' + t.getAttribute('data-pl'));
+                if (!d) return;
+                if (typeof d.showModal === 'function') { d.showModal(); }
+                else { d.setAttribute('open', ''); }
+            });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.pl-modal'), function (d) {
+            d.addEventListener('click', function (e) {
+                if (e.target === d) { if (d.close) d.close(); else d.removeAttribute('open'); }
+            });
+        });
+    })();
+    </script>
 </body>
 </html>
