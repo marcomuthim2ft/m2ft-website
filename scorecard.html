@@ -135,6 +135,9 @@
     .sesscard p{font-size:.83rem;line-height:1.55;color:var(--txt2,rgba(242,245,248,.82));margin:0}
     .sesscard .snote{font-size:.76rem;font-style:italic;color:rgb(255,196,107);margin-top:.5rem;line-height:1.5}
     .sesscard .srole{font-size:.72rem;color:var(--mist);margin-top:.45rem;font-style:italic}
+.k3beep{display:inline-flex;align-items:center;gap:.45rem;margin-top:.5rem;padding:.42rem .8rem;border:1px solid rgba(77,141,255,.45);border-radius:4px;background:rgba(77,141,255,.10);color:var(--acc);font-size:.84rem;font-weight:600;text-decoration:none}
+.k3beep:hover{background:rgba(77,141,255,.18);border-color:rgba(77,141,255,.7)}
+.k3beep-dot{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:0 0 auto}
 </style>
 <style id="k3css">
 .sesshead{margin-bottom:0}
@@ -803,6 +806,7 @@
                     + (window.M2FTDRILLS && window.M2FTDRILLS[it.title] ? '<img class="k3img" loading="lazy" alt="" src="/img/drills/sm/' + window.M2FTDRILLS[it.title] + '?v=11">' : '')
                     + '<div class="k3t">' + it.title + '</div>'
                     + '<div class="k3meta">' + it.dose + ' &middot; ' + it.time + ' &middot; ' + it.kit + '</div>'
+                        + (/beep/i.test(it.kit || '') ? '<a class="k3beep" href="/beep" target="_blank" rel="noopener"><span class="k3beep-dot"></span>Needs the beep timer &mdash; open it &rarr;</a>' : '')
                     + '<p>' + it.steps + '</p>'
                     + (it.note ? '<div class="k3note">' + it.note + '</div>' : '')
                     + '</div></li>';
