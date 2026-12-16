@@ -2715,3 +2715,39 @@ body { overflow-wrap: break-word; }
     .tq-x-item { padding: 1.1rem 0 0; }
     .tq-x-item + .tq-x-item { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 1.1rem; }
 }
+
+
+/* The two extra tests — their own accents, outside the four locked marker colours */
+.tq-x-decel::before, .tq-x-screen::before {
+    content: ""; position: absolute; left: 0; top: 0; width: 2.5px; height: 100%;
+}
+.tq-x-decel { --x-accent: #A78BFA; }
+.tq-x-screen { --x-accent: #2DD4BF; }
+.tq-x-decel::before { background: #A78BFA; }
+.tq-x-screen::before { background: #2DD4BF; }
+.tq-x-item { position: relative; }
+.tq-x-decel .tq-x-n { color: #C4B5FD; }
+.tq-x-screen .tq-x-n { color: #5EEAD4; }
+
+/* Players grid, desktop: avatar left, text beside it, equal-height rows.
+   The 720px centred-on-left stack left half the screen empty and the club
+   line wrapped to four lines in the narrow column. */
+@media (min-width: 761px) {
+    .pl-grid { max-width: none; gap: 0.8rem; }
+    .pl-tile {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        column-gap: 0.95rem; row-gap: 0.05rem;
+        align-items: center;
+        text-align: left;
+        padding: 0.85rem 1rem;
+        min-height: 84px;
+    }
+    .pl-tile img {
+        grid-column: 1; grid-row: 1 / span 2;
+        width: 56px; height: 56px; margin: 0;
+    }
+    .pl-tile .pl-name { grid-column: 2; align-self: end; text-align: left; }
+    .pl-tile .pl-club { grid-column: 2; align-self: start; text-align: left; margin-top: 0; }
+}
