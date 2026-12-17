@@ -2141,7 +2141,7 @@ body { overflow-wrap: break-word; }
 
 .offer-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1fr;
     gap: 1px;
     background: var(--line);
     border: 1px solid var(--line);
@@ -2724,3 +2724,41 @@ body { overflow-wrap: break-word; }
     .pl-tile .pl-name { grid-column: 2; align-self: end; text-align: left; }
     .pl-tile .pl-club { grid-column: 2; align-self: start; text-align: left; margin-top: 0; }
 }
+
+/* ==========================================================================
+   THE TESTING DAY — team or individual
+   ========================================================================== */
+.day-band { background: #090B10; border-top: 1px solid var(--line); }
+.day-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--line); border: 1px solid var(--line);
+}
+.day-card {
+    background: linear-gradient(180deg, #101A2C, #0A101B);
+    padding: clamp(1.4rem, 2.6vw, 2.2rem);
+    display: flex; flex-direction: column;
+}
+.day-tag {
+    font-family: var(--font-display); font-weight: 800; font-size: 0.8rem;
+    letter-spacing: 0.17em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.9rem;
+}
+.day-card h3 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.15rem, 2vw, 1.5rem); letter-spacing: -0.01em;
+    line-height: 1.2; margin: 0 0 0.9rem; color: var(--text);
+}
+.day-card p { margin: 0 0 0.85rem; font-size: 0.95rem; line-height: 1.62; color: rgba(203, 213, 226, .9); }
+.day-card p:last-child { margin-bottom: 0; }
+@media (max-width: 860px) {
+    .day-grid { grid-template-columns: 1fr; }
+}
+
+/* Online coaching — the two routes into the portal */
+.oc-price-sm { font-size: clamp(1.05rem, 1.8vw, 1.3rem); margin-top: -0.45rem; }
+.oc-ways { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.75rem; }
+.oc-ways li {
+    font-size: 0.86rem; line-height: 1.6; color: rgba(203, 213, 226, .86);
+    padding-left: 0.9rem; border-left: 2px solid rgba(77, 141, 255, .45);
+}
+.oc-ways b { color: var(--text); font-weight: 600; }

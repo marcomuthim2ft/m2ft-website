@@ -64,15 +64,29 @@
             {
               "@type": "Offer",
               "name": "Physical Performance Testing Session",
-              "description": "Full four-marker testing session, benchmarked report and a training plan reviewed by Marco.",
+              "description": "All six tests on the pitch with electronic timing, and the official Muthi Athlete Profile within 24 to 48 hours: a personalised report with recommendations, strengths and weaknesses.",
               "price": "70",
               "priceCurrency": "GBP"
             },
             {
               "@type": "Offer",
-              "name": "Squad Physical Performance Testing Session",
-              "description": "Squad Physical Performance Testing Session at your ground, per player, minimum ten players.",
-              "price": "25",
+              "name": "Small-group Physical Performance Testing Session",
+              "description": "Two to four players, per player. All six tests and the Muthi Athlete Profile within 24 to 48 hours.",
+              "price": "60",
+              "priceCurrency": "GBP"
+            },
+            {
+              "@type": "Offer",
+              "name": "Team testing day",
+              "description": "A squad of ten or more, per player, tested one at a time across all six tests.",
+              "price": "30",
+              "priceCurrency": "GBP"
+            },
+            {
+              "@type": "Offer",
+              "name": "Online coaching",
+              "description": "Personalised programme in the online portal with exercises, sets, reps, demos and progress tracking. Per month.",
+              "price": "50",
               "priceCurrency": "GBP"
             }
           ]
@@ -95,13 +109,13 @@
           "@id": "https://m2ftperformance.com/#faq",
           "mainEntity": [
             {"@type": "Question", "name": "What is actually tested on the day?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Four physical markers, run on grass or turf with electronic timing: sprint (10m, 20m and 30m splits), agility (change-of-direction and reaction), power (countermovement jump) and engine (repeated-sprint fitness, tested with the 30-15)."}},
+             "acceptedAnswer": {"@type": "Answer", "text": "Six tests, run on grass or turf with electronic timing: speed (10m, 20m and 30m splits), agility (change-of-direction), power (countermovement jump and standing long jump), engine (repeated-sprint), deceleration (a sprint to a measured stop) and the landing screen (filmed, scored out of 19)."}},
             {"@type": "Question", "name": "Who is it for — and does my child need to be a certain standard?",
              "acceptedAnswer": {"@type": "Answer", "text": "No standard required. Players are benchmarked against their own age band and position. We test ages 8 to pro, from Sunday-league to EFL and Premier League."}},
             {"@type": "Question", "name": "Where does the testing happen?",
              "acceptedAnswer": {"@type": "Answer", "text": "Anywhere across Epsom, Surrey and the borders. There is no fixed base: the venue and time are agreed with you, and for team days we come to your ground."}},
             {"@type": "Question", "name": "Can a few friends book together instead of a whole club?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Yes. Club days are £30 per head with a minimum of ten players — a club, grassroots squad, school group or group of friends all qualify. Individuals and small groups are £70 per player."}}
+             "acceptedAnswer": {"@type": "Answer", "text": "Yes. Two to four players are £60 per player. A squad of ten or more is a team testing day, from £30 per head. An individual session is £70."}}
           ]
         }
       ]
@@ -110,7 +124,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="marco.css?v=148">
+    <link rel="stylesheet" href="marco.css?v=149">
 </head>
 <body>
     <nav class="nav" id="nav">
@@ -118,8 +132,8 @@
             <a class="wordmark" href="/">MARCO MUTHI PERFORMANCE</a>
             <ul class="nav-links">
                 <li><a href="#film">Film</a></li>
-                <li><a href="#testing">Testing</a></li>
-                <li><a href="#process">How It Works</a></li>
+                <li><a href="#testing">The Tests</a></li>
+                <li><a href="#day">Testing Day</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="/scorecard">Athlete Profile</a></li>
                 <li class="nav-cta"><a class="btn btn-accent" href="https://wa.me/447852710207?text=Hi%20Marco%20%E2%80%94%20I%27d%20like%20to%20book%20a%20Physical%20Performance%20Testing%20Session" target="_blank" rel="noopener">Book a Testing Session</a></li>
@@ -475,41 +489,11 @@
         </div>
     </section>
 
-            <section id="model" class="model-band" aria-label="The testing day and the Muthi Athlete Profile">
-        <div class="container">
-            <div class="model-head">
-                <div class="eyebrow">The Physical Performance Testing Session</div>
-                <h2>NUMBERS FROM<br>A REAL SESSION.</h2>
-                <p class="model-lede">This is not a questionnaire. You turn up, you run, and the gates give us a time. <strong>The Muthi Athlete Profile</strong> you get back is built from those measured runs &mdash; electronic timing, the same order, the same surface, every time. Then Marco writes you a six-week programme off the numbers that came back weak.</p>
-            </div>
-
-            <div class="td-grid">
-                <div class="td-cell">
-                    <div class="td-n">01</div>
-                    <h3>You test on the pitch</h3>
-                    <p>Sprint through the gates, jumps measured, the turn and the stop, the repeat-sprint set. One pair of gates, moved between markers &mdash; so every player runs it one at a time and every split is a real run.</p>
-                </div>
-                <div class="td-cell">
-                    <div class="td-n">02</div>
-                    <h3>Your profile is generated from the results</h3>
-                    <p>Those times become the official Muthi Athlete Profile &mdash; six measurements scored against published standards for your age, and four colour-coded markers. Not your guess at yourself. The gate's number.</p>
-                </div>
-                <div class="td-cell">
-                    <div class="td-n">03</div>
-                    <h3>Marco writes the six weeks</h3>
-                    <p>Your weakest markers get the programme. A new block every six weeks, written against the actual numbers, with a video review of your technique as you go.</p>
-                </div>
-            </div>
-
-            <p class="td-note">The free profile on this page is eight questions and your own answers. The Muthi Athlete Profile from a Physical Performance Testing Session is the same document built from measured times &mdash; that is the difference, and it is why one is free.</p>
-        </div>
-    </section>
-
-    <section id="testing" class="test-band">
+    <section id="testing" class="test-band" aria-label="The Physical Performance Testing Session">
         <div class="container section-head">
-            <div class="eyebrow">01 — Physical Performance Testing Session</div>
-            <h2>MEASURED LIKE A PRO.</h2>
-            <p>A Physical Performance Testing Session puts numbers on your game — the same physical markers professional clubs use, run properly on the pitch, then turned into a plan you can act on. Allow <b>60 to 90 minutes</b>, depending on the tests and the number of players.</p>
+            <div class="eyebrow">The Physical Performance Testing Session</div>
+            <h2>NUMBERS FROM<br>A REAL SESSION.</h2>
+            <p class="model-lede">This is not a questionnaire. You turn up, you run, and the gates give us a time. <strong>The Muthi Athlete Profile</strong> you get back is built from those measured runs &mdash; electronic timing, the same order, the same surface, every time. Six tests, one colour each. Then Marco writes you a six-week programme off the numbers that came back weak. Allow <b>60 to 90 minutes</b>, depending on the tests and the number of players.</p>
         </div>
         <div class="rule"></div>
         <div class="container" style="padding-top: 3rem; padding-bottom: clamp(4.5rem, 9vw, 7.5rem);">
@@ -540,7 +524,52 @@
                 </div>
             </div>
             <p class="tq-note">Electronic timing &middot; measured against age and position benchmarks &middot; ages 8 to pro &middot; venue and time agreed with you</p>
-            
+
+            <div class="td-grid">
+                <div class="td-cell">
+                    <div class="td-n">01</div>
+                    <h3>You test on the pitch</h3>
+                    <p>Sprint through the gates, jumps measured, the turn and the stop, the repeat-sprint set. One pair of gates, moved between markers &mdash; so every player runs it one at a time and every split is a real run.</p>
+                </div>
+                <div class="td-cell">
+                    <div class="td-n">02</div>
+                    <h3>Your profile is generated from the results</h3>
+                    <p>Those times become the official Muthi Athlete Profile &mdash; six measurements scored against published standards for your age, and four colour-coded markers. Not your guess at yourself. The gate's number.</p>
+                </div>
+                <div class="td-cell">
+                    <div class="td-n">03</div>
+                    <h3>Marco writes the six weeks</h3>
+                    <p>Your weakest markers get the programme. A new block every six weeks, written against the actual numbers, with a video review of your technique as you go.</p>
+                </div>
+            </div>
+
+            <p class="td-note">The free profile on this page is eight questions and your own answers. The Muthi Athlete Profile from a Physical Performance Testing Session is the same document built from measured times &mdash; that is the difference, and it is why one is free.</p>
+        </div>
+    </section>
+
+    <section id="day" class="day-band" aria-label="How the testing day runs">
+        <div class="container section-head">
+            <div class="eyebrow">The testing day &mdash; team or individual</div>
+            <h2>ONE AT A TIME.<br>ALL SIX TESTS.</h2>
+            <p>Whichever way you come in, the day runs the same way: one player on the pitch at a time, through all six tests, in the same order, on the same gates. A squad of ten just means you do it with other players around you.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="container" style="padding-top: 3rem; padding-bottom: clamp(4.5rem, 9vw, 7.5rem);">
+            <div class="day-grid">
+                <div class="day-card">
+                    <div class="day-tag">Team testing day</div>
+                    <h3>A squad of 10 or more</h3>
+                    <p>One player goes at a time across all six tests &mdash; everyone measured on the same gates, in the same order, on the same surface. We come to your ground.</p>
+                    <p>The recovery does the work. You are resting between sprints and jumps anyway, so by the time your recovery is done you are next in line to go. No waiting your turn &mdash; the day keeps moving.</p>
+                </div>
+                <div class="day-card">
+                    <div class="day-tag">Individual session</div>
+                    <h3>One player, or 2&ndash;4</h3>
+                    <p>The same six tests, the same order, the same gates &mdash; the same thing, just you on the pitch. You are tested one at a time across all six, with Marco calling every run and reading every number back to you.</p>
+                    <p>Nothing is skipped and nothing is shared: the session is yours, and so is the profile that comes out of it.</p>
+                </div>
+            </div>
+            <p class="tq-note">Same six tests &middot; same order &middot; same gates &middot; one player at a time</p>
         </div>
     </section>
 
@@ -606,26 +635,25 @@
         <div class="container">
             <header class="offer-head">
                 <h2>What it costs</h2>
-                <p>Three ways in. No contract, no joining fee &mdash; pick the one that fits what you need.</p>
+                <p>Two ways in &mdash; the testing session, then the coaching that follows it. No contract, no joining fee.</p>
             </header>
             <div class="offer-grid">
                 <div class="offer-cell">
-                    <div class="oc-label">Club day</div>
-                    <div class="oc-price">from <em>&pound;30</em><span>per head</span></div>
-                    <p>Squad tested as one. Every player benchmarked, a readout for your coaches.</p>
-                    <span class="oc-min">Minimum ten players</span>
-                </div>
-                <div class="offer-cell">
                     <div class="oc-label">Physical Performance Testing Session</div>
-                    <div class="oc-price"><em>&pound;70</em><span>one off</span></div>
-                    <p>The session itself &mdash; 60 to 90 minutes, depending on the tests and how many players are on the day &mdash; and the official Muthi Athlete Profile built from your measured results.</p>
-                    <span class="oc-min">The session and the profile &mdash; that is the whole &pound;70</span>
+                    <div class="oc-price"><em>&pound;70</em><span>individual session</span></div>
+                    <div class="oc-price oc-price-sm"><em>&pound;60</em><span>per player &middot; 2 to 4 players</span></div>
+                    <p>All six tests, then your official Muthi Athlete Profile back within 24&ndash;48 hours &mdash; a personalised report with recommendations, your strengths and your weaknesses. Squads of ten or more run as a team testing day, from &pound;30 per head.</p>
+                    <span class="oc-min">All six tests and the profile &mdash; that is the whole price</span>
                 </div>
                 <div class="offer-cell oc-online">
                     <div class="oc-label">Online coaching</div>
-                    <div class="oc-price"><em>&pound;35</em><span>per month</span></div>
-                    <p>Your personalised six-week programme, written by Marco off your testing-day numbers, with a video review as you go.</p>
-                    <span class="oc-min">Needs a profile first &mdash; retests are &pound;70, or &pound;30 per head for a squad of 10+</span>
+                    <div class="oc-price"><em>&pound;50</em><span>per month</span></div>
+                    <p>Your personalised programme, through the online portal &mdash; every exercise, set, rep and demo, and your progress tracked as you go. Two ways in:</p>
+                    <ul class="oc-ways">
+                        <li><b>Tested and profiled.</b> Marco writes the programme off your testing-day numbers. Suggested retest: six weeks after the programme starts &mdash; any time after that works.</li>
+                        <li><b>Not tested yet.</b> No session and no numbers &mdash; Marco still writes you a programme, and the portal works exactly the same. Straight &pound;50.</li>
+                    </ul>
+                    <span class="oc-min">The portal is included either way &middot; a retest is a separate session</span>
                 </div>
             </div>
         </div>
@@ -677,8 +705,8 @@
                     <h4>Site</h4>
                     <ul>
                         <li><a class="footer-google" href="https://www.google.com/maps/search/?api=1&query=Marco+Muthi+Performance+M2FT+Epsom+Surrey" target="_blank" rel="noopener">Find us on Google</a></li>
-                        <li><a href="#process">How It Works</a></li>
-                        <li><a href="#testing">Testing</a></li>
+                        <li><a href="#testing">The Tests</a></li>
+                        <li><a href="#day">Testing Day</a></li>
                         <li><a href="https://wa.me/447852710207?text=Hi%20Marco%20%E2%80%94%20I%27d%20like%20to%20book%20a%20Physical%20Performance%20Testing%20Session" target="_blank" rel="noopener">Book a Testing Session</a></li>
                     </ul>
                 </div>
