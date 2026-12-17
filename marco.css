@@ -2762,3 +2762,6 @@ body { overflow-wrap: break-word; }
     padding-left: 0.9rem; border-left: 2px solid rgba(77, 141, 255, .45);
 }
 .oc-ways b { color: var(--text); font-weight: 600; }
+
+.oc-retest { margin-top: 0.2rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.oc-retest b { color: var(--text); font-weight: 600; }
