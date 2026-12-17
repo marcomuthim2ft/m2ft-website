@@ -2702,7 +2702,8 @@ body { overflow-wrap: break-word; }
     border-top: 1px solid var(--line);
 }
 .tq-x-item { padding: 1.25rem 1.5rem 0 0; }
-.tq-x-item + .tq-x-item { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.tq-x-item.tq-x-decel, .tq-x-item.tq-x-screen { padding-left: 1.25rem; }
+.tq-x-item + .tq-x-item { padding-left: 1.25rem; border-left: 1px solid var(--line); }
 .tq-x-n {
     font-family: var(--font-display); font-weight: 700; font-size: 0.82rem;
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--text);
@@ -2713,6 +2714,7 @@ body { overflow-wrap: break-word; }
 @media (max-width: 760px) {
     .tq-extra { grid-template-columns: 1fr; }
     .tq-x-item { padding: 1.1rem 0 0; }
+    .tq-x-item.tq-x-decel, .tq-x-item.tq-x-screen { padding-left: 1.25rem; }
     .tq-x-item + .tq-x-item { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 1.1rem; }
 }
 
