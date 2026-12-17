@@ -2515,10 +2515,10 @@ body { overflow-wrap: break-word; }
 }
 
 /* Four-way testing quadrant — the four markers, one line each */
-.test-quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.test-quad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .tq-cell {
     position: relative;
-    padding: 1.5rem 1.35rem 1.6rem;
+    padding: 1.4rem 1.2rem 1.5rem;
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     background: var(--panel-2);
@@ -2528,6 +2528,8 @@ body { overflow-wrap: break-word; }
 .tq-agility::before { background: #E5484D; }
 .tq-power::before { background: #FFC93C; }
 .tq-engine::before { background: #3FBF6A; }
+.tq-decel::before { background: #A78BFA; }
+.tq-screen::before { background: #2DD4BF; }
 .tq-name {
     font-family: var(--font-display); font-weight: 800;
     font-size: 1.02rem; letter-spacing: 0.09em; text-transform: uppercase;
@@ -2719,17 +2721,6 @@ body { overflow-wrap: break-word; }
 }
 
 
-/* The two extra tests — their own accents, outside the four locked marker colours */
-.tq-x-decel::before, .tq-x-screen::before {
-    content: ""; position: absolute; left: 0; top: 0; width: 2.5px; height: 100%;
-}
-.tq-x-decel { --x-accent: #A78BFA; }
-.tq-x-screen { --x-accent: #2DD4BF; }
-.tq-x-decel::before { background: #A78BFA; }
-.tq-x-screen::before { background: #2DD4BF; }
-.tq-x-item { position: relative; }
-.tq-x-decel .tq-x-n { color: #C4B5FD; }
-.tq-x-screen .tq-x-n { color: #5EEAD4; }
 
 /* Players grid, desktop: avatar left, text beside it, equal-height rows.
    The 720px centred-on-left stack left half the screen empty and the club
