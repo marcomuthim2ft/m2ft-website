@@ -243,12 +243,12 @@ window.M2FTNORMS = (function () {
 
   /* ── THE MODEL: six axes ───────────────────────────────────────── */
   var AXES = [
-    { k: "acc",    field: "acc",    name: "Acceleration", short: "ACC", marker: "SPEED" },
-    { k: "speed",  field: "sprint", name: "Speed",        short: "SPD", marker: "SPEED" },
-    { k: "power",  field: "cmj",    name: "Power",        short: "PWR", marker: "POWER" },
-    { k: "cod",    field: "cod",    name: "Agility",      short: "AGI", marker: "AGILITY" },
-    { k: "dec",    field: "decel",  name: "Deceleration", short: "DEC", marker: "AGILITY" },
-    { k: "eng",    field: "eng",    name: "Conditioning", short: "CND", marker: "ENGINE" }
+    { k: "acc",    field: "acc",    name: "Acceleration", short: "ACC", marker: "SPEED",   col: "#4D8DFF" },
+    { k: "speed",  field: "sprint", name: "Speed",        short: "SPD", marker: "SPEED",   col: "#4D8DFF" },
+    { k: "power",  field: "cmj",    name: "Power",        short: "PWR", marker: "POWER",   col: "#FFC93C" },
+    { k: "cod",    field: "cod",    name: "Agility",      short: "AGI", marker: "AGILITY", col: "#E5484D" },
+    { k: "dec",    field: "decel",  name: "Deceleration", short: "DEC", marker: "AGILITY", col: "#A78BFA" },
+    { k: "eng",    field: "eng",    name: "Conditioning", short: "CND", marker: "ENGINE",  col: "#3FBF6A" }
   ];
 
   function axisScore(key, sex, band, nums) {
@@ -359,8 +359,8 @@ window.M2FTNORMS = (function () {
       var px = cx + Math.cos(ang) * R * fpos, py = cy + Math.sin(ang) * R * fpos;
       poly.push(px.toFixed(1) + ',' + py.toFixed(1));
       var lx = cx + Math.cos(ang) * (R + 17), ly = cy + Math.sin(ang) * (R + 17);
-      lbls += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" class="nm-rl"' + (a.score == null ? ' opacity="0.45"' : '') + '>' + a.short + '</text>';
-      dots += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.4" fill="' + (C[a.marker] || '#4D8DFF') + '"' + (a.score == null ? ' opacity="0.3"' : '') + '/>';
+      lbls += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" class="nm-rl" style="fill:' + (a.col || '#C8D2E1') + '"' + (a.score == null ? ' opacity="0.45"' : '') + '>' + a.short + '</text>';
+      dots += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.4" fill="' + (a.col || C[a.marker] || '#4D8DFF') + '"' + (a.score == null ? ' opacity="0.3"' : '') + '/>';
     });
     out += '<polygon points="' + poly.join(' ') + '" fill="rgba(127,212,255,0.13)" stroke="#4D8DFF" stroke-width="1.2"/>' + dots + lbls;
     if (P.index != null) {
