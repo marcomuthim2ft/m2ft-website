@@ -924,7 +924,7 @@
             + n.radarSVG({ profile: pr, colours: { SPEED: '#4D8DFF', POWER: '#FFC93C', AGILITY: '#E5484D', ENGINE: '#3FBF6A' } })
             + '<p class="rnote">The dashed line is a typical ' + (p.band || '') + ' player. '
             + (pr.index != null
-                ? 'Yours is <b>' + pr.index + '</b> &mdash; ' + (pr.index >= 62 ? 'ahead of' : pr.index < 38 ? 'behind' : 'in line with') + ' the band.'
+                ? 'Yours is <b>' + pr.index + '</b> out of 100 &mdash; ' + (pr.index >= 62 ? 'ahead of' : pr.index < 38 ? 'behind' : 'in line with') + ' the band.'
                 : 'Put your numbers in above and yours is drawn inside or outside it.')
             + '</p></div></div>';
     }

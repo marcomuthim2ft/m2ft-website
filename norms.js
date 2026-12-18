@@ -365,7 +365,7 @@ window.M2FTNORMS = (function () {
     out += '<polygon points="' + poly.join(' ') + '" fill="rgba(127,212,255,0.13)" stroke="#4D8DFF" stroke-width="1.2"/>' + dots + lbls;
     if (P.index != null) {
       out += '<text x="' + cx + '" y="' + (cy + 2) + '" text-anchor="middle" class="nm-idx">' + P.index + '</text>';
-      out += '<text x="' + cx + '" y="' + (cy + 10) + '" text-anchor="middle" class="nm-ixl">INDEX</text>';
+      out += '<text x="' + cx + '" y="' + (cy + 10) + '" text-anchor="middle" class="nm-ixl">INDEX /100</text>';
     } else {
       out += '<text x="' + cx + '" y="' + (cy + 1) + '" text-anchor="middle" class="nm-ixl">NO NUMBERS</text>';
       out += '<text x="' + cx + '" y="' + (cy + 8) + '" text-anchor="middle" class="nm-ixl">YET</text>';

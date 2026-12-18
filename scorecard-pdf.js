@@ -385,7 +385,7 @@ window.M2FTPDF = (function () {
           doc.setFont("helvetica", "bold"); doc.setFontSize(10.2); doc.setTextColor(c[0], c[1], c[2]);
           doc.text(ax.name.toUpperCase(), x0 + 5, y + 6.6);
           doc.setFont("helvetica", "normal"); doc.setFontSize(7.0); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-          doc.text(ord(Math.round(ax.score)) + " for age \u00b7 " + (ax.prov === "guide" ? "guide reference" : "published band"), x0 + 5, y + 11.2);
+          doc.text(Math.round(ax.score) + "/100 for age \u00b7 " + (ax.prov === "guide" ? "guide reference" : "published band"), x0 + 5, y + 11.2);
           doc.text("Priority for the next block.", x0 + 5, y + 14.6);
         });
         y += ch + 4.6;
@@ -403,7 +403,7 @@ window.M2FTPDF = (function () {
         bar(bx, bw, ax.score == null ? 0 : ax.score / 100, c3);
         if (ax.score != null) {
           doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(c3[0], c3[1], c3[2]);
-          doc.text(String(Math.round(ax.score)), bx + bw + 4, y + 2.2);
+          doc.text(String(Math.round(ax.score)) + "/100", bx + bw + 4, y + 2.2);
         }
         doc.setFont("helvetica", "normal"); doc.setFontSize(7.1); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
         doc.text(ax.note || (ax.score == null ? "your own baseline" : ""), M + 32, y + 5.2);
@@ -413,7 +413,7 @@ window.M2FTPDF = (function () {
 
     if (y < LIMIT - 8) {
       y += 2.33
-      wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses the jump means, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice.", CW, 7.0, 3.08, MIST);
+      wrap("How the score works. Acceleration is your 10m split, speed your 30m time \u2014 kept apart because the first three steps are a force problem and the last ten metres a velocity problem. Power uses the jump means, conditioning published means from 15 up. Deceleration is a guide against an adult reference, not a youth norm. Agility, and acceleration where no published band exists, stay your own baseline until you have tested twice. Every score is out of 100 \u2014 higher is better.", CW, 7.0, 3.08, MIST);
     }
     foot();
 
@@ -462,7 +462,7 @@ window.M2FTPDF = (function () {
     doc.text("MEASUREMENT", C1, y + 2.4);
     doc.text(hasNums ? "YOU" : "BAND TYPICAL", C2, y + 2.4);
     doc.text(hasNums ? "BAND TYPICAL" : "WHAT WE HAVE", C3, y + 2.4);
-    if (hasNums) doc.text("WHERE THAT SITS", C4, y + 2.4);
+    if (hasNums) doc.text("SCORE /100", C4, y + 2.4);
     y += 5.27
     doc.setDrawColor(60, 68, 82); doc.setLineWidth(0.22); doc.line(M, y, W - M, y);
     y += 7.13
@@ -482,7 +482,7 @@ window.M2FTPDF = (function () {
         var bx3 = C4, bw3 = 38;
         bar(bx3, bw3, a.score == null ? 0 : a.score / 100, c5);
         doc.setFont("helvetica", "bold"); doc.setFontSize(7.0); doc.setTextColor(c5[0], c5[1], c5[2]);
-        doc.text(a.score == null ? "\u2014" : ("~" + Math.round(a.score) + "th"), bx3 + bw3 + 2, y + 1.2);
+        doc.text(a.score == null ? "\u2014" : (Math.round(a.score) + "/100"), bx3 + bw3 + 2, y + 1.2);
       } else {
         doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
         doc.text(TYP[a.k] ? TYP[a.k] : "no published standard", C2, y + 1.0);
