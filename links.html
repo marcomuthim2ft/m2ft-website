@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>M2FT — links · Marco Muthi Performance</title>
+<meta name="description" content="Every M2FT link in one place: the free Muthi Athlete Profile, book a Physical Performance Testing Session, the tests, the Athlete Portal and the beep timer.">
+<meta name="theme-color" content="#090B10">
+<meta property="og:title" content="M2FT — links">
+<meta property="og:description" content="The free Muthi Athlete Profile, a testing session, and everything else.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://m2ftperformance.com/links">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#090B10; --panel:#10131A; --panel2:#0F1622;
+    --text:#F2F5F8; --mist:#98A2B3; --line:rgba(242,245,248,.10);
+    --accent:#4D8DFF; --eyebrow:#8FB6FF;
+    --speed:#4D8DFF; --power:#FFC93C; --agility:#E5484D; --engine:#3FBF6A;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ink); color:var(--text);
+    font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    min-height:100vh; min-height:100dvh;
+    display:flex; flex-direction:column; align-items:center;
+    padding:34px 18px calc(34px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(560px 380px at 88% -4%, rgba(77,141,255,.20), transparent 62%),
+      radial-gradient(420px 320px at -12% 104%, rgba(77,141,255,.10), transparent 60%);
+  }
+  .wrap{position:relative; z-index:1; width:100%; max-width:440px}
+  .top{display:flex; align-items:center; justify-content:space-between; margin-bottom:26px}
+  .brand{font-family:"Archivo",sans-serif; font-weight:800; font-size:.84rem; letter-spacing:.16em; text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  .home{font-size:.74rem; letter-spacing:.06em; color:var(--mist); text-decoration:none}
+  .home:hover{color:var(--accent)}
+  h1{font-family:"Archivo",sans-serif; font-weight:900; font-size:1.72rem; line-height:1.02; letter-spacing:-.01em; text-transform:uppercase; margin:0 0 10px}
+  .sub{margin:0 0 26px; color:var(--mist); font-size:.92rem; line-height:1.5; max-width:36ch}
+
+  /* colour chips = the four markers, one line of proof */
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 24px}
+  .chips span{font-family:"Archivo",sans-serif; font-weight:800; font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; padding:6px 10px; border-radius:999px; border:1px solid currentColor}
+
+  /* ---------- link cards ---------- */
+  .links{display:flex; flex-direction:column; gap:12px}
+  a.link{
+    position:relative; display:block; overflow:hidden;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px 16px 20px; text-decoration:none; color:inherit;
+    transition:border-color .18s ease, transform .18s ease, background .18s ease;
+  }
+  a.link::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c,var(--accent))}
+  a.link:hover, a.link:focus-visible{border-color:rgba(77,141,255,.55); background:#121824; transform:translateY(-1px)}
+  a.link:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .link .k{font-family:"Archivo",sans-serif; font-weight:800; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mist)}
+  .link strong{display:block; font-family:"Archivo",sans-serif; font-weight:800; font-size:1.04rem; line-height:1.15; margin:5px 0 5px}
+  .link p{margin:0; color:var(--mist); font-size:.84rem; line-height:1.42}
+  .link.primary{background:var(--accent); border-color:var(--accent); color:#06121B}
+  .link.primary::before{background:#06121B}
+  .link.primary .k{color:rgba(6,18,27,.66)}
+  .link.primary p{color:rgba(6,18,27,.78)}
+  .link.primary:hover, .link.primary:focus-visible{background:#5d99ff; border-color:#5d99ff}
+  .link.primary strong{font-size:1.22rem}
+
+  /* ---------- socials ---------- */
+  .socials{display:flex; gap:10px; margin:22px 0 0; flex-wrap:wrap}
+  .socials a{
+    flex:1 1 0; min-width:30%; text-align:center; text-decoration:none; color:var(--text);
+    border:1px solid var(--line); border-radius:10px; padding:12px 8px;
+    font-family:"Archivo",sans-serif; font-weight:700; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .socials a:hover{border-color:rgba(77,141,255,.55)}
+  .socials small{display:block; margin-top:5px; font-family:"Space Grotesk",sans-serif; font-weight:400; font-size:.7rem; letter-spacing:0; text-transform:none; color:var(--mist)}
+
+  .foot{margin-top:28px; padding-top:16px; border-top:1px solid var(--line); font-size:.74rem; line-height:1.6; color:var(--mist)}
+  .foot a{color:var(--eyebrow); text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">M2<span>FT</span></div>
+    <a class="home" href="/">m2ftperformance.com</a>
+  </div>
+
+  <h1>Where do I<br>rank physically?</h1>
+  <p class="sub">Football performance testing in Epsom, Surrey. Six tests, four colour-coded markers — ages 8 to pro.</p>
+
+  <div class="chips" aria-hidden="true">
+    <span style="color:var(--speed)">Speed</span>
+    <span style="color:var(--power)">Power</span>
+    <span style="color:var(--agility)">Agility</span>
+    <span style="color:var(--engine)">Engine</span>
+  </div>
+
+  <div class="links">
+    <a class="link primary" href="/scorecard">
+      <div class="k">Free &middot; no email, no account</div>
+      <strong>Get the Muthi Athlete Profile &rarr;</strong>
+      <p>Eight questions, two minutes. The PDF is yours the moment you finish.</p>
+    </a>
+
+    <a class="link" style="--c:#3FBF6A" href="https://wa.me/447852710207?text=Hi%20Marco%20%E2%80%94%20I%27d%20like%20to%20book%20a%20Physical%20Performance%20Testing%20Session" target="_blank" rel="noopener">
+      <div class="k">Book a session</div>
+      <strong>Physical Performance Testing Session</strong>
+      <p>£70 on your own &middot; from £40 a head in a group &middot; WhatsApp Marco</p>
+    </a>
+
+    <a class="link" style="--c:#4D8DFF" href="/#testing">
+      <div class="k">The tests</div>
+      <strong>What gets measured</strong>
+      <p>Speed, power, agility, engine — plus deceleration and the landing screen.</p>
+    </a>
+
+    <a class="link" style="--c:#A78BFA" href="/#portal">
+      <div class="k">After the test</div>
+      <strong>The Athlete Portal &middot; £50 a month</strong>
+      <p>Your six weeks, written off your numbers — and a programme for every exercise.</p>
+    </a>
+
+    <a class="link" style="--c:#FFC93C" href="/beep">
+      <div class="k">Free tool</div>
+      <strong>Beep timer</strong>
+      <p>Interval runs and the full Yo-Yo IR1 — in the browser, no app.</p>
+    </a>
+  </div>
+
+  <div class="socials">
+    <a href="https://www.instagram.com/m2performancetraining" target="_blank" rel="noopener">Instagram<small>@m2performancetraining</small></a>
+    <a href="https://www.tiktok.com/@m2performancetraining" target="_blank" rel="noopener">TikTok<small>@m2performancetraining</small></a>
+    <a href="https://www.youtube.com/@m2performancetraining" target="_blank" rel="noopener">YouTube<small>@m2performancetraining</small></a>
+  </div>
+
+  <div class="foot">
+    Epsom, Surrey &middot; <a href="mailto:marco@officialm2ft.com">marco@officialm2ft.com</a><br>
+    <a href="https://www.instagram.com/m2football" target="_blank" rel="noopener">@m2football</a> for football coaching
+  </div>
+</div>
+</body>
+</html>

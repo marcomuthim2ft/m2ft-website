@@ -50,3 +50,9 @@
   to = "/scorecard"
   status = 302
   force = true
+
+# Short bio link for the social profiles -> the links page.
+[[redirects]]
+  from = "/bio"
+  to = "/links"
+  status = 200
