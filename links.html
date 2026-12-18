@@ -71,14 +71,15 @@
   .link.primary strong{font-size:1.22rem}
 
   /* ---------- socials ---------- */
-  .socials{display:flex; gap:10px; margin:22px 0 0; flex-wrap:wrap}
+  .socials{display:flex; flex-direction:column; gap:8px; margin:22px 0 0}
   .socials a{
-    flex:1 1 0; min-width:30%; text-align:center; text-decoration:none; color:var(--text);
-    border:1px solid var(--line); border-radius:10px; padding:12px 8px;
-    font-family:"Archivo",sans-serif; font-weight:700; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    text-decoration:none; color:var(--text);
+    border:1px solid var(--line); border-radius:10px; padding:12px 16px;
+    font-family:"Archivo",sans-serif; font-weight:700; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
   }
   .socials a:hover{border-color:rgba(77,141,255,.55)}
-  .socials small{display:block; margin-top:5px; font-family:"Space Grotesk",sans-serif; font-weight:400; font-size:.7rem; letter-spacing:0; text-transform:none; color:var(--mist)}
+  .socials small{font-family:"Space Grotesk",sans-serif; font-weight:400; font-size:.78rem; letter-spacing:0; text-transform:none; color:var(--mist); overflow-wrap:anywhere}
 
   .foot{margin-top:28px; padding-top:16px; border-top:1px solid var(--line); font-size:.74rem; line-height:1.6; color:var(--mist)}
   .foot a{color:var(--eyebrow); text-decoration:none}
@@ -134,9 +135,9 @@
   </div>
 
   <div class="socials">
-    <a href="https://www.instagram.com/m2performancetraining" target="_blank" rel="noopener">Instagram<small>@m2performancetraining</small></a>
-    <a href="https://www.tiktok.com/@m2performancetraining" target="_blank" rel="noopener">TikTok<small>@m2performancetraining</small></a>
-    <a href="https://www.youtube.com/@m2performancetraining" target="_blank" rel="noopener">YouTube<small>@m2performancetraining</small></a>
+    <a href="https://www.instagram.com/m2performancetraining" target="_blank" rel="noopener">Instagram<small>@m2performancetraining &rarr;</small></a>
+    <a href="https://www.tiktok.com/@m2performancetraining" target="_blank" rel="noopener">TikTok<small>@m2performancetraining &rarr;</small></a>
+    <a href="https://www.youtube.com/@m2performancetraining" target="_blank" rel="noopener">YouTube<small>@m2performancetraining &rarr;</small></a>
   </div>
 
   <div class="foot">

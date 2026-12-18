@@ -56,3 +56,4 @@
   from = "/bio"
   to = "/links"
   status = 200
+  force = true
