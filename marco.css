@@ -2905,3 +2905,21 @@ body { overflow-wrap: break-word; }
     text-transform: uppercase; color: var(--mist); margin-top: 0.5rem;
 }
 @media (hover: none) { .pt-nav { display: none; } .pt-hint { display: block; } }
+
+/* ==========================================================================
+   THE EQUIPMENT — what actually measures you
+   ========================================================================== */
+.kit-band { background: var(--ink); border-top: 1px solid var(--line); }
+.kit-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.kit-cell { position: relative; padding: 1.5rem 1.3rem 1.6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.kit-cell::before { content: ""; position: absolute; left: 0; top: 0; width: 2.5px; height: 100%; background: var(--kc, #4D8DFF); }
+.kit-cell:nth-child(1) { --kc: #4D8DFF; }
+.kit-cell:nth-child(2) { --kc: #FFC93C; }
+.kit-cell:nth-child(3) { --kc: #A78BFA; }
+.kit-cell:nth-child(4) { --kc: #2DD4BF; }
+.kit-n { font-family: var(--font-display); font-weight: 800; font-size: 0.76rem; letter-spacing: 0.16em; color: var(--mist); }
+.kit-cell h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: 0.09em; text-transform: uppercase; margin: 0.4rem 0 0.6rem; }
+.kit-cell p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: rgba(203, 213, 226, .9); }
+.kit-note { margin-top: 1.5rem; font-size: 0.9rem; line-height: 1.65; color: var(--mist); max-width: 780px; }
+@media (max-width: 1020px) { .kit-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .kit-grid { grid-template-columns: 1fr; } }
