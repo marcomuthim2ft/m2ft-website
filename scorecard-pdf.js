@@ -55,7 +55,7 @@ window.M2FTPDF = (function () {
       var SOC = [["@m2football", "https://www.instagram.com/m2football"],
                  ["m2performancetraining", "https://www.instagram.com/m2performancetraining"],
                  ["TikTok @m2football_", "https://www.tiktok.com/@m2football_"],
-                 ["YouTube M2 Performance Training", "https://www.youtube.com/@M2PerformanceTraining"]];
+                 ["YouTube @m2performancetraining", "https://www.youtube.com/@m2performancetraining"]];
       SOC.forEach(function (s2, i2) {
         doc.setTextColor(143, 182, 255);
         doc.textWithLink(s2[0], sx, H - 9.4, { url: s2[1] });
@@ -193,7 +193,7 @@ window.M2FTPDF = (function () {
     doc.text("\u00b7", M + 34, H - 18.2);
     doc.textWithLink("TikTok @m2football_", M + 38, H - 18.2, { url: "https://www.tiktok.com/@m2football_" });
     doc.text("\u00b7", M + 70, H - 18.2);
-    doc.textWithLink("YouTube M2 Performance Training", M + 74, H - 18.2, { url: "https://www.youtube.com/@M2PerformanceTraining" });
+    doc.textWithLink("YouTube @m2performancetraining", M + 74, H - 18.2, { url: "https://www.youtube.com/@m2performancetraining" });
 
     newPage();
     /* ══ PAGE 2 — WHY A PROFILE ══ */
