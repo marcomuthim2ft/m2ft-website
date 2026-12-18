@@ -619,6 +619,91 @@
         </div>
     </section>
 
+    <section id="portal" class="portal-band" aria-label="The Athlete Portal">
+        <div class="container section-head">
+            <div class="eyebrow">The Athlete Portal &mdash; what you get</div>
+            <h2>YOUR SIX WEEKS.<br>ON YOUR PHONE.</h2>
+            <p>Every programme lives in the Athlete Portal. What to do today, the demo for every exercise, the sets and reps, and a check-in to Marco when the session is done.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="container" style="padding-top: 2.6rem; padding-bottom: clamp(3.5rem, 7vw, 5.5rem);">
+            <div class="pt-rail" id="ptRail" tabindex="0" role="region" aria-label="Athlete Portal screens &mdash; swipe or drag">
+                    <figure class="pt-item">
+                        <div class="pt-phone"><span class="pt-notch"></span>
+                            <div class="pt-screen"><img src="/img/portal/overview-7ee1da.webp?7ee1da" width="640" height="1290" alt="Athlete Portal &mdash; overview screen" decoding="async"></div>
+                        </div>
+                        <figcaption class="pt-cap"><b>Overview</b>Your football week at a glance &mdash; your sessions, demos and coach guidance.</figcaption>
+                    </figure>
+                    <figure class="pt-item">
+                        <div class="pt-phone"><span class="pt-notch"></span>
+                            <div class="pt-screen"><img src="/img/portal/programme-f880d7.webp?f880d7" width="640" height="1094" alt="Athlete Portal &mdash; programme screen" decoding="async"></div>
+                        </div>
+                        <figcaption class="pt-cap"><b>Programme</b>Your Key 3, every set and rep &mdash; with a video demonstration from Marco for each exercise.</figcaption>
+                    </figure>
+                    <figure class="pt-item">
+                        <div class="pt-phone"><span class="pt-notch"></span>
+                            <div class="pt-screen"><img src="/img/portal/results-77c2b7.webp?77c2b7" width="640" height="1300" alt="Athlete Portal &mdash; results screen" decoding="async"></div>
+                        </div>
+                        <figcaption class="pt-cap"><b>Results</b>Six measurements, four performance markers &mdash; your numbers land here on testing day.</figcaption>
+                    </figure>
+                    <figure class="pt-item">
+                        <div class="pt-phone"><span class="pt-notch"></span>
+                            <div class="pt-screen"><img src="/img/portal/progress-936a64.webp?936a64" width="640" height="1290" alt="Athlete Portal &mdash; progress screen" decoding="async"></div>
+                        </div>
+                        <figcaption class="pt-cap"><b>Progress</b>Weeks one to six, sessions logged and reviewed by Marco &mdash; then the retest that shows what changed.</figcaption>
+                    </figure>
+            </div>
+            <div class="pt-nav">
+                <button class="pt-btn" id="ptPrev" type="button" aria-label="Previous screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+                <button class="pt-btn" id="ptNext" type="button" aria-label="Next screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+            </div>
+            <p class="pt-hint">Swipe the screens</p>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        var rail = document.getElementById('ptRail');
+        if (!rail) return;
+        var items = rail.querySelectorAll('.pt-item');
+        var prev = document.getElementById('ptPrev'), next = document.getElementById('ptNext');
+        function step() {
+            var g = parseFloat(getComputedStyle(rail).columnGap || getComputedStyle(rail).gap) || 32;
+            return items[0].getBoundingClientRect().width + g;
+        }
+        function sync() {
+            var max = rail.scrollWidth - rail.clientWidth - 4;
+            prev.disabled = rail.scrollLeft <= 4;
+            next.disabled = rail.scrollLeft >= max;
+        }
+        prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: 'smooth' }); });
+        next.addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: 'smooth' }); });
+        rail.addEventListener('scroll', sync, { passive: true });
+        rail.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') rail.scrollBy({ left: -step(), behavior: 'smooth' });
+            if (e.key === 'ArrowRight') rail.scrollBy({ left: step(), behavior: 'smooth' });
+        });
+        var down = false, sx = 0, sl = 0;
+        rail.addEventListener('pointerdown', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            down = true; sx = e.clientX; sl = rail.scrollLeft;
+            rail.classList.add('dragging');
+        });
+        window.addEventListener('pointermove', function (e) {
+            if (!down) return;
+            rail.scrollLeft = sl - (e.clientX - sx);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (ev) {
+            window.addEventListener(ev, function () {
+                if (!down) return;
+                down = false; rail.classList.remove('dragging'); sync();
+            });
+        });
+        window.addEventListener('resize', sync);
+        sync();
+    })();
+    </script>
+
     <section id="by-age" class="age-band">
         <div class="container section-head">
             <div class="eyebrow">By Age</div>
@@ -710,90 +795,7 @@
         </div>
     </section>
 
-                    <section id="portal" class="portal-band" aria-label="The Athlete Portal">
-        <div class="container section-head">
-            <div class="eyebrow">The Athlete Portal &mdash; what you get</div>
-            <h2>YOUR SIX WEEKS.<br>ON YOUR PHONE.</h2>
-            <p>Every programme lives in the Athlete Portal. What to do today, the demo for every exercise, the sets and reps, and a check-in to Marco when the session is done.</p>
-        </div>
-        <div class="rule"></div>
-        <div class="container" style="padding-top: 2.6rem; padding-bottom: clamp(3.5rem, 7vw, 5.5rem);">
-            <div class="pt-rail" id="ptRail" tabindex="0" role="region" aria-label="Athlete Portal screens &mdash; swipe or drag">
-                    <figure class="pt-item">
-                        <div class="pt-phone"><span class="pt-notch"></span>
-                            <div class="pt-screen"><img src="/img/portal/overview-7ee1da.webp?7ee1da" width="640" height="1290" alt="Athlete Portal &mdash; overview screen" decoding="async"></div>
-                        </div>
-                        <figcaption class="pt-cap"><b>Overview</b>Your football week at a glance &mdash; your sessions, demos and coach guidance.</figcaption>
-                    </figure>
-                    <figure class="pt-item">
-                        <div class="pt-phone"><span class="pt-notch"></span>
-                            <div class="pt-screen"><img src="/img/portal/programme-f880d7.webp?f880d7" width="640" height="1094" alt="Athlete Portal &mdash; programme screen" decoding="async"></div>
-                        </div>
-                        <figcaption class="pt-cap"><b>Programme</b>Your Key 3, every set and rep &mdash; with a video demonstration from Marco for each exercise.</figcaption>
-                    </figure>
-                    <figure class="pt-item">
-                        <div class="pt-phone"><span class="pt-notch"></span>
-                            <div class="pt-screen"><img src="/img/portal/results-77c2b7.webp?77c2b7" width="640" height="1300" alt="Athlete Portal &mdash; results screen" decoding="async"></div>
-                        </div>
-                        <figcaption class="pt-cap"><b>Results</b>Six measurements, four performance markers &mdash; your numbers land here on testing day.</figcaption>
-                    </figure>
-                    <figure class="pt-item">
-                        <div class="pt-phone"><span class="pt-notch"></span>
-                            <div class="pt-screen"><img src="/img/portal/progress-936a64.webp?936a64" width="640" height="1290" alt="Athlete Portal &mdash; progress screen" decoding="async"></div>
-                        </div>
-                        <figcaption class="pt-cap"><b>Progress</b>Weeks one to six, sessions logged and reviewed by Marco &mdash; then the retest that shows what changed.</figcaption>
-                    </figure>
-            </div>
-            <div class="pt-nav">
-                <button class="pt-btn" id="ptPrev" type="button" aria-label="Previous screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-                <button class="pt-btn" id="ptNext" type="button" aria-label="Next screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
-            </div>
-            <p class="pt-hint">Swipe the screens</p>
-        </div>
-    </section>
-
-    <script>
-    (function () {
-        var rail = document.getElementById('ptRail');
-        if (!rail) return;
-        var items = rail.querySelectorAll('.pt-item');
-        var prev = document.getElementById('ptPrev'), next = document.getElementById('ptNext');
-        function step() {
-            var g = parseFloat(getComputedStyle(rail).columnGap || getComputedStyle(rail).gap) || 32;
-            return items[0].getBoundingClientRect().width + g;
-        }
-        function sync() {
-            var max = rail.scrollWidth - rail.clientWidth - 4;
-            prev.disabled = rail.scrollLeft <= 4;
-            next.disabled = rail.scrollLeft >= max;
-        }
-        prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: 'smooth' }); });
-        next.addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: 'smooth' }); });
-        rail.addEventListener('scroll', sync, { passive: true });
-        rail.addEventListener('keydown', function (e) {
-            if (e.key === 'ArrowLeft') rail.scrollBy({ left: -step(), behavior: 'smooth' });
-            if (e.key === 'ArrowRight') rail.scrollBy({ left: step(), behavior: 'smooth' });
-        });
-        var down = false, sx = 0, sl = 0;
-        rail.addEventListener('pointerdown', function (e) {
-            if (e.pointerType !== 'mouse') return;
-            down = true; sx = e.clientX; sl = rail.scrollLeft;
-            rail.classList.add('dragging');
-        });
-        window.addEventListener('pointermove', function (e) {
-            if (!down) return;
-            rail.scrollLeft = sl - (e.clientX - sx);
-        });
-        ['pointerup', 'pointercancel'].forEach(function (ev) {
-            window.addEventListener(ev, function () {
-                if (!down) return;
-                down = false; rail.classList.remove('dragging'); sync();
-            });
-        });
-        window.addEventListener('resize', sync);
-        sync();
-    })();
-    </script>
+                    
 
 <section id="contact" class="close-cta">
         <div class="container">
