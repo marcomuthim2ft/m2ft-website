@@ -18,7 +18,7 @@
     --ink:#090B10; --panel:#10131A; --panel2:#0F1622;
     --text:#F2F5F8; --mist:#98A2B3; --line:rgba(242,245,248,.10);
     --accent:#4D8DFF; --eyebrow:#8FB6FF;
-    --speed:#4D8DFF; --power:#FFC93C; --agility:#E5484D; --engine:#3FBF6A;
+    --speed:#4D8DFF; --power:#FFC93C; --agility:#E5484D; --engine:#3FBF6A; --decel:#A78BFA; --landing:#2DD4BF;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -45,7 +45,7 @@
   h1{font-family:"Archivo",sans-serif; font-weight:900; font-size:1.72rem; line-height:1.02; letter-spacing:-.01em; text-transform:uppercase; margin:0 0 10px}
   .sub{margin:0 0 26px; color:var(--mist); font-size:.92rem; line-height:1.5; max-width:36ch}
 
-  /* colour chips = the four markers, one line of proof */
+  /* colour chips = the six tests, one colour each, one line of proof */
   .chips{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 24px}
   .chips span{font-family:"Archivo",sans-serif; font-weight:800; font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; padding:6px 10px; border-radius:999px; border:1px solid currentColor}
 
@@ -93,13 +93,15 @@
   </div>
 
   <h1>Where do I<br>rank physically?</h1>
-  <p class="sub">Football performance testing in Epsom, Surrey. Six tests, four colour-coded markers — ages 8 to pro.</p>
+  <p class="sub">Football performance testing in Epsom, Surrey. Six tests, one colour each — ages 8 to pro.</p>
 
   <div class="chips" aria-hidden="true">
     <span style="color:var(--speed)">Speed</span>
     <span style="color:var(--power)">Power</span>
     <span style="color:var(--agility)">Agility</span>
+    <span style="color:var(--decel)">Deceleration</span>
     <span style="color:var(--engine)">Engine</span>
+    <span style="color:var(--landing)">Landing screen</span>
   </div>
 
   <div class="links">
