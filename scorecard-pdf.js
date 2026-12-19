@@ -13,7 +13,7 @@ window.M2FTPDF = (function () {
   function build(p) {
     var L = window.M2FTLogic;
     var FN = (p && p.first && String(p.first).trim()) ? String(p.first).trim() : "Your player";
-    TOT = 8 + ((p && p.plan) ? p.plan.length : 3);
+    TOT = 10 + ((p && p.plan) ? p.plan.length : 3);
     var jsPDF = window.jspdf.jsPDF;
     var doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
     var W = 210, H = 297, M = 16, CW = W - M * 2, y = 0;
@@ -885,6 +885,104 @@ window.M2FTPDF = (function () {
         y += 1;
       });
     }
+    foot();
+
+    /* ══ THE BEEP-TIMER DRILLS — the four timer modes, how to run each ══ */
+    var YOYO_MEAN = (N && N.REF && N.REF.eng && N.REF.eng[p.band]) ? N.REF.eng[p.band].v : null;
+    var BT = [
+      { n: "01", name: "RANDOM CUTS", sub: "the random-beep cut", col: "AGILITY",
+        is: "Four cones in a 5 m box. Shuffle on the spot in the middle. On each beep, plant and sprint five metres to a cone and back to the middle. Sixteen cuts is one set.",
+        trains: "Reactive change of direction \u2014 the first step when nobody tells you when, or which way. The beep is random, so there is nothing to pre-plan.",
+        how: ["Phone on the ground in the middle of the box, speaker up, sound on. m2ftperformance.com/beep \u2014 Random cuts \u2014 Start.",
+              "Stand in the middle and shuffle. The screen counts down to the next beep \u2014 it comes at random, 3 to 8 seconds away, so you cannot anticipate it.",
+              "On the ping (the screen flashes GO), plant, sprint five metres to a cone, touch the line and come back to the middle.",
+              "Shuffle again and wait for the next beep. Sixteen cuts is the set \u2014 stop it the moment the first step goes flat. 8\u201311 walk it; Adult starts walking and builds to a jog."],
+        rec: "Count the cuts at full pace \u2014 16/16, or the cut number where the first step slowed, e.g. slowed at 11.",
+        mean: "Sixteen sharp cuts is a strength. Slowing before the twelfth means the set was too long, not that you were slow \u2014 cut the volume, keep the speed." },
+
+      { n: "02", name: "15\u201315 REPEAT SPRINTS", sub: "hard, walk, repeat \u2014 six to a set", col: "ENGINE",
+        is: "Fifteen seconds hard, fifteen seconds walking, six reps to a set. A ping starts the work, a low note ends it, the next ping starts the next rep, and a three-note rise ends rep six.",
+        trains: "Repeat-sprint ability \u2014 holding the same distance in the sixth rep as the first. This is the engine on your feet.",
+        how: ["Mark a 20 m lane with cones (a 40 m shuttle). Phone on the line: m2ftperformance.com/beep \u2014 15\u201315 repeat sprints \u2014 Start.",
+              "Three ticks count you in, then the ping sends you: run out and back for the full fifteen seconds.",
+              "When the low note sounds, walk fifteen seconds. The screen shows the walk and the rep number; the next ping starts rep 2 by itself.",
+              "Six reps and the rise ends the set \u2014 two minutes rest, then go again. Band dose: 12\u201314 do four reps only; 19\u201323 do three sets of six."],
+        rec: "Shuttles covered each rep, and the set count \u2014 write the reps done and any rep where the count dropped.",
+        mean: "A drop of more than one shuttle between rep 1 and rep 6 means the first reps were too fast. Even numbers across the set is the goal." },
+
+      { n: "03", name: "30\u201315 INTERMITTENT", sub: "30 seconds hard, 15 walk, until you stop", col: "ENGINE",
+        is: "Thirty seconds hard, fifteen seconds walking \u2014 repeating. No set length: the clock keeps cycling and you stop when you cannot hold the pace.",
+        trains: "Intermittent endurance \u2014 the work-to-walk rhythm of a match, held for longer.",
+        how: ["Same 20 m lane. m2ftperformance.com/beep \u2014 30\u201315 intermittent \u2014 Start.",
+              "A ping starts thirty seconds of running. When the low note sounds, walk fifteen seconds. The next ping starts the next rep.",
+              "The screen counts reps and total time worked \u2014 keep going until the pace cannot be held.",
+              "The drill: four minutes of work (8 reps), three minutes rest, twice."],
+        rec: "Reps completed and the total worked time on screen. Four minutes of work is 8 reps.",
+        mean: "The second block should match the first. If block two is more than one rep short, block one was too hard." },
+
+      { n: "04", name: "YO-YO IR1", sub: "the full recovery test", col: "ENGINE",
+        is: "2 \u00d7 20 m shuttles with a ten-second jog recovery, speed rising from 10 to 19 km/h over 91 shuttles (3,640 m). The same beep the testing day uses.",
+        trains: "Aerobic repeat capacity \u2014 the engine behind your last twenty minutes.",
+        how: ["Two lines 20 m apart, a third mark 5 m behind the start for the jog. Stand at the middle line. m2ftperformance.com/beep \u2014 Yo-Yo IR1 \u2014 Start.",
+              "Three ticks, then the ping is GO. Run to the far line and back \u2014 the half-way beep is the turn, the low beep at the end is the jog.",
+              "Jog to the 5 m mark and back inside the ten-second recovery \u2014 the ring counts it down.",
+              "The screen counts the metres up as you run. Two consecutive misses and you are out."],
+        rec: "The total on screen at your last completed shuttle \u2014 every completed shuttle is 40 m.",
+        mean: YOYO_MEAN ? "Band mean for " + p.band + ": " + YOYO_MEAN + ". Every shuttle is 40 m; your score is the last shuttle you complete. In training, stop when the line is missed twice."
+                         : "Every shuttle is 40 m; your score is the last shuttle you complete. No published band mean \u2014 your first number is your baseline. In training, stop when the line is missed twice." }
+    ];
+
+    function bfield(label, txt, c, steps) {
+      var TX = M + 33, TW = CW - 33;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(6.8); doc.setTextColor(c[0], c[1], c[2]);
+      doc.splitTextToSize(label, 27.5).forEach(function (l, li) { doc.text(l, M + 2, y + li * 3.1); });
+      if (steps) {
+        txt.forEach(function (st, i) {
+          doc.setFont("helvetica", "bold"); doc.setFontSize(8.8); doc.setTextColor(c[0], c[1], c[2]);
+          doc.text((i + 1) + ".", TX, y);
+          doc.setFont("helvetica", "normal"); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+          doc.splitTextToSize(st, TW - 5.4).forEach(function (l) { doc.text(l, TX + 5.4, y); y += 3.72; });
+          y += 1.2;
+        });
+      } else {
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8.8); doc.setTextColor(BODY[0], BODY[1], BODY[2]);
+        doc.splitTextToSize(txt, TW).forEach(function (l) { doc.text(l, TX, y); y += 3.72; });
+      }
+      y += 3.1;
+    }
+    function bblock(t) {
+      var c = (L.C[t.col] && L.C[t.col].hex) || ACCENT;
+      doc.setFillColor(c[0], c[1], c[2]); doc.rect(M, y - 3.3, 1.6, 6.2, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.0); doc.setTextColor(c[0], c[1], c[2]);
+      doc.text(t.n, M + 4.8, y);
+      doc.setFontSize(13.2); doc.setTextColor(TEXT[0], TEXT[1], TEXT[2]);
+      doc.text(t.name, M + 12.6, y);
+      var nw = doc.getTextWidth(t.name);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(MIST[0], MIST[1], MIST[2]);
+      doc.text("\u00b7  " + t.sub, M + 12.6 + nw + 1.8, y);
+      y += 6.6;
+      bfield("WHAT THE DRILL IS", t.is, c);
+      bfield("WHAT IT TRAINS", t.trains, c);
+      bfield("HOW TO RUN IT", t.how, c, true);
+      bfield("HOW TO RECORD IT", t.rec, c);
+      bfield("WHAT YOUR RESULT MEANS", t.mean, c);
+      y += 5.5;
+    }
+
+    newPage();
+    kick("The beep timer   \u00b7   the four drills that use it");
+    h1("Four beeps. Four drills.", 17);
+    y += 1.2; rule(ACCENT, 30);
+    wrap("The timer at m2ftperformance.com/beep is free, needs no app and works offline once loaded. Sound on \u2014 every cue is a sound: three low ticks count you in, the bright ping is GO, a low note ends the work and a three-note rise finishes the set. Pick the mode named in the drill.", CW, 8.1, 3.62, MIST);
+    y += 3.4;
+    bblock(BT[0]); bblock(BT[1]);
+    foot();
+
+    newPage();
+    kick("The beep timer   \u00b7   the four drills that use it   \u00b7   continued");
+    h1("The beep-timer drills, continued.", 14);
+    y += 1.0; rule(ACCENT, 24);
+    bblock(BT[2]); bblock(BT[3]);
     foot();
 
     return doc;
