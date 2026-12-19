@@ -21,7 +21,8 @@ body{
 }
 .wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:2.5rem 1.35rem}
 .box{max-width:520px;width:100%}
-.mark{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:.14em;font-size:.72rem;color:var(--mist);text-decoration:none;display:block;margin-bottom:2.2rem}
+.mark{display:inline-block;margin-bottom:2.2rem}
+.mark img{height:19px;width:auto;display:block;opacity:.9}
 .mark em{color:var(--accent);font-style:normal}
 .tick{width:44px;height:44px;border-radius:50%;background:rgba(63,191,106,.14);border:1px solid rgba(63,191,106,.5);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
 .tick svg{width:20px;height:20px}
@@ -42,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:1.8rem 0}
 <body>
 <div class="wrap">
   <div class="box">
-    <a class="mark" href="/">MARCO MUTHI PERFORMANCE<em>.</em></a>
+    <a class="mark" href="/" aria-label="Marco Muthi Performance — home"><img src="img/logo/m2ft-wordmark-112.png" alt="Marco Muthi Performance" width="870" height="112"></a>
 
     <div class="tick" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="#3FBF6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg>

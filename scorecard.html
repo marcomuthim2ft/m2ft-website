@@ -22,7 +22,8 @@
     a{color:inherit}
     .shell{max-width:860px;margin:0 auto;padding:0 1.25rem 4rem}
     .top{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0 0}
-    .mark{font-family:var(--fd);font-weight:800;letter-spacing:.14em;font-size:.85rem;text-decoration:none}
+    .mark{display:inline-flex;align-items:center;text-decoration:none}
+    .mark img{height:22px;width:auto;display:block}
     .mark em{color:var(--accent);font-style:normal}
     .home{color:var(--mist);font-size:.8rem;text-decoration:none;letter-spacing:.12em;text-transform:uppercase}
     .home:hover{color:var(--accent)}
@@ -259,7 +260,7 @@
 <body>
 <div class="shell">
     <div class="top">
-        <a class="mark" href="/">MARCO MUTHI PERFORMANCE<em>.</em></a>
+        <a class="mark" href="/" aria-label="Marco Muthi Performance — home"><img src="img/logo/m2ft-wordmark-112.png" alt="Marco Muthi Performance" width="870" height="112"></a>
         <a class="home" href="/">Back to site</a>
     </div>
     <div class="progress"><div class="fill" id="bar"></div></div>
