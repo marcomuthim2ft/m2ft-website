@@ -47,8 +47,8 @@
   .sub{margin:0 0 26px; color:var(--mist); font-size:.92rem; line-height:1.5; max-width:36ch}
 
   /* colour chips = the six tests, one colour each, one line of proof */
-  .chips{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 24px}
-  .chips span{font-family:"Archivo",sans-serif; font-weight:800; font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; padding:6px 10px; border-radius:999px; border:1px solid currentColor}
+  .chips{display:flex; gap:clamp(3px,.9vw,8px); flex-wrap:nowrap; justify-content:space-between; margin:0 0 24px}
+  .chips span{font-family:"Archivo",sans-serif; font-weight:800; font-size:clamp(5.7px,1.82vw,.62rem); letter-spacing:.025em; text-transform:uppercase; padding:5px clamp(3px,1.05vw,9px); border-radius:999px; border:1px solid currentColor; white-space:nowrap}
 
   /* ---------- link cards ---------- */
   .links{display:flex; flex-direction:column; gap:12px}

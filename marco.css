@@ -2441,6 +2441,7 @@ body { overflow-wrap: break-word; }
 
 /* Four colours, named once, in the free profile band */
 .qb-keys { display: flex; flex-wrap: wrap; gap: 0.45rem 1.15rem; margin: 0 0 0.6rem; }
+@media (max-width: 700px) { .qb-keys { flex-wrap: nowrap; gap: 0.35rem 0.4rem; justify-content: space-between; } .qb-k { font-size: clamp(5.6px, 1.74vw, 0.78rem); letter-spacing: 0.02em; gap: 0.22rem; white-space: nowrap; } .qb-k i { width: 5px; height: 5px; } }
 .qb-k {
     display: inline-flex; align-items: center; gap: 0.42rem;
     font-family: var(--font-display); font-size: 0.82rem; font-weight: 700;
