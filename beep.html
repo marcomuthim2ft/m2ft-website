@@ -174,7 +174,7 @@ body.go #clock,body.go .clock,body.go .phase{color:#4D8DFF!important}
 
   <p class="note" id="noteYoyo" hidden style="margin-top:24px">
     <b>Set up properly.</b> Two lines 20 metres apart, plus a third mark 5 metres behind the start for the recovery jog. Stand at the middle line. Run out and back before each beep, then jog to the far mark and back within 10 seconds. <b>Two consecutive misses and you're out</b> — that's the score.<br><br>
-    Speeds follow the Bangsbo (2008) IR1 table: 10 km/h rising to 19 km/h across 91 shuttles. Every 40 metres adds 40 to your distance, so the number on screen is your score.
+    Speeds follow the Bangsbo (2008) IR1 table: 10 km/h rising to 19 km/h across 91 shuttles. The number counts up the metres as you run them; your score is the total at the last shuttle you complete (every shuttle is 2 &times; 20 m, so 40 m each).
   </p>
 
   <p class="note" style="border-top:0;padding-top:0;margin-top:14px">
@@ -213,6 +213,29 @@ body.go #clock,body.go .clock,body.go .phase{color:#4D8DFF!important}
     master.connect(ac.destination);
   }
   function beepAt(t0, freq, dur, vol, type, toFreq) {
+    /* "ping": a struck-bell hit instead of a held tone. A pure sine
+       fundamental with two quiet inharmonic partials (2.76x, 5.40x),
+       a 3ms click-free attack and a tiny upward lift over the first
+       90ms. The partials decay faster than the fundamental, so it
+       rings out rather than buzzing - bright, loud, easy to pick out
+       from the 640Hz count-in ticks with your eyes shut. */
+    if (type === "ping") {
+      var parts = [[1, 1], [2.76, 0.34], [5.40, 0.16]];
+      for (var i = 0; i < parts.length; i++) {
+        var r = parts[i][0], pg = parts[i][1];
+        var o = ac.createOscillator(), g = ac.createGain();
+        var pDur = dur / (1 + (r - 1) * 0.35);
+        o.type = "sine";
+        o.frequency.setValueAtTime(freq * r, t0);
+        if (i === 0) o.frequency.exponentialRampToValueAtTime(freq * 1.03, t0 + 0.09);
+        g.gain.setValueAtTime(0, t0);
+        g.gain.linearRampToValueAtTime(vol * pg, t0 + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + pDur);
+        o.connect(g); g.connect(master);
+        o.start(t0); o.stop(t0 + pDur + 0.02);
+      }
+      return;
+    }
     var osc = ac.createOscillator();
     var g = ac.createGain();
     osc.type = type || "sine";
@@ -232,14 +255,13 @@ body.go #clock,body.go .clock,body.go .phase{color:#4D8DFF!important}
   /* Two different voices, deliberately.
      COUNT-IN is a dry low tick (640Hz, square, 70ms) - it is only ever
      counting you down, so it should be quiet and unremarkable.
-     GO is a bright rising chime (1560 -> 2100Hz, triangle, 300ms) with
-     a sharp top note on it - louder, longer, higher. You should be able
-     to tell GO from 3-2-1 with your eyes shut, from across a pitch. */
+     GO is a bright PING (1760Hz bell hit: sine + two partials, 3ms
+     attack, 0.55s ring-out) - louder, higher, and it rings rather than
+     holds. You should be able to tell GO from 3-2-1 with your eyes
+     shut, from across a pitch. */
   function tickVoice(delay) { tone(640, 0.07, delay || 0, 0.13, "square"); }
   function goVoice(delay) {
-    var d = delay || 0;
-    tone(1560, 0.30, d, 0.34, "triangle", 2100);
-    tone(2100, 0.10, d + 0.17, 0.26, "triangle");
+    tone(1760, 0.55, delay || 0, 0.46, "ping");
   }
   function cue(kind) {
     if (kind === "go")     { goVoice(0); flash(); }
@@ -309,13 +331,13 @@ body.go #clock,body.go .clock,body.go .phase{color:#4D8DFF!important}
     events.push({ t: COUNT_IN - 3000, f: 640, d: 0.07, v: 0.13, ty: "square" });
     events.push({ t: COUNT_IN - 2000, f: 640, d: 0.07, v: 0.13, ty: "square" });
     events.push({ t: COUNT_IN - 1000, f: 640, d: 0.07, v: 0.13, ty: "square" });
-    events.push({ t: COUNT_IN - 120,  f: 1560, d: 0.30, v: 0.34, ty: "triangle", to: 2100 });
+    events.push({ t: COUNT_IN - 120,  f: 1760, d: 0.40, v: 0.42, ty: "ping" });
 
     for (var i = 0; i < YOYO_SPEEDS.length; i++) {
       var speed = YOYO_SPEEDS[i];
       var runMs = (SHUTTLE_M / (speed * 1000 / 3600)) * 1000; // 40m at this speed
       marks.push({ start: t, mid: t + runMs / 2, end: t + runMs, recover: t + runMs + RECOVERY, speed: speed, n: i + 1 });
-      events.push({ t: t, f: 1560, d: 0.30, v: 0.34, ty: "triangle", to: 2100 }); // GO - run
+      events.push({ t: t, f: 1760, d: 0.55, v: 0.46, ty: "ping" }); // GO - run
       events.push({ t: t + runMs / 2, f: 900, d: 0.08, v: 0.18, ty: "square" }); // half way, turn
       events.push({ t: t + runMs, f: 620, d: 0.16, v: 0.2 });                    // back - walk
       t = t + runMs + RECOVERY;
@@ -396,7 +418,11 @@ body.go #clock,body.go .clock,body.go .phase{color:#4D8DFF!important}
       var last = marks[marks.length - 1];
       if (!cur && el >= last.recover) { finishYoyo(last); return; }
       if (cur) {
-        var dist = cur.n * SHUTTLE_M;
+        /* distance covered so far, not the end-of-shuttle total: it
+           counts up 0 -> 40 m across the shuttle, so the number you
+           see always matches the ground you have actually run */
+        var frac = Math.max(0, Math.min(1, (el - cur.start) / (cur.end - cur.start)));
+        var dist = Math.round((cur.n - 1) * SHUTTLE_M + frac * SHUTTLE_M);
         var kmh = cur.speed.toFixed(1);
         if (el < cur.mid) {
           var pct = ((el - cur.start) / (cur.mid - cur.start)) * 100;
@@ -409,7 +435,7 @@ body.go #clock,body.go .clock,body.go .phase{color:#4D8DFF!important}
         } else {
           var leftR = cur.recover - el;
           $ring.style.setProperty("--p", Math.max(0, Math.min(100, (leftR / RECOVERY) * 100)));
-          paint("rest", "Recover", fmt(leftR), dist + " m · jog to the far mark and back");
+          paint("rest", "Recover", fmt(leftR), (cur.n * SHUTTLE_M) + " m banked · jog to the far mark and back");
         }
       }
     }
@@ -528,7 +554,7 @@ body.go #clock,body.go .clock,body.go .phase{color:#4D8DFF!important}
     if (!host) return;
     var lg = document.createElement("p");
     lg.className = "legend";
-    lg.innerHTML = "Three low ticks count you in. <b>The bright rising chime is GO.</b>";
+    lg.innerHTML = "Three low ticks count you in. <b>The bright ping is GO.</b>";
     host.parentNode.insertBefore(lg, host.nextSibling);
   })();
 </script>
