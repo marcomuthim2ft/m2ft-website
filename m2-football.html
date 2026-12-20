@@ -69,6 +69,20 @@
 .fb-coach p { font-size:1rem; line-height:1.68; color:rgba(203,213,226,.92); margin:0 0 .9rem; max-width:58ch; }
 .fb-coach .fb-facts { margin-top:1.2rem; }
 .fb-coach .fb-todo { margin-top:1rem; }
+.fb-times-in { padding: 2.6rem 0 clamp(3rem,6vw,4.6rem); }
+.fb-week { border-top: 1px solid var(--line); }
+.fb-row { display:grid; grid-template-columns: 8rem minmax(0,1fr) auto; align-items:center; gap:1rem; padding:1.05rem .2rem; border-bottom:1px solid var(--line); }
+.fb-day { font-family:var(--font-display); font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:.95rem; color:var(--text); }
+.fb-slot { display:flex; align-items:center; gap:.65rem; font-size:1.02rem; color:var(--text); }
+.fb-slot i { width:8px; height:8px; border-radius:2px; background:var(--accent); flex:0 0 auto; }
+.fb-who { font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); white-space:nowrap; }
+.fb-row.is-full .fb-slot { color:var(--text); }
+.fb-row.is-full .fb-slot i { background:var(--mist); opacity:.6; }
+.fb-row.is-full .fb-who { color:var(--mist); }
+.fb-row.is-off .fb-slot { color:var(--mist); }
+.fb-row.is-off .fb-slot i { display:none; }
+.fb-row.is-off .fb-day { color:var(--mist); }
+@media (max-width: 560px) { .fb-row { grid-template-columns: 5.4rem minmax(0,1fr); row-gap:.15rem; } .fb-who { grid-column:2; } }
 @media (max-width: 980px) { .fb-coaches { grid-template-columns: 1fr; } }
 @media (max-width: 980px) { .fb-grid2, .fb-grid3 { grid-template-columns: 1fr; } .fb-about-grid { grid-template-columns: 1fr; } }
 </style>
@@ -77,15 +91,21 @@
   "@context": "https://schema.org",
   "@type": "SportsActivityLocation",
   "name": "Marco Muthi Football",
-  "description": "Football 1 to 1 development training sessions in Epsom, Surrey with Luke Jones, UEFA C licensed coach. £40 a session.",
+  "description": "Football 1 to 1 development training sessions in Epsom, Surrey. £50 a session with Marco Muthi, owner of M2FT; £40 with Luke Jones, UEFA C licensed coach.",
   "url": "https://m2ftperformance.com/m2-football",
   "telephone": "+447852710207",
   "email": "Marco@officialm2ft.com",
-  "priceRange": "£40",
+  "priceRange": "£40-£50",
   "address": {"@type": "PostalAddress", "addressLocality": "Epsom", "addressRegion": "Surrey", "addressCountry": "GB"},
   "areaServed": [{"@type": "City", "name": "Epsom"}, {"@type": "AdministrativeArea", "name": "Surrey"}],
-  "employee": {"@type": "Person", "name": "Luke Jones", "jobTitle": "Football Coach"},
-  "makesOffer": {"@type": "Offer", "name": "Football 1 to 1 development training session", "price": "40", "priceCurrency": "GBP"}
+  "employee": [
+    {"@type": "Person", "name": "Marco Muthi", "jobTitle": "Owner & Physical Performance Coach"},
+    {"@type": "Person", "name": "Luke Jones", "jobTitle": "Football Coach"}
+  ],
+  "makesOffer": [
+    {"@type": "Offer", "name": "Football 1 to 1 development training session with Marco Muthi", "price": "50", "priceCurrency": "GBP"},
+    {"@type": "Offer", "name": "Football 1 to 1 development training session with Luke Jones", "price": "40", "priceCurrency": "GBP"}
+  ]
 }
 </script>
 </head>
@@ -96,6 +116,7 @@
             <ul class="nav-links">
                 <li><a href="#luke">Luke</a></li>
                 <li><a href="#where">Where</a></li>
+                <li><a href="#times">Times</a></li>
                 <li><a href="#what">What we work on</a></li>
                 <li><a href="#reviews">Reviews</a></li>
                 <li><a href="/scorecard">Athlete Profile</a></li>
@@ -253,11 +274,23 @@
         <div class="container">
             <header class="offer-head">
                 <h2>What it costs</h2>
-                <p>One price, one coach, one player. &pound;40 a session.</p>
+                <p>Two coaches, two prices &mdash; one player at a time. <b>&pound;50 a session with Marco, &pound;40 with Luke.</b></p>
             </header>
             <div class="offer-grid">
                 <div class="offer-cell oc-online">
-                    <div class="oc-label">One-to-one session</div>
+                    <div class="oc-label">With Marco Muthi &mdash; owner</div>
+                    <div class="oc-price"><em>&pound;50</em><span>a session</span></div>
+                    <p>A sixty-minute one-to-one with Marco &mdash; the owner of M2FT, and the coach behind the testing and the numbers.</p>
+                    <ul class="fb-list">
+                        <li>60-minute one-to-one session</li>
+                        <li>Owner &amp; physical performance coach</li>
+                        <li>MSc Performance Football Coaching &middot; BSc Sport &amp; Exercise Science</li>
+                        <li>FA qualified coach &middot; Level 3 personal trainer</li>
+                    </ul>
+                    <span class="oc-min">Pay as you go &mdash; &pound;50 every session</span>
+                </div>
+                <div class="offer-cell">
+                    <div class="oc-label">With Luke Jones</div>
                     <div class="oc-price"><em>&pound;40</em><span>a session</span></div>
                     <p>A sixty-minute one-to-one with Luke Jones, built around your position and what you need to work on.</p>
                     <ul class="fb-list">
@@ -268,17 +301,8 @@
                     </ul>
                     <span class="oc-min">Pay as you go &mdash; &pound;40 every session</span>
                 </div>
-                <div class="offer-cell">
-                    <div class="oc-label">The first session</div>
-                    <p>Every player develops differently, so the first session is where we find out. We watch you play, talk about your position, and set the work from there.</p>
-                    <ul class="fb-list">
-                        <li><b>What we look at</b> &mdash; first touch, both feet, decisions under pressure</li>
-                        <li><b>What you get back</b> &mdash; clear feedback on the night, and the focus for next time</li>
-                        <li><b>What to bring</b> &mdash; trainers, shin pads, water</li>
-                    </ul>
-                    <span class="oc-min">No block to sign up to &mdash; book a single session</span>
-                </div>
             </div>
+            <p class="tq-note">The first session is the same either way: every player develops differently, so we watch you play, talk about your position and set the work from there. Bring trainers, shin pads and water. No block to sign up to &mdash; book a single session.</p>
         </div>
     </section>
 
@@ -426,8 +450,7 @@
                 </figure>
                 <h3 class="fb-coach-name">Luke Jones</h3>
                 <div class="fb-coach-role">Football coach &mdash; one-to-ones</div>
-                <p>Luke is 20, UEFA C licensed, and the coach you&rsquo;ll actually be in the sports hall with.</p>
-                <p>He works across M2 Football and Tiller Academy, has been with the set-up since November 2025, and already looks after more than ten players one to one &mdash; with room for more.</p>
+                <p>Luke is 20 and UEFA C licensed. He works across M2 Football and Tiller Academy, has been with the set-up since November 2025, and already looks after more than ten players one to one &mdash; with room for more.</p>
                 <p>His sessions are built around the player in front of him: your position, your game, the bits you want to sharpen. He knows his stuff, he&rsquo;s one of the most respectful people you&rsquo;ll meet around a pitch, and he coaches to do two things well &mdash; make you better, and send you away with more confidence than you came in with.</p>
                 <div class="fb-facts">
                     <dl>
@@ -472,13 +495,34 @@
         </div>
     </section>
 
+    <section id="times" class="fb-times" aria-label="Availability — winter term">
+        <div class="container section-head">
+            <div class="eyebrow">Availability</div>
+            <h2>THIS TERM&rsquo;S<br>TIMETABLE.</h2>
+            <p>Winter term &mdash; indoors at Nescot until <b>1 April</b>. This is what is free each week right now. The summer term schedule comes out in late March.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="container fb-times-in">
+            <div class="fb-week">
+                <div class="fb-row is-full"><div class="fb-day">Monday</div><div class="fb-slot"><i></i>Fully booked</div><div class="fb-who"></div></div>
+                <div class="fb-row"><div class="fb-day">Tuesday</div><div class="fb-slot"><i></i>5:00pm &middot; 6:00pm</div><div class="fb-who">With Marco</div></div>
+                <div class="fb-row is-full"><div class="fb-day">Wednesday</div><div class="fb-slot"><i></i>Fully booked</div><div class="fb-who"></div></div>
+                <div class="fb-row"><div class="fb-day">Thursday</div><div class="fb-slot"><i></i>5:00pm &ndash; 7:00pm</div><div class="fb-who">With Luke</div></div>
+                <div class="fb-row is-off"><div class="fb-day">Friday</div><div class="fb-slot"><i></i>No training</div><div class="fb-who"></div></div>
+                <div class="fb-row is-off"><div class="fb-day">Saturday</div><div class="fb-slot"><i></i>No training</div><div class="fb-who"></div></div>
+                <div class="fb-row is-off"><div class="fb-day">Sunday</div><div class="fb-slot"><i></i>No training</div><div class="fb-who"></div></div>
+            </div>
+            <p class="tq-note">Winter term &mdash; until 1 April &middot; summer term schedule out late March</p>
+        </div>
+    </section>
+
     <section id="book" class="close-cta">
         <div class="container">
             <h2>BOOK THE<br>FIRST SESSION<em>.</em></h2>
-            <p>Football 1 to 1 development training with Luke Jones &mdash; &pound;40 a session, indoors at Nescot Sports Centre until April, then outdoors at Auriol Park or Court Rec.</p>
+            <p>One-to-one football coaching &mdash; &pound;50 a session with Marco, &pound;40 with Luke. Indoors at Nescot Sports Centre until April, then outdoors at Auriol Park or Court Rec.</p>
             <div class="btn-row">
-                <a class="btn btn-accent btn-lg" href="https://wa.me/447852710207?text=Hi%20%E2%80%94%20I%27d%20like%20to%20book%20a%201-to-1%20football%20session%20with%20Luke" target="_blank" rel="noopener">Book a session</a>
-                <a class="btn btn-ghost btn-lg" href="mailto:Marco@officialm2ft.com?subject=M2%20Football%20%E2%80%94%201-to-1%20with%20Luke">Email to book</a>
+                <a class="btn btn-accent btn-lg" href="https://wa.me/447852710207?text=Hi%20%E2%80%94%20I%27d%20like%20to%20book%20a%201-to-1%20football%20session" target="_blank" rel="noopener">Book a session</a>
+                <a class="btn btn-ghost btn-lg" href="mailto:Marco@officialm2ft.com?subject=M2%20Football%20%E2%80%94%201-to-1%20session">Email to book</a>
             </div>
         </div>
     </section>
@@ -488,7 +532,7 @@
             <div class="trust-grid">
                 <div class="trust-cell">
                     <div class="trust-key">Price</div>
-                    <div class="trust-val">&pound;40 a session</div>
+                    <div class="trust-val">&pound;50 with Marco<br>&pound;40 with Luke</div>
                 </div>
                 <div class="trust-cell">
                     <div class="trust-key">Where</div>
@@ -496,7 +540,7 @@
                 </div>
                 <div class="trust-cell">
                     <div class="trust-key">Coach</div>
-                    <div class="trust-val">Luke Jones &mdash; UEFA C licensed</div>
+                    <div class="trust-val">Marco Muthi &mdash; owner<br>Luke Jones &mdash; UEFA C licensed</div>
                 </div>
                 <div class="trust-cell">
                     <div class="trust-key">Bring</div>
