@@ -61,6 +61,15 @@
 .fb-reviews { background:var(--panel-2); border-top:1px solid var(--line); }
 .fb-reviews-in { padding:2.2rem 0 clamp(3rem,6vw,5rem); }
 .fb-reviews-foot { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; margin-top:2rem; }
+.fb-coaches { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.6rem,3.4vw,2.8rem); align-items:stretch; padding-bottom:clamp(3rem,6vw,4.6rem); }
+.fb-coach { display:flex; flex-direction:column; min-width:0; }
+.fb-coach .fb-photo img { aspect-ratio:4/3; object-fit:cover; object-position:center 18%; }
+.fb-coach-name { font-family:var(--font-display); font-weight:800; font-size:clamp(1.5rem,2.4vw,2rem); letter-spacing:-.01em; line-height:1.05; text-transform:uppercase; margin:1.2rem 0 .3rem; }
+.fb-coach-role { font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; }
+.fb-coach p { font-size:1rem; line-height:1.68; color:rgba(203,213,226,.92); margin:0 0 .9rem; max-width:58ch; }
+.fb-coach .fb-facts { margin-top:1.2rem; }
+.fb-coach .fb-todo { margin-top:1rem; }
+@media (max-width: 980px) { .fb-coaches { grid-template-columns: 1fr; } }
 @media (max-width: 980px) { .fb-grid2, .fb-grid3 { grid-template-columns: 1fr; } .fb-about-grid { grid-template-columns: 1fr; } }
 </style>
 <script type="application/ld+json">
@@ -233,12 +242,10 @@
         <div class="container section-head">
             <div class="eyebrow">Google reviews</div>
             <h2>WHAT PARENTS<br>AND PLAYERS SAY.</h2>
-            <p>Real reviews, pulled straight from Google.</p>
         </div>
         <div class="rule"></div>
         <div class="container fb-reviews-in">
             <div class="elfsight-app-f1312446-b277-4ed2-b89d-39d87a782f9f"></div>
-            <div class="fb-reviews-foot"><a class="btn btn-ghost" href="https://share.google/C391VVsSOJXYNza8n" target="_blank" rel="noopener">Leave a review on Google</a></div>
         </div>
     </section>
 
@@ -385,22 +392,23 @@
         </div>
     </section>
 
-    <section id="luke" class="fb-about" aria-label="About Luke Jones">
+    <section id="luke" class="fb-about" aria-label="The coaches — Luke Jones and Marco Muthi">
         <div class="container section-head">
-            <div class="eyebrow">The coach</div>
-            <h2>LUKE JONES.</h2>
-            <p>The one-to-one sessions are Luke&rsquo;s. He plans them, he runs them, and he is the one on the grass with your player.</p>
+            <div class="eyebrow">The coaches</div>
+            <h2>WHO YOU&rsquo;LL<br>WORK WITH.</h2>
+            <p>The football one-to-ones are Luke&rsquo;s. The testing, the numbers and the programme that comes off them are Marco&rsquo;s.</p>
         </div>
         <div class="rule"></div>
-        <div class="container fb-about-grid">
-            <figure class="fb-photo">
-                <img src="img/luke/luke-jones.jpg" alt="One-to-one football coaching in the sports hall — a player on the ball with a mannequin" width="1000" height="758" loading="lazy" decoding="async">
-                <figcaption>Inside the sports hall &mdash; one-to-one football coaching</figcaption>
-            </figure>
-            <div class="fb-about-body">
-                <p>Luke is <b>20 years old</b> and a <b>UEFA C licensed coach</b>. He works across <b>M2 Football and Tiller Academy</b>, has been with the set-up since <b>November 2025</b>, and currently coaches <b>more than ten players one to one</b> &mdash; with room for more.</p>
-                <p>He knows the game, he is one of the most respectful people you will meet around a pitch, and his sessions are built to do two things: <b>develop the player and improve their confidence</b>.</p>
-                <p>He supports Fulham FC.</p>
+        <div class="container fb-coaches">
+            <article class="fb-coach">
+                <figure class="fb-photo">
+                    <img src="img/luke/luke-jones.jpg" alt="Luke Jones coaching one to one in the sports hall" width="1000" height="758" loading="lazy" decoding="async">
+                </figure>
+                <h3 class="fb-coach-name">Luke Jones</h3>
+                <div class="fb-coach-role">Football coach &mdash; one-to-ones</div>
+                <p>Luke is 20, UEFA C licensed, and the coach you&rsquo;ll actually be on the grass with.</p>
+                <p>He works across M2 Football and Tiller Academy, has been with the set-up since November 2025, and already looks after more than ten players one to one &mdash; with room for more.</p>
+                <p>His sessions are built around the player in front of him: your position, your game, the bits you want to sharpen. He knows his stuff, he&rsquo;s one of the most respectful people you&rsquo;ll meet around a pitch, and he coaches to do two things well &mdash; make you better, and send you away with more confidence than you came with.</p>
                 <div class="fb-facts">
                     <dl>
                         <div><dt>Coach</dt><dd>Luke Jones</dd></div>
@@ -409,11 +417,30 @@
                         <div><dt>Coaches</dt><dd>M2 Football &middot; Tiller Academy</dd></div>
                         <div><dt>With M2FT since</dt><dd>November 2025</dd></div>
                         <div><dt>One-to-one players</dt><dd>10+ &mdash; taking more</dd></div>
-                        <div><dt>Supports</dt><dd>Fulham FC</dd></div>
                     </dl>
                 </div>
                 <div class="fb-todo"><b>To add &mdash; booking contact</b>Luke&rsquo;s own WhatsApp number or email. The book buttons currently open the M2FT line.</div>
-            </div>
+            </article>
+            <article class="fb-coach">
+                <figure class="fb-photo">
+                    <img src="images/marco-muthi.jpeg" alt="Marco Muthi, physical performance coach" width="1024" height="1024" loading="lazy" decoding="async">
+                </figure>
+                <h3 class="fb-coach-name">Marco Muthi</h3>
+                <div class="fb-coach-role">Physical performance coach &mdash; testing &amp; programmes</div>
+                <p>Marco is the physical performance coach behind M2FT &mdash; the testing, the numbers and the programme that comes off the back of them.</p>
+                <p>He came over from Canada after being scouted, playing at Leatherhead FC, for Aldershot Town&rsquo;s U23s and reserves, and in the University of Bath performance squad. He holds an MSc in Performance Football Coaching from St Mary&rsquo;s and a BSc in Sport &amp; Exercise Science from Bath, and has coached more than 500 players across academy football, grassroots and Chelsea FC Foundation.</p>
+                <p>He&rsquo;s an FA qualified coach and a Level 3 personal trainer, and still coaches six teams a week.</p>
+                <div class="fb-facts">
+                    <dl>
+                        <div><dt>Coach</dt><dd>Marco Muthi</dd></div>
+                        <div><dt>Education</dt><dd>MSc &middot; BSc</dd></div>
+                        <div><dt>Played</dt><dd>Leatherhead FC &middot; Aldershot Town U23s &middot; Bath</dd></div>
+                        <div><dt>Coached at</dt><dd>Chelsea FC Foundation &middot; LionHeart Academy</dd></div>
+                        <div><dt>Players coached</dt><dd>500+</dd></div>
+                        <div><dt>Teams weekly</dt><dd>6</dd></div>
+                    </dl>
+                </div>
+            </article>
         </div>
     </section>
 
